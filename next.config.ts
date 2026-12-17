@@ -12,6 +12,13 @@ try {
 }
 
 const nextConfig: NextConfig = {
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+      },
+    },
+  },
   images: {
     unoptimized: true,
     remotePatterns: supabaseHostname
