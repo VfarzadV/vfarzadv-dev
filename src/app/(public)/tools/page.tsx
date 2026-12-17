@@ -1,0 +1,67 @@
+import Link from "next/link";
+import { Wrench, ArrowLeft } from "lucide-react";
+import { DEVELOPER_TOOLS } from "@/lib/tools-registry";
+
+export default function ToolsIndexPage() {
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+      <div className="space-y-2">
+        <h1 className="text-3xl font-extrabold text-white">
+          ابزارهای کاربردی برنامه‌نویسی
+        </h1>
+        <p className="text-sm text-slate-400 leading-7">
+          مجموعه ابزارهای سریع و کاملاً کلاینتی برای تبدیل داده‌ها، ساخت
+          استایل‌های Tailwind، بررسی متاتگ‌ها و تست کد.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {DEVELOPER_TOOLS.map((tool) => (
+          <Link
+            key={tool.slug}
+            href={`/tools/${tool.slug}`}
+            className="group rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-400/50 p-6 flex flex-col justify-between gap-6 transition-colors"
+          >
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <div className="w-10 h-10 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center">
+                  <Wrench className="w-5 h-5 text-sky-400" />
+                </div>
+                <span
+                  dir="ltr"
+                  className="text-xs font-mono px-2.5 py-1 rounded-full bg-sky-400/10 text-sky-300 border border-sky-400/20"
+                >
+                  {tool.badge}
+                </span>
+              </div>
+
+              <div>
+                <h2
+                  dir="ltr"
+                  className="text-lg font-bold text-white group-hover:text-sky-400 transition-colors"
+                >
+                  {tool.title}
+                </h2>
+                <p
+                  dir="ltr"
+                  className="text-xs font-mono text-slate-500 mt-0.5"
+                >
+                  {tool.subtitle}
+                </p>
+              </div>
+
+              <p className="text-xs text-slate-400 leading-6">
+                {tool.description}
+              </p>
+            </div>
+
+            <div className="flex items-center gap-1.5 text-xs font-medium text-sky-400">
+              <span>ورود به ابزار</span>
+              <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
+            </div>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}

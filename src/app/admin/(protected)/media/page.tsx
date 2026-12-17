@@ -1,0 +1,227 @@
+"use client";
+
+import { useEffect, useState, useTransition } from "react";
+import Image from "next/image";
+import { Upload, Copy, Check, Trash2, ImageIcon } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
+
+interface StorageFile {
+  name: string;
+  id: string | null;
+}
+
+export default function AdminMediaPage() {
+  const [files, setFiles] = useState<StorageFile[]>([]);
+  const [uploading, setUploading] = useState(false);
+  const [copiedName, setCopiedName] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
+
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+
+  function getPublicUrl(fileName: string) {
+    return `${supabaseUrl}/storage/v1/object/public/media/${fileName}`;
+  }
+
+  async function loadFiles() {
+    const supabase = createClient();
+    const { data, error: listError } = await supabase.storage
+      .from("media")
+      .list("", { limit: 60, sortBy: { column: "created_at", order: "desc" } });
+
+    if (listError) {
+      setError("خطا در دریافت لیست فایل‌ها از Storage.");
+      return;
+    }
+
+    const filtered = (data ?? []).filter((item) => item.name !== ".emptyFolderPlaceholder");
+    setFiles(filtered);
+  }
+
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadInitialFiles() {
+      const supabase = createClient();
+      const { data, error: listError } = await supabase.storage
+        .from("media")
+        .list("", { limit: 60, sortBy: { column: "created_at", order: "desc" } });
+
+      if (cancelled) return;
+      if (listError) {
+        setError("خطا در دریافت لیست فایل‌ها از Storage.");
+        return;
+      }
+
+      const filtered = (data ?? []).filter(
+        (item) => item.name !== ".emptyFolderPlaceholder",
+      );
+      setFiles(filtered);
+    }
+
+    void loadInitialFiles();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  async function handleUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setMessage(null);
+    setError(null);
+    setUploading(true);
+
+    const ext = file.name.split(".").pop()?.toLowerCase() || "png";
+    const safeName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+    const supabase = createClient();
+    const { error: uploadError } = await supabase.storage
+      .from("media")
+      .upload(safeName, file, {
+        cacheControl: "3600",
+        upsert: false,
+      });
+
+    setUploading(false);
+    e.target.value = "";
+
+    if (uploadError) {
+      setError("آپلود فایل ناموفق بود. حجم و نوع فایل را بررسی کنید.");
+      return;
+    }
+
+    setMessage("تصویر با موفقیت آپلود شد.");
+    await loadFiles();
+  }
+
+  function handleDelete(fileName: string) {
+    setMessage(null);
+    setError(null);
+
+    startTransition(async () => {
+      const supabase = createClient();
+      const { error: delError } = await supabase.storage
+        .from("media")
+        .remove([fileName]);
+
+      if (delError) {
+        setError("خطا در حذف فایل.");
+        return;
+      }
+
+      setMessage("فایل حذف شد.");
+      await loadFiles();
+    });
+  }
+
+  function handleCopy(fileName: string) {
+    const url = getPublicUrl(fileName);
+    navigator.clipboard.writeText(url);
+    setCopiedName(fileName);
+    setTimeout(() => setCopiedName(null), 2000);
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-bold text-white">مدیریت رسانه‌ها</h1>
+          <p className="text-sm text-slate-400 mt-1">
+            آپلود و مدیریت تصاویر در Bucket عمومی media
+          </p>
+        </div>
+
+        <label className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-4 py-2.5 text-sm hover:opacity-95 cursor-pointer">
+          <Upload className="w-4 h-4" />
+          <span>{uploading ? "در حال آپلود..." : "آپلود تصویر"}</span>
+          <input
+            type="file"
+            accept="image/*"
+            disabled={uploading}
+            onChange={handleUpload}
+            className="hidden"
+          />
+        </label>
+      </div>
+
+      {message && (
+        <div className="rounded-xl bg-emerald-500/10 border border-emerald-500/30 px-4 py-3 text-sm text-emerald-400">
+          {message}
+        </div>
+      )}
+
+      {error && (
+        <div className="rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-sm text-red-400">
+          {error}
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {files.map((file) => {
+          const url = getPublicUrl(file.name);
+          const isCopied = copiedName === file.name;
+
+          return (
+            <div
+              key={file.name}
+              className="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden flex flex-col justify-between"
+            >
+              <div className="aspect-video bg-slate-950 flex items-center justify-center overflow-hidden border-b border-slate-800">
+                {supabaseUrl ? (
+                  <Image
+                    src={url}
+                    alt={file.name}
+                    fill
+                    unoptimized
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <ImageIcon className="w-8 h-8 text-slate-700" />
+                )}
+              </div>
+
+              <div className="p-4 space-y-3">
+                <p className="text-xs font-mono text-slate-300 truncate" dir="ltr">
+                  {file.name}
+                </p>
+
+                <div className="flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(file.name)}
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 py-2 px-3 text-xs text-slate-200 transition-colors cursor-pointer"
+                  >
+                    {isCopied ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <span>لینک کپی شد</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5 text-sky-400" />
+                        <span>کپی لینک</span>
+                      </>
+                    )}
+                  </button>
+
+                  <button
+                    type="button"
+                    disabled={isPending}
+                    onClick={() => handleDelete(file.name)}
+                    className="p-2 rounded-xl bg-slate-950 hover:bg-red-500/10 border border-slate-800 text-slate-400 hover:text-red-400 transition-colors cursor-pointer"
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,116 @@
+import { ExternalLink, FolderGit2, Star } from "lucide-react";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
+
+export default async function ProjectsPage() {
+  const supabase = await createServerSupabaseClient();
+
+  const { data: projects } = await supabase
+    .from("projects")
+    .select("*")
+    .eq("status", "published")
+    .order("featured", { ascending: false })
+    .order("sort_order", { ascending: true })
+    .order("created_at", { ascending: false });
+
+  const items = projects ?? [];
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+      <div className="space-y-2">
+        <h1 className="text-3xl font-extrabold text-white">
+          پروژه‌ها و نمونه‌کارها
+        </h1>
+        <p className="text-sm text-slate-400 leading-7">
+          مجموعه پروژه‌های مستقل، پلتفرم‌های وب، ابزارها و آزمایش‌های معماری
+          فرانت‌اند ساخته شده توسط فرزاد وطن‌دوست.
+        </p>
+      </div>
+
+      {items.length > 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {items.map((project) => (
+            <article
+              key={project.id}
+              className="rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-400/40 overflow-hidden flex flex-col justify-between transition-colors"
+            >
+              <div>
+                {project.cover_image && (
+                  <div className="aspect-video bg-slate-950 border-b border-slate-800 overflow-hidden">
+                    <img
+                      src={project.cover_image}
+                      alt={project.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                )}
+
+                <div className="p-6 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="text-lg font-bold text-white">
+                      {project.title}
+                    </h2>
+                    {project.featured && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-medium px-2.5 py-0.5 rounded-full bg-amber-400/10 text-amber-300 border border-amber-400/20">
+                        <Star className="w-3 h-3" />
+                        <span>ویژه</span>
+                      </span>
+                    )}
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-slate-400 leading-7">
+                    {project.description}
+                  </p>
+
+                  {project.tech_stack && project.tech_stack.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 pt-2">
+                      {project.tech_stack.map((tech: string) => (
+                        <span
+                          key={tech}
+                          dir="ltr"
+                          className="text-[11px] font-mono px-2.5 py-0.5 rounded-lg bg-sky-400/10 text-sky-300 border border-sky-400/20"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="px-6 py-4 border-t border-slate-800/80 flex items-center gap-4 text-xs">
+                {project.demo_url && (
+                  <a
+                    href={project.demo_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 font-medium text-sky-400 hover:underline"
+                  >
+                    <span>مشاهده دمو</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+
+                {project.github_url && (
+                  <a
+                    href={project.github_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white transition-colors"
+                  >
+                    <FolderGit2 className="w-3.5 h-3.5 text-indigo-400" />
+                    <span>سورس‌کد GitHub</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div className="rounded-2xl bg-slate-900 border border-slate-800 p-12 text-center text-sm text-slate-400">
+          هنوز پروژه‌ای منتشر نشده است. از بخش مدیریت پروژه‌ها در پنل ادمین
+          نمونه‌کارهای خود را اضافه کنید.
+        </div>
+      )}
+    </div>
+  );
+}

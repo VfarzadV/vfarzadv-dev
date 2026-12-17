@@ -1,0 +1,293 @@
+"use client";
+
+import { useState, useTransition } from "react";
+import Link from "next/link";
+import { Save, ArrowRight } from "lucide-react";
+import { createUiComponent, updateUiComponent } from "@/actions/components";
+import {
+  REGISTERED_PREVIEW_KEYS,
+  SafeComponentPreview,
+} from "@/components/ui-registry/registry";
+import type {
+  Category,
+  PublishStatus,
+  Tag,
+  UiComponentWithRelations,
+} from "@/types/database";
+
+interface ComponentFormProps {
+  categories: Category[];
+  tags: Tag[];
+  initialData?: UiComponentWithRelations | null;
+}
+
+export default function ComponentForm({
+  categories,
+  tags,
+  initialData,
+}: ComponentFormProps) {
+  const [title, setTitle] = useState(initialData?.title ?? "");
+  const [slug, setSlug] = useState(initialData?.slug ?? "");
+  const [description, setDescription] = useState(
+    initialData?.description ?? "",
+  );
+  const [code, setCode] = useState(initialData?.code ?? "");
+  const [previewKey, setPreviewKey] = useState(
+    initialData?.preview_key ?? REGISTERED_PREVIEW_KEYS[0] ?? "glass-card",
+  );
+  const [categoryId, setCategoryId] = useState(initialData?.category_id ?? "");
+  const [status, setStatus] = useState<PublishStatus>(
+    initialData?.status ?? "draft",
+  );
+  const [version, setVersion] = useState(initialData?.version ?? "1.0.0");
+  const [selectedTagIds, setSelectedTagIds] = useState<string[]>(
+    initialData?.tags?.map((t) => t.id) ?? [],
+  );
+  const [error, setError] = useState<string | null>(null);
+  const [isPending, startTransition] = useTransition();
+
+  function toggleTag(tagId: string) {
+    setSelectedTagIds((prev) =>
+      prev.includes(tagId)
+        ? prev.filter((id) => id !== tagId)
+        : [...prev, tagId],
+    );
+  }
+
+  function handleSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    setError(null);
+
+    startTransition(async () => {
+      const payload = {
+        title,
+        slug,
+        description,
+        code,
+        preview_key: previewKey,
+        category_id: categoryId || null,
+        status,
+        version,
+        tagIds: selectedTagIds,
+      };
+
+      const res = initialData
+        ? await updateUiComponent(initialData.id, payload)
+        : await createUiComponent(payload);
+
+      if (res?.error) {
+        setError(res.error);
+      }
+    });
+  }
+
+  return (
+    <form onSubmit={handleSubmit} className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <Link
+            href="/admin/components"
+            className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white transition-colors"
+          >
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+          <div>
+            <h1 className="text-xl font-bold text-white">
+              {initialData ? "ویرایش کامپوننت UI" : "ایجاد کامپوننت UI جدید"}
+            </h1>
+            <p className="text-xs text-slate-400 mt-0.5">
+              ذخیره کد قابل کپی و اتصال به Registry امن پیش‌نمایش
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          disabled={isPending}
+          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-5 py-2.5 text-sm hover:opacity-95 disabled:opacity-50 cursor-pointer"
+        >
+          <Save className="w-4 h-4" />
+          <span>{isPending ? "در حال ذخیره..." : "ذخیره کامپوننت"}</span>
+        </button>
+      </div>
+
+      {error && (
+        <div className="rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-sm text-red-400">
+          {error}
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 space-y-5">
+          <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-medium text-slate-300 mb-2">
+                  عنوان کامپوننت
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  placeholder="Glass Card"
+                  className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-400 focus:outline-none px-4 py-2.5 text-sm text-white"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-medium text-slate-300 mb-2">
+                  Slug
+                </label>
+                <input
+                  type="text"
+                  required
+                  dir="ltr"
+                  value={slug}
+                  onChange={(e) => setSlug(e.target.value)}
+                  placeholder="glass-card"
+                  className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-400 focus:outline-none px-4 py-2.5 text-sm text-white"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-slate-300 mb-2">
+                توضیحات و نحوه استفاده
+              </label>
+              <textarea
+                rows={3}
+                required
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="توضیح کاربرد کامپوننت و کلاس‌های Tailwind..."
+                className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-400 focus:outline-none px-4 py-2.5 text-sm text-white"
+              />
+            </div>
+          </div>
+
+          <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-3">
+            <label className="block text-xs font-medium text-slate-300">
+              کد کامپوننت (TSX / Tailwind)
+            </label>
+            <textarea
+              rows={12}
+              required
+              dir="ltr"
+              value={code}
+              onChange={(e) => setCode(e.target.value)}
+              placeholder="export function GlassCard() { ... }"
+              className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-400 focus:outline-none p-4 text-sm font-mono text-slate-200"
+            />
+          </div>
+
+          <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-3">
+            <h2 className="text-sm font-semibold text-white">
+              پیش‌نمایش امن از Registry
+            </h2>
+            <div className="min-h-40 rounded-xl bg-slate-950 border border-slate-800 p-6 flex items-center justify-center">
+              <SafeComponentPreview previewKey={previewKey} />
+            </div>
+          </div>
+        </div>
+
+        <div className="space-y-5">
+          <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
+            <h2 className="text-sm font-semibold text-white">
+              تنظیمات انتشار و Registry
+            </h2>
+
+            <div>
+              <label className="block text-xs font-medium text-slate-300 mb-2">
+                وضعیت
+              </label>
+              <select
+                value={status}
+                onChange={(e) => setStatus(e.target.value as PublishStatus)}
+                className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-400 focus:outline-none px-3.5 py-2.5 text-sm text-white"
+              >
+                <option value="draft">پیش‌نویس</option>
+                <option value="published">منتشرشده</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-slate-300 mb-2">
+                کلید پیش‌نمایش در Registry
+              </label>
+              <select
+                dir="ltr"
+                value={previewKey}
+                onChange={(e) => setPreviewKey(e.target.value)}
+                className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-400 focus:outline-none px-3.5 py-2.5 text-sm text-white"
+              >
+                {REGISTERED_PREVIEW_KEYS.map((key) => (
+                  <option key={key} value={key}>
+                    {key}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-slate-300 mb-2">
+                نسخه (Version)
+              </label>
+              <input
+                type="text"
+                dir="ltr"
+                value={version}
+                onChange={(e) => setVersion(e.target.value)}
+                placeholder="1.0.0"
+                className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-400 focus:outline-none px-3.5 py-2.5 text-sm text-white"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-slate-300 mb-2">
+                دسته‌بندی
+              </label>
+              <select
+                value={categoryId}
+                onChange={(e) => setCategoryId(e.target.value)}
+                className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-400 focus:outline-none px-3.5 py-2.5 text-sm text-white"
+              >
+                <option value="">بدون دسته‌بندی</option>
+                {categories.map((cat) => (
+                  <option key={cat.id} value={cat.id}>
+                    {cat.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-xs font-medium text-slate-300 mb-2">
+                تگ‌های مشترک
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {tags.map((tag) => {
+                  const active = selectedTagIds.includes(tag.id);
+                  return (
+                    <button
+                      key={tag.id}
+                      type="button"
+                      onClick={() => toggleTag(tag.id)}
+                      className={`px-3 py-1.5 rounded-xl text-xs border transition-colors cursor-pointer ${
+                        active
+                          ? "bg-sky-400/15 border-sky-400 text-sky-300"
+                          : "bg-slate-950 border-slate-800 text-slate-400 hover:text-white"
+                      }`}
+                    >
+                      {tag.name}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+  );
+}

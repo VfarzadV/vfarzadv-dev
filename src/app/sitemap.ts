@@ -1,0 +1,53 @@
+import type { MetadataRoute } from "next";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
+import { DEVELOPER_TOOLS } from "@/lib/tools-registry";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dev.vfarzadv.ir";
+  const supabase = await createServerSupabaseClient();
+
+  const [articlesRes, componentsRes] = await Promise.all([
+    supabase
+      .from("articles")
+      .select("slug, updated_at")
+      .eq("status", "published"),
+    supabase
+      .from("ui_components")
+      .select("slug, updated_at")
+      .eq("status", "published"),
+  ]);
+
+  const staticRoutes: MetadataRoute.Sitemap = [
+    { url: `${baseUrl}/`, lastModified: new Date(), priority: 1.0 },
+    { url: `${baseUrl}/journal`, lastModified: new Date(), priority: 0.9 },
+    { url: `${baseUrl}/tools`, lastModified: new Date(), priority: 0.9 },
+    { url: `${baseUrl}/ui`, lastModified: new Date(), priority: 0.8 },
+    { url: `${baseUrl}/projects`, lastModified: new Date(), priority: 0.8 },
+    { url: `${baseUrl}/changelog`, lastModified: new Date(), priority: 0.7 },
+    { url: `${baseUrl}/about`, lastModified: new Date(), priority: 0.7 },
+  ];
+
+  const toolRoutes: MetadataRoute.Sitemap = DEVELOPER_TOOLS.map((tool) => ({
+    url: `${baseUrl}/tools/${tool.slug}`,
+    lastModified: new Date(),
+    priority: 0.8,
+  }));
+
+  const articleRoutes: MetadataRoute.Sitemap = (articlesRes.data ?? []).map(
+    (a) => ({
+      url: `${baseUrl}/journal/${a.slug}`,
+      lastModified: a.updated_at ? new Date(a.updated_at) : new Date(),
+      priority: 0.85,
+    })
+  );
+
+  const componentRoutes: MetadataRoute.Sitemap = (componentsRes.data ?? []).map(
+    (c) => ({
+      url: `${baseUrl}/ui/${c.slug}`,
+      lastModified: c.updated_at ? new Date(c.updated_at) : new Date(),
+      priority: 0.75,
+    })
+  );
+
+  return [...staticRoutes, ...toolRoutes, ...articleRoutes, ...componentRoutes];
+}
