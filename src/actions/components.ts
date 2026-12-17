@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { verifyAdminAction } from "@/lib/auth-guard";
+import { sanitizeSlug } from "@/lib/slug";
 import type { PublishStatus } from "@/types/database";
 
 const componentSchema = z.object({
@@ -18,7 +19,7 @@ const componentSchema = z.object({
   tagIds: z.array(z.string().uuid()).default([]),
 });
 
-function sanitizeSlug(input: string): string {
+function sanitizePreviewKey(input: string): string {
   return input
     .toLowerCase()
     .trim()
@@ -56,7 +57,9 @@ export async function createUiComponent(input: {
   }
 
   const normalizedSlug = sanitizeSlug(input.slug || input.title);
-  const normalizedPreviewKey = sanitizeSlug(input.preview_key || normalizedSlug);
+  const normalizedPreviewKey = sanitizePreviewKey(
+    input.preview_key || normalizedSlug,
+  );
 
   const parsed = componentSchema.safeParse({
     title: input.title.trim(),
@@ -131,7 +134,9 @@ export async function updateUiComponent(
   }
 
   const normalizedSlug = sanitizeSlug(input.slug || input.title);
-  const normalizedPreviewKey = sanitizeSlug(input.preview_key || normalizedSlug);
+  const normalizedPreviewKey = sanitizePreviewKey(
+    input.preview_key || normalizedSlug,
+  );
 
   const parsed = componentSchema.safeParse({
     title: input.title.trim(),

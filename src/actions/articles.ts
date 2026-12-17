@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { verifyAdminAction } from "@/lib/auth-guard";
+import { sanitizeSlug } from "@/lib/slug";
 import type { PublishStatus } from "@/types/database";
 
 const articleSchema = z.object({
@@ -19,13 +20,27 @@ const articleSchema = z.object({
   tagIds: z.array(z.string().uuid()).default([]),
 });
 
-function sanitizeSlug(input: string): string {
-  return input
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9\s-]/g, "")
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-");
+function getArticleValidationMessage(field: unknown): string {
+  const messages: Record<string, string> = {
+    title: "عنوان مقاله باید بین ۲ تا ۱۸۰ نویسه باشد.",
+    slug: "اسلاگ مقاله معتبر نیست؛ از حروف، عدد و خط تیره استفاده کنید.",
+    excerpt: "خلاصه مقاله باید بین ۵ تا ۴۰۰ نویسه باشد.",
+    content: "محتوای Markdown باید حداقل ۵ نویسه داشته باشد.",
+    cover_image: "آدرس تصویر کاور بیش از حد طولانی است.",
+    category_id: "دسته‌بندی انتخاب‌شده معتبر نیست.",
+    status: "وضعیت مقاله معتبر نیست.",
+    seo_title: "عنوان SEO بیش از حد طولانی است.",
+    seo_description: "توضیح SEO بیش از حد طولانی است.",
+    tagIds: "یکی از تگ‌های انتخاب‌شده معتبر نیست.",
+  };
+
+  if (typeof field !== "string") {
+    return "اطلاعات مقاله نامعتبر است.";
+  }
+
+  return Object.prototype.hasOwnProperty.call(messages, field)
+    ? messages[field]
+    : "اطلاعات مقاله نامعتبر است.";
 }
 
 function estimateReadingTime(markdownText: string): number {
@@ -78,7 +93,9 @@ export async function createArticle(input: {
   });
 
   if (!parsed.success) {
-    return { error: "اطلاعات مقاله نامعتبر است." };
+    return {
+      error: getArticleValidationMessage(parsed.error.issues[0]?.path[0]),
+    };
   }
 
   const readingTime = estimateReadingTime(parsed.data.content);
@@ -158,7 +175,9 @@ export async function updateArticle(
   });
 
   if (!parsed.success) {
-    return { error: "اطلاعات مقاله نامعتبر است." };
+    return {
+      error: getArticleValidationMessage(parsed.error.issues[0]?.path[0]),
+    };
   }
 
   const { data: existing } = await auth.supabase

@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { verifyAdminAction } from "@/lib/auth-guard";
+import { sanitizeSlug } from "@/lib/slug";
 
 const categorySchema = z.object({
   name: z.string().min(2).max(80),
@@ -14,15 +15,6 @@ const tagSchema = z.object({
   name: z.string().min(1).max(60),
   slug: z.string().min(1).max(60),
 });
-
-function sanitizeSlug(input: string): string {
-  return input
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9\s-]/g, "")
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-");
-}
 
 function getInsertErrorMessage(
   entity: "دسته‌بندی" | "تگ",

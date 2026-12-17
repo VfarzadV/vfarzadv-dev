@@ -131,7 +131,6 @@ export default function ArticleForm({
                   Slug
                 </label>
                 <input
-                  required
                   dir="ltr"
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}

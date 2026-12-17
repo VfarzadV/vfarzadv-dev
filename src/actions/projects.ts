@@ -3,6 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { verifyAdminAction } from "@/lib/auth-guard";
+import { sanitizeSlug } from "@/lib/slug";
 import type { PublishStatus } from "@/types/database";
 
 const projectSchema = z.object({
@@ -17,15 +18,6 @@ const projectSchema = z.object({
   status: z.enum(["draft", "published"]),
   sort_order: z.number().int().default(0),
 });
-
-function sanitizeSlug(input: string): string {
-  return input
-    .toLowerCase()
-    .trim()
-    .replace(/[^a-z0-9\s-]/g, "")
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-");
-}
 
 function revalidateProjectPaths() {
   revalidatePath("/");
