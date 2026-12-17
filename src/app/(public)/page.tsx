@@ -33,8 +33,6 @@ const featuredTools = [
   },
 ];
 
-export const instant = false;
-
 export default async function HomePage() {
   const supabase = await createServerSupabaseClient();
 

@@ -2,8 +2,6 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import CommandPalette from "@/components/search/CommandPalette";
 
-export const instant = false;
-
 export default function PublicLayout({
   children,
 }: {

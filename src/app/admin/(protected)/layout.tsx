@@ -23,8 +23,6 @@ const navItems = [
   { href: "/admin/media", label: "رسانه‌ها", icon: ImageIcon },
 ];
 
-export const instant = false;
-
 export default async function ProtectedAdminLayout({
   children,
 }: {

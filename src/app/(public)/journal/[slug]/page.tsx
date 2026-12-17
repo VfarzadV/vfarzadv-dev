@@ -7,8 +7,6 @@ import ReadingProgress from "@/components/journal/ReadingProgress";
 import CopyCodeButton from "@/components/journal/CopyCodeButton";
 import BookmarkButton from "@/components/journal/BookmarkButton";
 
-export const instant = false;
-
 export default async function ArticleDetailPage({
   params,
 }: {

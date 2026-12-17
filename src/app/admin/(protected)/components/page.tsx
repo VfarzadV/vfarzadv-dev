@@ -3,8 +3,6 @@ import { Plus, Edit3 } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import DeleteComponentButton from "@/components/admin/DeleteComponentButton";
 
-export const instant = false;
-
 export default async function AdminComponentsPage() {
   const supabase = await createServerSupabaseClient();
   const { data: items } = await supabase
