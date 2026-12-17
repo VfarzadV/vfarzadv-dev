@@ -77,20 +77,52 @@ export default function AdminMediaPage() {
     const ext = file.name.split(".").pop()?.toLowerCase() || "png";
     const safeName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
 
-    const supabase = createClient();
-    const { error: uploadError } = await supabase.storage
-      .from("media")
-      .upload(safeName, file, {
-        cacheControl: "3600",
-        upsert: false,
-      });
+    try {
+      const supabase = createClient();
+      const { error: uploadError } = await supabase.storage
+        .from("media")
+        .upload(safeName, file, {
+          cacheControl: "3600",
+          upsert: false,
+        });
 
-    setUploading(false);
-    e.target.value = "";
+      if (uploadError) {
+        console.error("Supabase media upload failed", uploadError);
+        const statusCode =
+          uploadError.statusCode ?? String(uploadError.status ?? "");
+        const details = `${statusCode ? ` (${statusCode})` : ""}: ${uploadError.message}`;
 
-    if (uploadError) {
-      setError("آپلود فایل ناموفق بود. حجم و نوع فایل را بررسی کنید.");
+        if (
+          uploadError.status === 403 ||
+          /row-level security|unauthorized/i.test(uploadError.message)
+        ) {
+          setError(
+            "مجوز آپلود رد شد. migration مربوط به RLS در Supabase را اجرا و ورود ادمین را بررسی کنید.",
+          );
+        } else if (
+          uploadError.status === 413 ||
+          /too large|payload too large|file size/i.test(uploadError.message)
+        ) {
+          setError(`حجم فایل از محدودیت Bucket بیشتر است${details}`);
+        } else if (/mime|content.?type|unsupported media/i.test(uploadError.message)) {
+          setError(`نوع فایل در تنظیمات Bucket مجاز نیست${details}`);
+        } else {
+          setError(`آپلود فایل ناموفق بود${details}`);
+        }
+
+        return;
+      }
+    } catch (cause) {
+      console.error("Media upload request failed", cause);
+      setError(
+        cause instanceof Error
+          ? `درخواست آپلود ناموفق بود: ${cause.message}`
+          : "درخواست آپلود ناموفق بود؛ جزئیات بیشتر در لاگ مرورگر موجود است.",
+      );
       return;
+    } finally {
+      setUploading(false);
+      e.target.value = "";
     }
 
     setMessage("تصویر با موفقیت آپلود شد.");
