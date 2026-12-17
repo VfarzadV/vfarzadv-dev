@@ -173,7 +173,7 @@ export default async function ArticleDetailPage({
               </div>
 
               <a
-                href="[https://vfarzadv.ir](https://vfarzadv.ir)"
+                href="https://vfarzadv.ir"
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 px-4 py-2 text-xs text-sky-300 shrink-0 transition-colors"
