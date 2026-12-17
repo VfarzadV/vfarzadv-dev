@@ -10,6 +10,15 @@ interface StorageFile {
   id: string | null;
 }
 
+const MAX_IMAGE_SIZE_BYTES = 5 * 1024 * 1024;
+const IMAGE_EXTENSIONS = new Map([
+  ["image/jpeg", "jpg"],
+  ["image/png", "png"],
+  ["image/webp", "webp"],
+  ["image/gif", "gif"],
+  ["image/avif", "avif"],
+]);
+
 export default function AdminMediaPage() {
   const [files, setFiles] = useState<StorageFile[]>([]);
   const [uploading, setUploading] = useState(false);
@@ -72,10 +81,31 @@ export default function AdminMediaPage() {
 
     setMessage(null);
     setError(null);
+
+    const extension = IMAGE_EXTENSIONS.get(file.type);
+    if (!extension) {
+      setError(
+        "فقط تصاویر JPEG، PNG، WebP، GIF و AVIF مجاز هستند؛ SVG پشتیبانی نمی‌شود.",
+      );
+      e.target.value = "";
+      return;
+    }
+
+    if (file.size === 0) {
+      setError("فایل تصویر خالی است.");
+      e.target.value = "";
+      return;
+    }
+
+    if (file.size > MAX_IMAGE_SIZE_BYTES) {
+      setError("حداکثر حجم مجاز برای هر تصویر ۵ مگابایت است.");
+      e.target.value = "";
+      return;
+    }
+
     setUploading(true);
 
-    const ext = file.name.split(".").pop()?.toLowerCase() || "png";
-    const safeName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    const safeName = `${crypto.randomUUID()}.${extension}`;
 
     try {
       const supabase = createClient();
@@ -83,6 +113,7 @@ export default function AdminMediaPage() {
         .from("media")
         .upload(safeName, file, {
           cacheControl: "3600",
+          contentType: file.type,
           upsert: false,
         });
 
@@ -103,7 +134,7 @@ export default function AdminMediaPage() {
           uploadError.status === 413 ||
           /too large|payload too large|file size/i.test(uploadError.message)
         ) {
-          setError(`حجم فایل از محدودیت Bucket بیشتر است${details}`);
+          setError(`حجم فایل از حد مجاز ۵ مگابایت بیشتر است${details}`);
         } else if (/mime|content.?type|unsupported media/i.test(uploadError.message)) {
           setError(`نوع فایل در تنظیمات Bucket مجاز نیست${details}`);
         } else {
@@ -171,7 +202,7 @@ export default function AdminMediaPage() {
           <span>{uploading ? "در حال آپلود..." : "آپلود تصویر"}</span>
           <input
             type="file"
-            accept="image/*"
+            accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
             disabled={uploading}
             onChange={handleUpload}
             className="hidden"
