@@ -201,7 +201,7 @@ export default function AdminMediaPage() {
               key={file.name}
               className="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden flex flex-col justify-between"
             >
-              <div className="aspect-video bg-slate-950 flex items-center justify-center overflow-hidden border-b border-slate-800">
+              <div className="relative aspect-video bg-slate-950 flex items-center justify-center overflow-hidden border-b border-slate-800">
                 {supabaseUrl ? (
                   <Image
                     src={url}
