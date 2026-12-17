@@ -24,6 +24,26 @@ function sanitizeSlug(input: string): string {
     .replace(/-+/g, "-");
 }
 
+function getInsertErrorMessage(
+  entity: "دسته‌بندی" | "تگ",
+  error: { code: string; message: string },
+): string {
+  console.error(`Failed to create ${entity}`, {
+    code: error.code,
+    message: error.message,
+  });
+
+  if (error.code === "23505") {
+    return `این ${entity} با همین نام یا اسلاگ قبلاً ثبت شده است.`;
+  }
+
+  if (error.code === "42501") {
+    return `مجوز ثبت ${entity} در پایگاه داده وجود ندارد؛ سیاست‌های RLS جدول را بررسی کنید.`;
+  }
+
+  return `ثبت ${entity} ناموفق بود (کد خطا: ${error.code}). جزئیات در لاگ سرور ثبت شده است.`;
+}
+
 export async function createCategory(input: {
   name: string;
   slug: string;
@@ -52,7 +72,7 @@ export async function createCategory(input: {
   });
 
   if (error) {
-    return { error: "خطا در ثبت دسته‌بندی. احتمالاً نام یا اسلاگ تکراری است." };
+    return { error: getInsertErrorMessage("دسته‌بندی", error) };
   }
 
   revalidatePath("/");
@@ -115,7 +135,7 @@ export async function createTag(input: {
   });
 
   if (error) {
-    return { error: "خطا در ثبت تگ. احتمالاً تگ تکراری است." };
+    return { error: getInsertErrorMessage("تگ", error) };
   }
 
   revalidatePath("/");
