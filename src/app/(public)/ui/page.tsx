@@ -1,7 +1,15 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { Layers, ArrowLeft, Folder } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { SafeComponentPreview } from "@/components/ui-registry/registry";
+
+export const metadata: Metadata = {
+  title: "کتابخانه کامپوننت‌های React و Tailwind",
+  description:
+    "کامپوننت‌های قابل کپی React و TypeScript با پیش‌نمایش زنده و کد آماده Tailwind CSS.",
+  alternates: { canonical: "/ui" },
+};
 
 export default async function UiLibraryPage({
   searchParams,

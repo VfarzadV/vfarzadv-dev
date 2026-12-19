@@ -1,8 +1,25 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { getToolBySlug } from "@/lib/tools-registry";
 import ToolWorkspace from "@/components/tools/ToolWorkspace";
+import JsonLd from "@/components/seo/JsonLd";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const tool = getToolBySlug(slug);
+  if (!tool) return {};
+  return {
+    title: tool.title,
+    description: tool.description,
+    alternates: { canonical: `/tools/${tool.slug}` },
+  };
+}
 
 export default async function ToolDetailPage({
   params,
@@ -18,6 +35,20 @@ export default async function ToolDetailPage({
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          name: tool.title,
+          description: tool.description,
+          applicationCategory: "DeveloperApplication",
+          operatingSystem: "Any",
+          inLanguage: "fa-IR",
+          isAccessibleForFree: true,
+          url: `/tools/${tool.slug}`,
+          author: { "@type": "Person", name: "Farzad Vatandoust" },
+        }}
+      />
       <div className="flex items-center justify-between gap-4">
         <Link
           href="/tools"

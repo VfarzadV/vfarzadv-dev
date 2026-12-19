@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import {
   BookOpen,
   Wrench,
@@ -9,6 +10,20 @@ import {
   Clock,
 } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import JsonLd from "@/components/seo/JsonLd";
+
+export const metadata: Metadata = {
+  title: "ژورنال، ابزارها و کتابخانه کامپوننت‌های فرانت‌اند",
+  description:
+    "VfarzadV Dev پلتفرم تخصصی یادداشت‌های مهندسی React و Next.js، ابزارهای توسعه، کامپوننت‌های UI و پروژه‌های فرزاد وطن‌دوست است.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    title: "VfarzadV Dev | مهندسی فرانت‌اند و ابزارهای توسعه",
+    description:
+      "ژورنال فنی، ابزارهای کاربردی، کامپوننت‌های React و نمونه‌کارهای Next.js.",
+    url: "/",
+  },
+};
 
 const featuredTools = [
   {
@@ -62,6 +77,28 @@ export default async function HomePage() {
 
   return (
     <div className="mx-auto max-w-[1180px] px-4 py-8 sm:px-6 sm:py-12">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "VfarzadV Dev",
+          description:
+            "ژورنال و ابزارهای تخصصی توسعه فرانت‌اند، React، Next.js و TypeScript.",
+          inLanguage: "fa-IR",
+          isAccessibleForFree: true,
+          mainEntity: {
+            "@type": "ItemList",
+            itemListOrder: "https://schema.org/ItemListOrderDescending",
+            numberOfItems: 4,
+            itemListElement: [
+              { "@type": "ListItem", position: 1, name: "ژورنال فنی", url: "/journal" },
+              { "@type": "ListItem", position: 2, name: "ابزارهای توسعه", url: "/tools" },
+              { "@type": "ListItem", position: 3, name: "کامپوننت‌های UI", url: "/ui" },
+              { "@type": "ListItem", position: 4, name: "پروژه‌ها", url: "/projects" },
+            ],
+          },
+        }}
+      />
       <section className="relative mb-16 overflow-hidden rounded-[28px] border border-white/[0.07] bg-[#0d1322] px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
         <div className="pointer-events-none absolute inset-0 opacity-[0.035] [background-image:linear-gradient(rgba(255,255,255,.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.5)_1px,transparent_1px)] [background-size:48px_48px]" />
         <div className="pointer-events-none absolute -left-28 -top-32 h-80 w-80 rounded-full bg-sky-400/[0.09] blur-[110px]" />

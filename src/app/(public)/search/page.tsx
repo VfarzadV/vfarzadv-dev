@@ -1,7 +1,13 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { Search, FileText, Wrench, Layers, FolderGit2 } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { DEVELOPER_TOOLS } from "@/lib/tools-registry";
+
+export const metadata: Metadata = {
+  title: "جستجو",
+  robots: { index: false, follow: true },
+};
 
 export default async function SearchPage({
   searchParams,
@@ -71,6 +77,7 @@ export default async function SearchPage({
             <input
               type="text"
               name="q"
+              aria-label="عبارت جستجو"
               defaultValue={q}
               placeholder="عبارت مورد نظر را در مقالات، ابزارها، کامپوننت‌ها و پروژه‌ها جستجو کنید..."
               className="w-full rounded-xl bg-slate-900 border border-slate-800 focus:border-sky-400 focus:outline-none pr-11 pl-4 py-3 text-sm text-white placeholder:text-slate-500"

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import {
   Code2,
   Cpu,
@@ -9,6 +10,14 @@ import {
   BookOpen,
   Wrench,
 } from "lucide-react";
+import JsonLd from "@/components/seo/JsonLd";
+
+export const metadata: Metadata = {
+  title: "درباره فرزاد وطن‌دوست",
+  description:
+    "معرفی فرزاد وطن‌دوست، توسعه‌دهنده فرانت‌اند متخصص React، Next.js، TypeScript و مهندسی رابط کاربری.",
+  alternates: { canonical: "/about" },
+};
 
 const coreStack = [
   "React.js",
@@ -39,6 +48,22 @@ const profiles = [
 export default function AboutPage() {
   return (
     <div className="mx-auto max-w-5xl space-y-12 px-4 py-12 sm:px-6">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          name: "درباره فرزاد وطن‌دوست",
+          inLanguage: "fa-IR",
+          mainEntity: {
+            "@type": "Person",
+            name: "Farzad Vatandoust",
+            alternateName: "فرزاد وطن‌دوست",
+            jobTitle: "Frontend Developer",
+            url: "https://vfarzadv.ir",
+            image: "/mypic.jpg",
+          },
+        }}
+      />
       <section className="grid overflow-hidden rounded-[28px] border border-white/[0.07] bg-[#0d1322] lg:grid-cols-[300px_1fr]">
         <div className="relative min-h-[360px] overflow-hidden border-b border-white/[0.07] lg:min-h-[460px] lg:border-b-0 lg:border-l">
           <Image

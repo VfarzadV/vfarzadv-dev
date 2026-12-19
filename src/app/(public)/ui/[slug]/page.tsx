@@ -1,8 +1,31 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import ComponentShowcase from "@/components/ui-registry/ComponentShowcase";
+import JsonLd from "@/components/seo/JsonLd";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const supabase = await createServerSupabaseClient();
+  const { data: item } = await supabase
+    .from("ui_components")
+    .select("title, slug, description")
+    .eq("slug", slug)
+    .eq("status", "published")
+    .single();
+  if (!item) return {};
+  return {
+    title: item.title,
+    description: item.description,
+    alternates: { canonical: `/ui/${item.slug}` },
+  };
+}
 
 export default async function ComponentDetailPage({
   params,
@@ -43,6 +66,19 @@ export default async function ComponentDetailPage({
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "SoftwareSourceCode",
+          name: item.title,
+          description: item.description,
+          codeSampleType: "React and Tailwind CSS component",
+          programmingLanguage: ["TypeScript", "React", "Tailwind CSS"],
+          inLanguage: "fa-IR",
+          isAccessibleForFree: true,
+          author: { "@type": "Person", name: "Farzad Vatandoust" },
+        }}
+      />
       <Link
         href="/ui"
         className="inline-flex items-center gap-2 text-xs text-slate-400 hover:text-sky-400 transition-colors"

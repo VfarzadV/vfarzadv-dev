@@ -65,6 +65,9 @@ export default function CommandPalette() {
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="جستجوی سریع سایت"
       className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-start justify-center pt-20 px-4"
       onClick={() => setOpen(false)}
     >

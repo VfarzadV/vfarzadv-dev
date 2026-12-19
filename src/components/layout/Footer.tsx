@@ -122,9 +122,12 @@ export default function Footer() {
 
         <div className="pt-6 border-t border-slate-900 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
           <p>© 2026 Farzad Vatandoust (VfarzadV). تمامی حقوق محفوظ است.</p>
-          <p dir="ltr">
-            Built with Next.js, TypeScript, Tailwind CSS & Supabase
-          </p>
+          <nav aria-label="صفحات حقوقی" className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link href="/privacy" className="transition hover:text-sky-300">حریم خصوصی</Link>
+            <Link href="/terms" className="transition hover:text-sky-300">شرایط استفاده</Link>
+            <Link href="/cookies" className="transition hover:text-sky-300">کوکی‌ها</Link>
+            <Link href="/refund" className="transition hover:text-sky-300">سیاست بازپرداخت</Link>
+          </nav>
         </div>
       </div>
     </footer>

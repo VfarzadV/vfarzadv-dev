@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Clock, List, ArrowRight, ExternalLink } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
@@ -6,6 +7,39 @@ import { extractHeadings, parseMarkdownBlocks } from "@/lib/markdown";
 import ReadingProgress from "@/components/journal/ReadingProgress";
 import CopyCodeButton from "@/components/journal/CopyCodeButton";
 import BookmarkButton from "@/components/journal/BookmarkButton";
+import JsonLd from "@/components/seo/JsonLd";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const supabase = await createServerSupabaseClient();
+  const { data: article } = await supabase
+    .from("articles")
+    .select("title, slug, excerpt, cover_image, seo_title, seo_description")
+    .eq("slug", slug)
+    .eq("status", "published")
+    .single();
+
+  if (!article) return {};
+
+  return {
+    title: article.seo_title || article.title,
+    description: article.seo_description || article.excerpt,
+    alternates: { canonical: `/journal/${article.slug}` },
+    openGraph: {
+      type: "article",
+      title: article.seo_title || article.title,
+      description: article.seo_description || article.excerpt,
+      url: `/journal/${article.slug}`,
+      images: article.cover_image
+        ? [{ url: article.cover_image, alt: article.title }]
+        : undefined,
+    },
+  };
+}
 
 export default async function ArticleDetailPage({
   params,
@@ -48,6 +82,30 @@ export default async function ArticleDetailPage({
 
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Article",
+          headline: article.title,
+          description: article.seo_description || article.excerpt,
+          datePublished: article.published_at,
+          dateModified: article.updated_at,
+          inLanguage: "fa-IR",
+          image: article.cover_image ? [article.cover_image] : undefined,
+          author: {
+            "@type": "Person",
+            name: "Farzad Vatandoust",
+            alternateName: "فرزاد وطن‌دوست",
+            url: "https://vfarzadv.ir",
+          },
+          publisher: {
+            "@type": "Person",
+            name: "Farzad Vatandoust",
+            url: "https://vfarzadv.ir",
+          },
+          mainEntityOfPage: `/journal/${article.slug}`,
+        }}
+      />
       <ReadingProgress />
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-12">
@@ -60,7 +118,7 @@ export default async function ArticleDetailPage({
             <span>بازگشت به ژورنال</span>
           </Link>
 
-          <BookmarkButton slug="{article.slug}" title="{article.title}" />
+          <BookmarkButton slug={article.slug} title={article.title} />
         </div>
 
         <header className="max-w-3xl space-y-4">
@@ -136,7 +194,7 @@ export default async function ArticleDetailPage({
                         {block.lang}
                       </span>
                       {block.rawCode && (
-                        <CopyCodeButton code="{block.rawCode}" />
+                        <CopyCodeButton code={block.rawCode} />
                       )}
                     </div>
                     <div
@@ -223,8 +281,8 @@ export default async function ArticleDetailPage({
                   {relatedArticles.map((rel) => (
                     <Link
                       className="block rounded-xl bg-slate-950/70 hover:bg-slate-950 border border-slate-800/80 p-3.5 transition-colors"
-                      href="{`/journal/${rel.slug}`}"
-                      key="{rel.id}"
+                      href={`/journal/${rel.slug}`}
+                      key={rel.id}
                     >
                       <p className="text-xs font-semibold text-slate-200 hover:text-sky-400 transition-colors">
                         {rel.title}

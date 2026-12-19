@@ -1,5 +1,13 @@
 import { ExternalLink, FolderGit2, Star } from "lucide-react";
+import type { Metadata } from "next";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+
+export const metadata: Metadata = {
+  title: "پروژه‌ها و نمونه‌کارهای فرانت‌اند",
+  description:
+    "نمونه‌کارهای React، Next.js، TypeScript، ابزارهای وب و پروژه‌های توسعه فرزاد وطن‌دوست.",
+  alternates: { canonical: "/projects" },
+};
 
 export default async function ProjectsPage() {
   const supabase = await createServerSupabaseClient();

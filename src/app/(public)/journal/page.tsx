@@ -1,9 +1,17 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { Metadata } from "next";
 import { ArrowLeft, Clock, Folder, Tag as TagIcon } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 const PAGE_SIZE = 6;
+
+export const metadata: Metadata = {
+  title: "ژورنال مهندسی فرانت‌اند",
+  description:
+    "مقالات تخصصی React، Next.js، TypeScript، معماری فرانت‌اند، سئو فنی و تجربه‌های واقعی توسعه وب.",
+  alternates: { canonical: "/journal" },
+};
 
 export default async function JournalPage({
   searchParams,

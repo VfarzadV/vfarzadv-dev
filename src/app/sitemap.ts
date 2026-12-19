@@ -25,6 +25,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/projects`, lastModified: new Date(), priority: 0.8 },
     { url: `${baseUrl}/changelog`, lastModified: new Date(), priority: 0.7 },
     { url: `${baseUrl}/about`, lastModified: new Date(), priority: 0.7 },
+    { url: `${baseUrl}/privacy`, lastModified: new Date(), priority: 0.4 },
+    { url: `${baseUrl}/terms`, lastModified: new Date(), priority: 0.4 },
+    { url: `${baseUrl}/cookies`, lastModified: new Date(), priority: 0.4 },
+    { url: `${baseUrl}/refund`, lastModified: new Date(), priority: 0.4 },
   ];
 
   const toolRoutes: MetadataRoute.Sitemap = DEVELOPER_TOOLS.map((tool) => ({

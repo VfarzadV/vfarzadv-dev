@@ -1,6 +1,14 @@
 import Link from "next/link";
+import type { Metadata } from "next";
 import { Wrench, ArrowLeft } from "lucide-react";
 import { DEVELOPER_TOOLS } from "@/lib/tools-registry";
+
+export const metadata: Metadata = {
+  title: "ابزارهای آنلاین توسعه‌دهندگان",
+  description:
+    "ابزارهای رایگان سمت کلاینت برای تبدیل JSON، تولید CSS، پیش‌نمایش سئو و آزمایش کد.",
+  alternates: { canonical: "/tools" },
+};
 
 export default function ToolsIndexPage() {
   return (

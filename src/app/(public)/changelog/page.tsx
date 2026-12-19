@@ -1,4 +1,5 @@
 import { History, Sparkles, Wrench, Bug, FileText } from "lucide-react";
+import type { Metadata } from "next";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import type { ChangeType } from "@/types/database";
 
@@ -26,6 +27,13 @@ const changeTypeMeta: Record<
     className: "bg-emerald-400/10 text-emerald-300 border-emerald-400/25",
     icon: FileText,
   },
+};
+
+export const metadata: Metadata = {
+  title: "تاریخچه تغییرات VfarzadV Dev",
+  description:
+    "نسخه‌ها، قابلیت‌های جدید، بهبودها و رفع باگ‌های پلتفرم VfarzadV Dev.",
+  alternates: { canonical: "/changelog" },
 };
 
 export default async function ChangelogPage() {
