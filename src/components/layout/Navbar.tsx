@@ -1,5 +1,9 @@
+"use client";
+
 import Link from "next/link";
-import { Terminal, Search, ArrowUpLeft } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { Terminal, Search, ArrowUpLeft, Menu, X } from "lucide-react";
 
 const navLinks = [
   { href: "/journal", label: "ژورنال" },
@@ -11,66 +15,97 @@ const navLinks = [
 ];
 
 export default function Navbar() {
+  const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
   const mainSiteUrl =
     process.env.NEXT_PUBLIC_MAIN_SITE_URL || "https://vfarzadv.ir";
 
   return (
-    <header className="sticky top-0 z-40 bg-slate-950/85 backdrop-blur-md border-b border-slate-800/80">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#080d1a]/85 backdrop-blur-xl">
+      <div className="mx-auto flex h-[72px] max-w-[1180px] items-center justify-between gap-4 px-4 sm:px-6">
         <div className="flex items-center gap-6">
-          <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-400/20 to-indigo-500/20 border border-sky-400/30 flex items-center justify-center group-hover:border-sky-400 transition-colors">
-              <Terminal className="w-4 h-4 text-sky-400" />
+          <Link href="/" className="group flex items-center gap-2.5" onClick={() => setMenuOpen(false)}>
+            <div className="grid h-9 w-9 place-items-center rounded-xl border border-sky-400/20 bg-sky-400/10 transition group-hover:border-sky-400/40 group-hover:bg-sky-400/15">
+              <Terminal className="h-4 w-4 text-sky-300" />
             </div>
-            <div className="flex items-center gap-1.5" dir="ltr">
-              <span className="font-bold text-white tracking-tight">
-                VfarzadV
-              </span>
-              <span className="text-xs font-mono px-2 py-0.5 rounded-md bg-sky-400/10 text-sky-400 border border-sky-400/20">
-                Dev
-              </span>
+            <div className="flex items-baseline gap-1" dir="ltr">
+              <span className="text-[15px] font-bold tracking-tight text-white">VfarzadV</span>
+              <span className="rounded-md border border-sky-400/20 bg-sky-400/10 px-1.5 py-0.5 font-mono text-[10px] text-sky-300">Dev</span>
             </div>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-1">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="px-3 py-2 rounded-xl text-sm text-slate-300 hover:text-white hover:bg-slate-900 transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
+          <nav className="hidden items-center gap-0.5 lg:flex">
+            {navLinks.map((link) => {
+              const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`rounded-lg px-3 py-2 text-[13px] transition ${
+                    active
+                      ? "bg-sky-400/[0.08] text-sky-300"
+                      : "text-slate-400 hover:bg-white/[0.04] hover:text-white"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
           </nav>
         </div>
 
         <div className="flex items-center gap-2.5">
           <Link
             href="/search"
-            className="inline-flex items-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 px-3 py-2 text-xs text-slate-400 hover:text-slate-200 transition-colors"
+            className="hidden h-9 items-center gap-2 rounded-xl border border-white/[0.07] bg-white/[0.03] px-3 text-xs text-slate-400 transition hover:border-sky-400/20 hover:text-slate-200 sm:inline-flex"
           >
-            <Search className="w-3.5 h-3.5 text-sky-400" />
-            <span className="hidden sm:inline">جستجو...</span>
-            <kbd
-              dir="ltr"
-              className="hidden sm:inline-block text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-950 border border-slate-800 text-slate-500"
-            >
-              Ctrl K
-            </kbd>
+            <Search className="h-3.5 w-3.5 text-sky-300" />
+            <span>جستجو</span>
+            <kbd dir="ltr" className="rounded border border-white/[0.07] bg-[#080d1a] px-1.5 py-0.5 font-mono text-[9px] text-slate-500">Ctrl K</kbd>
           </Link>
 
           <a
             href={mainSiteUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-sky-400/15 to-indigo-500/15 hover:from-sky-400/25 hover:to-indigo-500/25 border border-sky-400/30 px-3.5 py-2 text-xs font-medium text-sky-300 transition-colors"
+            className="hidden h-9 items-center gap-1.5 rounded-xl border border-sky-400/20 bg-sky-400/[0.08] px-3.5 text-xs font-medium text-sky-300 transition hover:bg-sky-400/[0.13] md:inline-flex"
           >
             <span>پورتفولیو اصلی</span>
-            <ArrowUpLeft className="w-3.5 h-3.5" />
+            <ArrowUpLeft className="h-3.5 w-3.5" />
           </a>
+
+          <button
+            type="button"
+            aria-label={menuOpen ? "بستن منو" : "باز کردن منو"}
+            onClick={() => setMenuOpen((open) => !open)}
+            className="grid h-9 w-9 place-items-center rounded-xl border border-white/[0.07] bg-white/[0.03] text-slate-300 lg:hidden"
+          >
+            {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
         </div>
       </div>
+
+      {menuOpen && (
+        <div className="border-t border-white/[0.07] bg-[#0d1322] px-4 py-3 lg:hidden">
+          <nav className="mx-auto grid max-w-[1180px] grid-cols-2 gap-1 sm:grid-cols-3">
+            {navLinks.map((link) => {
+              const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className={`rounded-xl px-3 py-3 text-sm transition ${
+                    active ? "bg-sky-400/[0.09] text-sky-300" : "text-slate-400 hover:bg-white/[0.04] hover:text-white"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

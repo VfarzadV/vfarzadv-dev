@@ -89,11 +89,12 @@ export default async function AdminDashboardPage() {
   ];
 
   return (
-    <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-4">
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">داشبورد مدیریت</h1>
-          <p className="text-sm text-slate-400 mt-1">
+          <p className="mb-2 text-[11px] font-medium text-sky-400">نمای کلی مجموعه</p>
+          <h1 className="text-2xl font-bold text-white sm:text-[28px]">داشبورد مدیریت</h1>
+          <p className="mt-1.5 text-sm text-slate-400">
             نمای کلی محتوا و آمار پلتفرم VfarzadV Dev
           </p>
         </div>
@@ -101,7 +102,7 @@ export default async function AdminDashboardPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/admin/articles/new"
-            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-4 py-2.5 text-sm hover:opacity-95 transition-opacity"
+            className="inline-flex h-11 items-center gap-2 rounded-xl bg-sky-400 px-4 text-sm font-bold text-slate-950 transition hover:bg-sky-300"
           >
             <Plus className="w-4 h-4" />
             <span>مقاله جدید</span>
@@ -109,7 +110,7 @@ export default async function AdminDashboardPage() {
 
           <Link
             href="/admin/components/new"
-            className="inline-flex items-center gap-2 rounded-xl bg-slate-900 border border-slate-700 hover:border-sky-400/50 text-slate-200 px-4 py-2.5 text-sm transition-colors"
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.035] px-4 text-sm text-slate-200 transition hover:border-sky-400/30 hover:bg-sky-400/[0.06]"
           >
             <Plus className="w-4 h-4 text-sky-400" />
             <span>کامپوننت جدید</span>
@@ -117,53 +118,53 @@ export default async function AdminDashboardPage() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {stats.map((stat) => {
           const Icon = stat.icon;
           return (
             <div
               key={stat.label}
-              className="rounded-2xl bg-slate-900 border border-slate-800 p-5 flex items-start justify-between"
+              className="group flex min-h-36 items-start justify-between rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 transition hover:-translate-y-0.5 hover:border-sky-400/20"
             >
               <div>
-                <p className="text-sm text-slate-400">{stat.label}</p>
-                <p className="text-3xl font-bold text-white mt-2">
+                <p className="text-xs text-slate-400">{stat.label}</p>
+                <p className="mt-3 text-3xl font-bold tracking-tight text-white">
                   {stat.value}
                 </p>
-                <p className="text-xs text-slate-500 mt-1.5">{stat.sub}</p>
+                <p className="mt-2 text-[11px] leading-5 text-slate-500">{stat.sub}</p>
               </div>
-              <div className="w-10 h-10 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center">
-                <Icon className="w-5 h-5 text-sky-400" />
+              <div className="grid h-10 w-10 place-items-center rounded-xl border border-sky-400/10 bg-sky-400/[0.07]">
+                <Icon className="h-5 w-5 text-sky-300" />
               </div>
             </div>
           );
         })}
       </div>
 
-      <div className="rounded-2xl bg-slate-900 border border-slate-800 p-6">
-        <div className="flex items-center justify-between mb-4">
+      <div className="overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0d1322]">
+        <div className="flex items-center justify-between border-b border-white/[0.07] px-5 py-4">
           <h2 className="text-base font-semibold text-white">
             آخرین مقالات ثبت‌شده
           </h2>
           <Link
             href="/admin/articles"
-            className="text-xs text-sky-400 hover:underline"
+            className="text-xs text-sky-400 transition hover:text-sky-300"
           >
             مشاهده همه
           </Link>
         </div>
 
         {recentArticlesRes.data && recentArticlesRes.data.length > 0 ? (
-          <div className="divide-y divide-slate-800">
+          <div className="divide-y divide-white/[0.06]">
             {recentArticlesRes.data.map((article) => (
               <div
                 key={article.id}
-                className="py-3.5 flex items-center justify-between gap-4"
+                className="flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-white/[0.025]"
               >
                 <div>
                   <Link
                     href={`/admin/articles/${article.id}`}
-                    className="text-sm font-medium text-slate-200 hover:text-sky-400 transition-colors"
+                    className="text-sm font-medium text-slate-200 transition hover:text-sky-300"
                   >
                     {article.title}
                   </Link>

@@ -12,8 +12,9 @@ export default async function AdminArticlesPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
+          <p className="mb-2 text-[11px] font-medium text-sky-400">محتوای ژورنال</p>
           <h1 className="text-2xl font-bold text-white">
             مدیریت مقالات ژورنال
           </h1>
@@ -24,18 +25,18 @@ export default async function AdminArticlesPage() {
 
         <Link
           href="/admin/articles/new"
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-4 py-2.5 text-sm hover:opacity-95 transition-opacity"
+          className="inline-flex h-11 items-center gap-2 rounded-xl bg-sky-400 px-4 text-sm font-bold text-slate-950 transition hover:bg-sky-300"
         >
           <Plus className="w-4 h-4" />
           <span>مقاله جدید</span>
         </Link>
       </div>
 
-      <div className="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden">
+      <div className="overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0d1322]">
         <div className="overflow-x-auto">
           <table className="w-full text-right border-collapse">
             <thead>
-              <tr className="border-b border-slate-800 text-xs text-slate-400 bg-slate-950/50">
+              <tr className="border-b border-white/[0.07] bg-white/[0.018] text-xs text-slate-500">
                 <th className="py-3.5 px-4 font-medium">عنوان</th>
                 <th className="py-3.5 px-4 font-medium">مسیر</th>
                 <th className="py-3.5 px-4 font-medium">زمان مطالعه</th>
@@ -43,10 +44,10 @@ export default async function AdminArticlesPage() {
                 <th className="py-3.5 px-4 font-medium">عملیات</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800 text-sm">
+            <tbody className="divide-y divide-white/[0.06] text-sm">
               {articles && articles.length > 0 ? (
                 articles.map((article) => (
-                  <tr key={article.id} className="hover:bg-slate-800/30">
+                  <tr key={article.id} className="transition hover:bg-white/[0.025]">
                     <td className="py-3.5 px-4 font-medium text-white">
                       {article.title}
                     </td>

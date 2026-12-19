@@ -61,18 +61,19 @@ export default async function HomePage() {
   const changelogs = changelogsRes.data ?? [];
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-20">
-      <section className="relative rounded-3xl bg-gradient-to-b from-slate-900 to-slate-950 border border-slate-800 p-8 sm:p-14 overflow-hidden">
-        <div className="absolute -top-24 -left-24 w-72 h-72 rounded-full bg-sky-400/10 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-24 -right-24 w-72 h-72 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none" />
+    <div className="mx-auto max-w-[1180px] px-4 py-8 sm:px-6 sm:py-12">
+      <section className="relative mb-16 overflow-hidden rounded-[28px] border border-white/[0.07] bg-[#0d1322] px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
+        <div className="pointer-events-none absolute inset-0 opacity-[0.035] [background-image:linear-gradient(rgba(255,255,255,.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.5)_1px,transparent_1px)] [background-size:48px_48px]" />
+        <div className="pointer-events-none absolute -left-28 -top-32 h-80 w-80 rounded-full bg-sky-400/[0.09] blur-[110px]" />
+        <div className="pointer-events-none absolute -bottom-32 -right-24 h-72 w-72 rounded-full bg-indigo-500/[0.08] blur-[100px]" />
 
-        <div className="relative max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full bg-sky-400/10 border border-sky-400/20 px-3.5 py-1.5 text-xs text-sky-300">
-            <Sparkles className="w-3.5 h-3.5" />
+        <div className="relative max-w-4xl space-y-6">
+          <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/15 bg-sky-400/[0.07] px-3.5 py-1.5 text-xs text-sky-300">
+            <Sparkles className="h-3.5 w-3.5" />
             <span>پلتفرم فنی و آزمایشگاه توسعه وب VfarzadV</span>
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+          <h1 className="max-w-3xl text-3xl font-bold leading-[1.45] text-white sm:text-5xl sm:leading-[1.35]">
             مرجع یادداشت‌های مهندسی،{" "}
             <span className="bg-gradient-to-l from-sky-400 to-indigo-400 bg-clip-text text-transparent">
               ابزارهای برنامه‌نویسی
@@ -80,7 +81,7 @@ export default async function HomePage() {
             و کامپوننت‌های UI
           </h1>
 
-          <p className="text-sm sm:text-base text-slate-400 leading-8">
+          <p className="max-w-3xl text-sm leading-8 text-slate-400 sm:text-base">
             اینجا فضای تخصصی فرزاد وطن‌دوست (Farzad Vatandoust) برای به اشتراک
             گذاشتن تجربه‌های واقعی توسعه فرانت‌اند با React، Next.js و TypeScript،
             ارائه ابزارهای سریع برای برنامه‌نویسان و نمایش کامپوننت‌های آماده
@@ -90,7 +91,7 @@ export default async function HomePage() {
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
               href="/journal"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-5 py-3 text-sm hover:opacity-95 transition-opacity"
+              className="inline-flex h-12 items-center gap-2 rounded-xl bg-sky-400 px-5 text-sm font-bold text-slate-950 transition hover:bg-sky-300"
             >
               <BookOpen className="w-4 h-4" />
               <span>مطالعه ژورنال فنی</span>
@@ -98,7 +99,7 @@ export default async function HomePage() {
 
             <Link
               href="/tools"
-              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-5 py-3 text-sm transition-colors"
+              className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.035] px-5 text-sm text-slate-200 transition hover:border-sky-400/30 hover:bg-sky-400/[0.06]"
             >
               <Wrench className="w-4 h-4 text-sky-400" />
               <span>ابزارهای برنامه‌نویسی</span>
@@ -106,7 +107,7 @@ export default async function HomePage() {
 
             <Link
               href="/ui"
-              className="inline-flex items-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-5 py-3 text-sm transition-colors"
+              className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.035] px-5 text-sm text-slate-200 transition hover:border-indigo-400/30 hover:bg-indigo-400/[0.06]"
             >
               <Layers className="w-4 h-4 text-indigo-400" />
               <span>کتابخانه کامپوننت‌ها</span>
@@ -115,7 +116,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="space-y-6">
+      <section className="mb-16 space-y-6">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-xl font-bold text-white">تازه‌ترین مقالات ژورنال</h2>
@@ -138,7 +139,7 @@ export default async function HomePage() {
               <Link
                 key={article.id}
                 href={`/journal/${article.slug}`}
-                className="group rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-400/50 p-6 flex flex-col justify-between transition-colors"
+                className="group flex flex-col justify-between rounded-2xl border border-white/[0.07] bg-[#0d1322] p-6 transition hover:-translate-y-0.5 hover:border-sky-400/25"
               >
                 <div className="space-y-3">
                   <div className="flex items-center gap-2 text-xs text-slate-400">
@@ -167,7 +168,7 @@ export default async function HomePage() {
         )}
       </section>
 
-      <section className="space-y-6">
+      <section className="mb-16 space-y-6">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-xl font-bold text-white">ابزارهای کاربردی توسعه‌دهندگان</h2>
@@ -189,7 +190,7 @@ export default async function HomePage() {
             <Link
               key={tool.slug}
               href={`/tools/${tool.slug}`}
-              className="group rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-400/50 p-5 flex flex-col justify-between transition-colors"
+              className="group flex flex-col justify-between rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 transition hover:-translate-y-0.5 hover:border-indigo-400/25"
             >
               <div className="space-y-2.5">
                 <div className="w-9 h-9 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center">
@@ -215,7 +216,7 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         <section className="lg:col-span-2 space-y-5">
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold text-white">کامپوننت‌های UI</h2>
@@ -234,7 +235,7 @@ export default async function HomePage() {
                 <Link
                   key={item.id}
                   href={`/ui/${item.slug}`}
-                  className="rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-400/50 p-5 space-y-2.5 transition-colors"
+                  className="space-y-2.5 rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 transition hover:-translate-y-0.5 hover:border-sky-400/25"
                 >
                   <span
                     dir="ltr"

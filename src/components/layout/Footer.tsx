@@ -18,8 +18,8 @@ export default function Footer() {
     process.env.NEXT_PUBLIC_MAIN_SITE_URL || "https://vfarzadv.ir";
 
   return (
-    <footer className="border-t border-slate-800/80 bg-slate-950 mt-20">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-10">
+    <footer className="mt-20 border-t border-white/[0.07] bg-[#080d1a]">
+      <div className="mx-auto max-w-[1180px] space-y-10 px-4 py-12 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-3">
             <div className="flex items-center gap-2.5">

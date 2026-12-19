@@ -24,74 +24,121 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div
+    <main
       dir="rtl"
-      className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center px-4"
+      className="relative min-h-screen overflow-hidden bg-[#080d1a] px-4 text-slate-100"
     >
-      <div className="w-full max-w-md rounded-2xl bg-slate-900/90 border border-slate-800 p-8 shadow-2xl shadow-indigo-500/5">
-        <div className="flex flex-col items-center text-center mb-8">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-tr from-sky-400/20 to-indigo-500/20 border border-sky-400/30 flex items-center justify-center mb-4">
-            <ShieldCheck className="w-6 h-6 text-sky-400" />
-          </div>
-          <h1 className="text-xl font-bold text-white">ورود به پنل مدیریت</h1>
-          <p className="text-sm text-slate-400 mt-1">
-            VfarzadV Dev Admin Console
-          </p>
-        </div>
-
-        <form onSubmit={handleSubmit} className="space-y-5">
-          <div>
-            <label className="block text-sm font-medium text-slate-300 mb-2">
-              ایمیل ادمین
-            </label>
-            <div className="relative">
-              <Mail className="w-4 h-4 text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="email"
-                required
-                dir="ltr"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@vfarzadv.ir"
-                className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-400 focus:outline-none pr-10 pl-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 transition-colors"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium text-slate-300 mb-2">
-              رمز عبور
-            </label>
-            <div className="relative">
-              <Lock className="w-4 h-4 text-slate-500 absolute right-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="password"
-                required
-                dir="ltr"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-400 focus:outline-none pr-10 pl-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 transition-colors"
-              />
-            </div>
-          </div>
-
-          {error && (
-            <div className="rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-xs text-red-400">
-              {error}
-            </div>
-          )}
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 hover:opacity-95 disabled:opacity-50 text-slate-950 font-semibold py-2.5 text-sm flex items-center justify-center gap-2 transition-opacity cursor-pointer"
-          >
-            <span>{loading ? "در حال بررسی..." : "ورود به داشبورد"}</span>
-            <ArrowLeft className="w-4 h-4" />
-          </button>
-        </form>
+      <div className="pointer-events-none absolute inset-0">
+        <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-sky-400/[0.07] blur-[110px]" />
+        <div className="absolute -bottom-40 -left-20 h-[420px] w-[420px] rounded-full bg-indigo-500/[0.08] blur-[120px]" />
+        <div className="absolute inset-0 opacity-[0.025] [background-image:linear-gradient(rgba(255,255,255,.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.5)_1px,transparent_1px)] [background-size:48px_48px]" />
       </div>
-    </div>
+
+      <div className="relative mx-auto flex min-h-screen max-w-5xl items-center justify-center py-10">
+        <div className="grid w-full overflow-hidden rounded-[28px] border border-white/[0.08] bg-[#0d1322]/90 shadow-[0_30px_100px_rgba(0,0,0,.35)] backdrop-blur-xl lg:grid-cols-[1fr_420px]">
+          <section className="hidden min-h-[560px] flex-col justify-between border-l border-white/[0.07] p-10 lg:flex">
+            <div className="flex items-center gap-3">
+              <span className="grid h-10 w-10 place-items-center rounded-xl border border-sky-400/20 bg-sky-400/10 text-sm font-black text-sky-300">
+                VF
+              </span>
+              <div>
+                <p className="text-sm font-bold text-white">کنسول مدیریت</p>
+                <p className="mt-0.5 text-[10px] tracking-[0.18em] text-slate-500" dir="ltr">
+                  VFARZADV DEV
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-5">
+              <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/15 bg-sky-400/[0.07] px-3 py-1.5 text-xs text-sky-300">
+                <ShieldCheck className="h-3.5 w-3.5" />
+                دسترسی امن ادمین
+              </span>
+              <h1 className="max-w-md text-3xl font-bold leading-[1.55] text-white">
+                مدیریت هوشمند محتوا و پروژه‌های VfarzadV
+              </h1>
+              <p className="max-w-md text-sm leading-7 text-slate-400">
+                مقالات، کامپوننت‌ها، پروژه‌ها و رسانه‌ها را از یک محیط یکپارچه و حرفه‌ای مدیریت کنید.
+              </p>
+            </div>
+
+            <p className="text-[11px] text-slate-600" dir="ltr">
+              © 2026 VFARZADV DEV
+            </p>
+          </section>
+
+          <section className="flex min-h-[560px] flex-col justify-center p-6 sm:p-10">
+            <div className="mb-8 lg:hidden">
+              <div className="mb-5 flex items-center gap-3">
+                <span className="grid h-10 w-10 place-items-center rounded-xl border border-sky-400/20 bg-sky-400/10 text-sm font-black text-sky-300">
+                  VF
+                </span>
+                <span className="text-sm font-bold text-white">کنسول مدیریت</span>
+              </div>
+            </div>
+
+            <div className="mb-7">
+              <h2 className="text-xl font-bold text-white">خوش آمدید</h2>
+              <p className="mt-2 text-sm text-slate-400">
+                برای ورود، اطلاعات حساب مدیر را وارد کنید.
+              </p>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div>
+                <label className="mb-2 block text-xs font-medium text-slate-300">
+                  ایمیل ادمین
+                </label>
+                <div className="relative">
+                  <Mail className="absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                  <input
+                    type="email"
+                    required
+                    dir="ltr"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="admin@vfarzadv.ir"
+                    className="h-12 w-full rounded-xl border border-white/[0.08] bg-white/[0.025] pr-10 pl-4 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-sky-400/60 focus:bg-sky-400/[0.025] focus:ring-4 focus:ring-sky-400/[0.05]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="mb-2 block text-xs font-medium text-slate-300">
+                  رمز عبور
+                </label>
+                <div className="relative">
+                  <Lock className="absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                  <input
+                    type="password"
+                    required
+                    dir="ltr"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    placeholder="••••••••"
+                    className="h-12 w-full rounded-xl border border-white/[0.08] bg-white/[0.025] pr-10 pl-4 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-sky-400/60 focus:bg-sky-400/[0.025] focus:ring-4 focus:ring-sky-400/[0.05]"
+                  />
+                </div>
+              </div>
+
+              {error && (
+                <div className="rounded-xl border border-red-400/20 bg-red-500/[0.08] px-4 py-3 text-xs leading-6 text-red-300">
+                  {error}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={loading}
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-sky-400 text-sm font-bold text-slate-950 transition hover:bg-sky-300 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                <span>{loading ? "در حال بررسی..." : "ورود به داشبورد"}</span>
+                <ArrowLeft className="h-4 w-4" />
+              </button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
   );
 }
