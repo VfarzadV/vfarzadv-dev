@@ -39,6 +39,38 @@ export const DEVELOPER_TOOLS: DeveloperToolMeta[] = [
       "محیط تست سریع کدهای HTML، CSS و JavaScript در مرورگر با iframe ایزوله.",
     badge: "Sandbox",
   },
+  {
+    slug: "css-layout-builder",
+    title: "CSS Grid & Flexbox Builder",
+    subtitle: "Visual CSS Layout Generator",
+    description:
+      "چیدمان Grid یا Flexbox را تنظیم کنید، پیش‌نمایش بگیرید و CSS آماده کپی کنید.",
+    badge: "CSS Layout",
+  },
+  {
+    slug: "css-gradient-generator",
+    title: "CSS Gradient Generator",
+    subtitle: "Live Gradient Preview",
+    description:
+      "رنگ‌ها و زاویهٔ گرادیان را تنظیم کنید و کد CSS آن را دریافت کنید.",
+    badge: "CSS",
+  },
+  {
+    slug: "color-contrast-checker",
+    title: "Color Contrast Checker",
+    subtitle: "WCAG Contrast Checker",
+    description:
+      "کنتراست متن و پس‌زمینه را بررسی کنید و نتیجهٔ استانداردهای WCAG را ببینید.",
+    badge: "Accessibility",
+  },
+  {
+    slug: "css-clamp-generator",
+    title: "CSS Clamp Generator",
+    subtitle: "Fluid Typography & Spacing",
+    description:
+      "برای تایپوگرافی و فاصله‌گذاری واکنش‌گرا، مقدارهای CSS clamp() بسازید.",
+    badge: "Responsive CSS",
+  },
 ];
 
 export function getToolBySlug(slug: string): DeveloperToolMeta | undefined {

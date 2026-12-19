@@ -34,7 +34,7 @@ export default async function ToolDetailPage({
   }
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+    <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-6 space-y-8">
       <JsonLd
         data={{
           "@context": "https://schema.org",
