@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Search, FileText, Wrench, Layers, FolderGit2 } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { DEVELOPER_TOOLS } from "@/lib/tools-registry";
+import MotionCard from "@/components/motion/MotionCard";
 
 export const metadata: Metadata = {
   title: "جستجو",
@@ -100,16 +101,17 @@ export default async function SearchPage({
         {articles.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {articles.map((item) => (
+              <MotionCard key={item.id} className="h-full">
               <Link
-                key={item.id}
                 href={`/journal/${item.slug}`}
-                className="rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-400/50 p-5 space-y-2 transition-colors"
+                className="block h-full space-y-2 rounded-2xl border border-slate-800 bg-slate-900 p-5 transition-colors hover:border-sky-400/50"
               >
                 <h2 className="text-sm font-bold text-white">{item.title}</h2>
                 <p className="text-xs text-slate-400 line-clamp-2 leading-6">
                   {item.excerpt}
                 </p>
               </Link>
+              </MotionCard>
             ))}
           </div>
         ) : (
@@ -127,10 +129,10 @@ export default async function SearchPage({
         {tools.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {tools.map((tool) => (
+              <MotionCard key={tool.slug} className="h-full">
               <Link
-                key={tool.slug}
                 href={`/tools/${tool.slug}`}
-                className="rounded-2xl bg-slate-900 border border-slate-800 hover:border-indigo-400/50 p-5 space-y-1.5 transition-colors"
+                className="block h-full space-y-1.5 rounded-2xl border border-slate-800 bg-slate-900 p-5 transition-colors hover:border-indigo-400/50"
               >
                 <h2 dir="ltr" className="text-sm font-bold text-white">
                   {tool.title}
@@ -139,6 +141,7 @@ export default async function SearchPage({
                   {tool.description}
                 </p>
               </Link>
+              </MotionCard>
             ))}
           </div>
         ) : (
@@ -154,16 +157,17 @@ export default async function SearchPage({
         {components.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {components.map((item) => (
+              <MotionCard key={item.id} className="h-full">
               <Link
-                key={item.id}
                 href={`/ui/${item.slug}`}
-                className="rounded-2xl bg-slate-900 border border-slate-800 hover:border-emerald-400/50 p-5 space-y-1.5 transition-colors"
+                className="block h-full space-y-1.5 rounded-2xl border border-slate-800 bg-slate-900 p-5 transition-colors hover:border-emerald-400/50"
               >
                 <h2 className="text-sm font-bold text-white">{item.title}</h2>
                 <p className="text-xs text-slate-400 line-clamp-2 leading-6">
                   {item.description}
                 </p>
               </Link>
+              </MotionCard>
             ))}
           </div>
         ) : (
@@ -181,16 +185,17 @@ export default async function SearchPage({
         {projects.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {projects.map((item) => (
+              <MotionCard key={item.id} className="h-full">
               <Link
-                key={item.id}
                 href="/projects"
-                className="rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-400/50 p-5 space-y-1.5 transition-colors"
+                className="block h-full space-y-1.5 rounded-2xl border border-slate-800 bg-slate-900 p-5 transition-colors hover:border-sky-400/50"
               >
                 <h2 className="text-sm font-bold text-white">{item.title}</h2>
                 <p className="text-xs text-slate-400 line-clamp-2 leading-6">
                   {item.description}
                 </p>
               </Link>
+              </MotionCard>
             ))}
           </div>
         ) : (

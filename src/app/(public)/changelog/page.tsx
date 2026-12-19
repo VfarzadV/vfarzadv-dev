@@ -1,6 +1,7 @@
 import { History, Sparkles, Wrench, Bug, FileText } from "lucide-react";
 import type { Metadata } from "next";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import MotionCard from "@/components/motion/MotionCard";
 import type { ChangeType } from "@/types/database";
 
 const changeTypeMeta: Record<
@@ -79,7 +80,7 @@ export default async function ChangelogPage() {
             );
 
             return (
-              <div key={item.id} className="relative">
+              <MotionCard key={item.id} className="relative">
                 <span className="w-3 h-3 rounded-full bg-sky-400 ring-4 ring-slate-950 absolute -right-[30px] top-6" />
 
                 <div className="rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-3">
@@ -110,7 +111,7 @@ export default async function ChangelogPage() {
                     {item.description}
                   </p>
                 </div>
-              </div>
+              </MotionCard>
             );
           })}
         </div>

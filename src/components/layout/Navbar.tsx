@@ -47,11 +47,18 @@ export default function Navbar() {
                   href={link.href}
                   className={`relative rounded-lg px-3 py-2 text-[13px] transition-all ${
                     active
-                      ? "bg-sky-400/[0.09] text-sky-200"
+                      ? "text-sky-200"
                       : "text-slate-400 hover:-translate-y-px hover:bg-indigo-400/[0.07] hover:text-white"
                   }`}
                 >
-                  {link.label}
+                  {active && (
+                    <motion.span
+                      layoutId="public-nav-active"
+                      className="absolute inset-0 rounded-lg bg-sky-400/[0.09]"
+                      transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                    />
+                  )}
+                  <span className="relative z-10">{link.label}</span>
                 </Link>
               );
             })}

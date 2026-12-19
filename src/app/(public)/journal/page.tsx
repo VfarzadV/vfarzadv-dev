@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowLeft, Clock, Folder, Tag as TagIcon } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import MotionCard from "@/components/motion/MotionCard";
 
 const PAGE_SIZE = 6;
 
@@ -162,9 +163,9 @@ export default async function JournalPage({
               .filter((tag) => tag !== undefined);
 
             return (
+              <MotionCard key={article.id} className="h-full">
               <article
-                key={article.id}
-                className="group overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0d1322] transition-all hover:-translate-y-1 hover:border-sky-400/25 hover:shadow-[0_16px_40px_rgba(56,189,248,.06)] flex flex-col justify-between"
+                className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0d1322] transition-all hover:border-sky-400/25 hover:shadow-[0_16px_40px_rgba(56,189,248,.06)]"
               >
                 <div>
                   {article.cover_image && (
@@ -227,6 +228,7 @@ export default async function JournalPage({
                   </Link>
                 </div>
               </article>
+              </MotionCard>
             );
           })}
         </div>

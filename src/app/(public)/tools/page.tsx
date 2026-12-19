@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Wrench, ArrowLeft } from "lucide-react";
 import { DEVELOPER_TOOLS } from "@/lib/tools-registry";
+import MotionCard from "@/components/motion/MotionCard";
 
 export const metadata: Metadata = {
   title: "ابزارهای آنلاین توسعه‌دهندگان",
@@ -25,10 +26,10 @@ export default function ToolsIndexPage() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {DEVELOPER_TOOLS.map((tool) => (
+          <MotionCard key={tool.slug} className="h-full">
           <Link
-            key={tool.slug}
             href={`/tools/${tool.slug}`}
-            className="group rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-400/50 p-6 flex flex-col justify-between gap-6 transition-colors"
+            className="group flex h-full flex-col justify-between gap-6 rounded-2xl border border-slate-800 bg-slate-900 p-6 transition-colors hover:border-sky-400/50"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between">
@@ -68,6 +69,7 @@ export default function ToolsIndexPage() {
               <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
             </div>
           </Link>
+          </MotionCard>
         ))}
       </div>
     </div>

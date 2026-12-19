@@ -11,6 +11,7 @@ import {
   Wrench,
 } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
+import MotionCard from "@/components/motion/MotionCard";
 
 export const metadata: Metadata = {
   title: "درباره فرزاد وطن‌دوست",
@@ -110,25 +111,25 @@ export default function AboutPage() {
       </section>
 
       <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="group rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 space-y-2 transition-all hover:-translate-y-1 hover:border-sky-400/25 hover:bg-sky-400/[0.025]">
+        <MotionCard className="group rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 space-y-2 transition-all hover:border-sky-400/25 hover:bg-sky-400/[0.025]">
           <Code2 className="w-5 h-5 text-sky-400" />
           <h2 className="text-sm font-bold text-white">معماری فرانت‌اند</h2>
           <p className="text-xs text-slate-400 leading-6">
             طراحی سیستم‌های ماژولار با تایپ‌سیفتی کامل، رندر ترکیبی SSR/CSR و
             مدیریت وضعیت بهینه.
           </p>
-        </div>
+        </MotionCard>
 
-        <div className="group rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 space-y-2 transition-all hover:-translate-y-1 hover:border-indigo-400/25 hover:bg-indigo-400/[0.025]">
+        <MotionCard className="group rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 space-y-2 transition-all hover:border-indigo-400/25 hover:bg-indigo-400/[0.025]">
           <Cpu className="w-5 h-5 text-indigo-400" />
           <h2 className="text-sm font-bold text-white">پرفورمنس و سئو فنی</h2>
           <p className="text-xs text-slate-400 leading-6">
             بهینه‌سازی Core Web Vitals، متادیتای پویا، داده‌های ساختاریافته
             JSON-LD و دسترس‌پذیری استاندارد.
           </p>
-        </div>
+        </MotionCard>
 
-        <div className="group rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 space-y-2 transition-all hover:-translate-y-1 hover:border-emerald-400/25 hover:bg-emerald-400/[0.025]">
+        <MotionCard className="group rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 space-y-2 transition-all hover:border-emerald-400/25 hover:bg-emerald-400/[0.025]">
           <Layers className="w-5 h-5 text-emerald-400" />
           <h2 className="text-sm font-bold text-white">
             تجربه کاربری و گرافیک
@@ -136,7 +137,7 @@ export default function AboutPage() {
           <p className="text-xs text-slate-400 leading-6">
             پیاده‌سازی رابط‌های مدرن و انیمیشن‌های روان و دسترس‌پذیر با Framer Motion.
           </p>
-        </div>
+        </MotionCard>
       </section>
 
       <section className="rounded-2xl border border-white/[0.07] bg-[#0d1322] p-6 space-y-4">
@@ -162,18 +163,19 @@ export default function AboutPage() {
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {profiles.map((profile) => (
-            <a
-              key={profile.label}
-              href={profile.href}
-              target="_blank"
-              rel="noreferrer"
-              className="group flex items-center justify-between rounded-xl border border-white/[0.07] bg-white/[0.025] px-4 py-3 text-xs text-slate-300 transition-all hover:-translate-y-0.5 hover:border-sky-400/25 hover:bg-sky-400/[0.07] hover:text-white"
-            >
-              <span dir="ltr" className="font-mono">
-                {profile.label}
-              </span>
-              <ExternalLink className="w-3.5 h-3.5 text-sky-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
+            <MotionCard key={profile.label} className="h-full">
+              <a
+                href={profile.href}
+                target="_blank"
+                rel="noreferrer"
+                className="group flex h-full items-center justify-between rounded-xl border border-white/[0.07] bg-white/[0.025] px-4 py-3 text-xs text-slate-300 transition-all hover:border-sky-400/25 hover:bg-sky-400/[0.07] hover:text-white"
+              >
+                <span dir="ltr" className="font-mono">
+                  {profile.label}
+                </span>
+                <ExternalLink className="w-3.5 h-3.5 text-sky-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </a>
+            </MotionCard>
           ))}
         </div>
       </section>

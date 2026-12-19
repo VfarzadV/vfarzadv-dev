@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Layers, ArrowLeft, Folder } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { SafeComponentPreview } from "@/components/ui-registry/registry";
+import MotionCard from "@/components/motion/MotionCard";
 
 export const metadata: Metadata = {
   title: "کتابخانه کامپوننت‌های React و Tailwind",
@@ -90,9 +91,9 @@ export default async function UiLibraryPage({
               : null;
 
             return (
-              <div
+              <MotionCard
                 key={item.id}
-                className="rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-400/40 overflow-hidden flex flex-col justify-between transition-colors"
+                className="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 transition-colors hover:border-sky-400/40"
               >
                 <div>
                   <div className="h-44 bg-slate-950 border-b border-slate-800 p-4 flex items-center justify-center overflow-hidden">
@@ -127,7 +128,7 @@ export default async function UiLibraryPage({
                     <ArrowLeft className="w-3.5 h-3.5" />
                   </Link>
                 </div>
-              </div>
+              </MotionCard>
             );
           })}
         </div>

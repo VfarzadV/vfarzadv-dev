@@ -1,6 +1,7 @@
 import { ExternalLink, FolderGit2, Star } from "lucide-react";
 import type { Metadata } from "next";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
+import MotionCard from "@/components/motion/MotionCard";
 
 export const metadata: Metadata = {
   title: "پروژه‌ها و نمونه‌کارهای فرانت‌اند",
@@ -37,9 +38,9 @@ export default async function ProjectsPage() {
       {items.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {items.map((project) => (
+            <MotionCard key={project.id} className="h-full">
             <article
-              key={project.id}
-              className="rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-400/40 overflow-hidden flex flex-col justify-between transition-colors"
+              className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 transition-colors hover:border-sky-400/40"
             >
               <div>
                 {project.cover_image && (
@@ -111,6 +112,7 @@ export default async function ProjectsPage() {
                 )}
               </div>
             </article>
+            </MotionCard>
           ))}
         </div>
       ) : (

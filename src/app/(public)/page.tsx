@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import JsonLd from "@/components/seo/JsonLd";
+import MotionCard from "@/components/motion/MotionCard";
 
 export const metadata: Metadata = {
   title: "ژورنال، ابزارها و کتابخانه کامپوننت‌های فرانت‌اند",
@@ -173,8 +174,8 @@ export default async function HomePage() {
         {articles.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {articles.map((article) => (
+              <MotionCard key={article.id} className="h-full">
               <Link
-                key={article.id}
                 href={`/journal/${article.slug}`}
                 className="group flex flex-col justify-between rounded-2xl border border-white/[0.07] bg-[#0d1322] p-6 transition hover:-translate-y-0.5 hover:border-sky-400/25"
               >
@@ -196,6 +197,7 @@ export default async function HomePage() {
                   <ArrowLeft className="w-3.5 h-3.5 group-hover:-translate-x-1 transition-transform" />
                 </div>
               </Link>
+              </MotionCard>
             ))}
           </div>
         ) : (
@@ -224,11 +226,11 @@ export default async function HomePage() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {featuredTools.map((tool) => (
-            <Link
-              key={tool.slug}
-              href={`/tools/${tool.slug}`}
-              className="group flex flex-col justify-between rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 transition hover:-translate-y-0.5 hover:border-indigo-400/25"
-            >
+            <MotionCard key={tool.slug} className="h-full">
+              <Link
+                href={`/tools/${tool.slug}`}
+                className="group flex h-full flex-col justify-between rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 transition hover:border-indigo-400/25"
+              >
               <div className="space-y-2.5">
                 <div className="w-9 h-9 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center">
                   <Wrench className="w-4 h-4 text-sky-400" />
@@ -248,7 +250,8 @@ export default async function HomePage() {
                 <span>اجرای ابزار</span>
                 <ArrowLeft className="w-3.5 h-3.5" />
               </div>
-            </Link>
+              </Link>
+            </MotionCard>
           ))}
         </div>
       </section>
@@ -269,11 +272,11 @@ export default async function HomePage() {
           {components.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               {components.map((item) => (
-                <Link
-                  key={item.id}
-                  href={`/ui/${item.slug}`}
-                  className="space-y-2.5 rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 transition hover:-translate-y-0.5 hover:border-sky-400/25"
-                >
+                <MotionCard key={item.id} className="h-full">
+                  <Link
+                    href={`/ui/${item.slug}`}
+                    className="block h-full space-y-2.5 rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 transition hover:border-sky-400/25"
+                  >
                   <span
                     dir="ltr"
                     className="inline-block text-[11px] font-mono px-2 py-0.5 rounded bg-slate-950 border border-slate-800 text-sky-400"
@@ -284,7 +287,8 @@ export default async function HomePage() {
                   <p className="text-xs text-slate-400 line-clamp-2 leading-5">
                     {item.description}
                   </p>
-                </Link>
+                  </Link>
+                </MotionCard>
               ))}
             </div>
           ) : (

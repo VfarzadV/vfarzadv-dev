@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Copy, Check, Eye, Code2 } from "lucide-react";
 import { SafeComponentPreview } from "@/components/ui-registry/registry";
 
@@ -17,6 +18,7 @@ export default function ComponentShowcase({
   const [activeTab, setActiveTab] = useState<"both" | "preview" | "code">(
     "both",
   );
+  const reduceMotion = useReducedMotion();
 
   async function handleCopy() {
     await navigator.clipboard.writeText(code);
@@ -31,37 +33,58 @@ export default function ComponentShowcase({
           <button
             type="button"
             onClick={() => setActiveTab("both")}
-            className={`px-3 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
+            className={`relative px-3 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
               activeTab === "both"
-                ? "bg-slate-800 text-sky-400"
+                ? "text-sky-400"
                 : "text-slate-400 hover:text-white"
             }`}
           >
-            ترکیبی
+            {activeTab === "both" && (
+              <motion.span
+                layoutId="component-showcase-tab"
+                className="absolute inset-0 rounded-lg bg-slate-800"
+                transition={{ type: "spring", stiffness: 420, damping: 34 }}
+              />
+            )}
+            <span className="relative z-10">ترکیبی</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab("preview")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
+            className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
               activeTab === "preview"
-                ? "bg-slate-800 text-sky-400"
+                ? "text-sky-400"
                 : "text-slate-400 hover:text-white"
             }`}
           >
-            <Eye className="w-3.5 h-3.5" />
-            <span>پیش‌نمایش</span>
+            {activeTab === "preview" && (
+              <motion.span
+                layoutId="component-showcase-tab"
+                className="absolute inset-0 rounded-lg bg-slate-800"
+                transition={{ type: "spring", stiffness: 420, damping: 34 }}
+              />
+            )}
+            <Eye className="relative z-10 w-3.5 h-3.5" />
+            <span className="relative z-10">پیش‌نمایش</span>
           </button>
           <button
             type="button"
             onClick={() => setActiveTab("code")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
+            className={`relative inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
               activeTab === "code"
-                ? "bg-slate-800 text-sky-400"
+                ? "text-sky-400"
                 : "text-slate-400 hover:text-white"
             }`}
           >
-            <Code2 className="w-3.5 h-3.5" />
-            <span>کد</span>
+            {activeTab === "code" && (
+              <motion.span
+                layoutId="component-showcase-tab"
+                className="absolute inset-0 rounded-lg bg-slate-800"
+                transition={{ type: "spring", stiffness: 420, damping: 34 }}
+              />
+            )}
+            <Code2 className="relative z-10 w-3.5 h-3.5" />
+            <span className="relative z-10">کد</span>
           </button>
         </div>
 
@@ -92,13 +115,31 @@ export default function ComponentShowcase({
         </div>
       </div>
 
+      <AnimatePresence mode="wait" initial={false}>
       {(activeTab === "both" || activeTab === "preview") && (
+        <motion.div
+          key="preview-panel"
+          initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: reduceMotion ? 0 : 0.18 }}
+        >
         <div className="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950/30 border border-slate-800 p-8 min-h-[240px] flex items-center justify-center">
           <SafeComponentPreview previewKey={previewKey} />
         </div>
+        </motion.div>
       )}
+      </AnimatePresence>
 
+      <AnimatePresence mode="wait" initial={false}>
       {(activeTab === "both" || activeTab === "code") && (
+        <motion.div
+          key="code-panel"
+          initial={reduceMotion ? false : { opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -6 }}
+          transition={{ duration: reduceMotion ? 0 : 0.18 }}
+        >
         <div className="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden">
           <div className="px-4 py-2.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
             <span dir="ltr" className="text-xs font-mono text-sky-400">
@@ -115,7 +156,9 @@ export default function ComponentShowcase({
             {code}
           </pre>
         </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </div>
   );
 }
