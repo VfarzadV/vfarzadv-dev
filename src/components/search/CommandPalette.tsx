@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Search, X, FileText, Wrench, Layers, FolderGit2 } from "lucide-react";
 import { DEVELOPER_TOOLS } from "@/lib/tools-registry";
+import { useSearchStore } from "@/lib/search-store";
 
 const quickRoutes = [
   { label: "صفحه اصلی", href: "/", group: "مسیرها" },
@@ -16,25 +18,27 @@ const quickRoutes = [
 ];
 
 export default function CommandPalette() {
-  const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
+  const open = useSearchStore((state) => state.isOpen);
+  const query = useSearchStore((state) => state.query);
+  const close = useSearchStore((state) => state.close);
+  const toggle = useSearchStore((state) => state.toggle);
+  const setQuery = useSearchStore((state) => state.setQuery);
+  const reduceMotion = useReducedMotion();
   const router = useRouter();
 
   useEffect(() => {
     function onKeyDown(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
-        setOpen((prev) => !prev);
+        toggle();
       } else if (e.key === "Escape") {
-        setOpen(false);
+        close();
       }
     }
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
-
-  if (!open) return null;
+  }, [close, toggle]);
 
   const trimmed = query.trim().toLowerCase();
 
@@ -50,8 +54,7 @@ export default function CommandPalette() {
   );
 
   function navigateTo(href: string) {
-    setOpen(false);
-    setQuery("");
+    close();
     router.push(href);
   }
 
@@ -64,15 +67,25 @@ export default function CommandPalette() {
   }
 
   return (
-    <div
+    <AnimatePresence>
+    {open && (
+    <motion.div
       role="dialog"
       aria-modal="true"
       aria-label="جستجوی سریع سایت"
-      className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-start justify-center pt-20 px-4"
-      onClick={() => setOpen(false)}
+      initial={reduceMotion ? false : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: reduceMotion ? 0 : 0.16 }}
+      className="fixed inset-0 z-50 flex items-start justify-center bg-slate-950/80 px-4 pt-20 backdrop-blur-sm"
+      onClick={close}
     >
-      <div
-        className="w-full max-w-xl rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden"
+      <motion.div
+        initial={reduceMotion ? false : { opacity: 0, y: -12, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: -8, scale: 0.985 }}
+        transition={{ duration: reduceMotion ? 0 : 0.18 }}
+        className="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <form
@@ -90,7 +103,8 @@ export default function CommandPalette() {
           />
           <button
             type="button"
-            onClick={() => setOpen(false)}
+            aria-label="بستن جستجو"
+            onClick={close}
             className="p-1 rounded-lg text-slate-400 hover:text-white cursor-pointer"
           >
             <X className="w-4 h-4" />
@@ -164,7 +178,9 @@ export default function CommandPalette() {
             </button>
           )}
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
+    )}
+    </AnimatePresence>
   );
 }

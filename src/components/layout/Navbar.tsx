@@ -3,7 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Terminal, Search, ArrowUpLeft, Menu, X, ExternalLink } from "lucide-react";
+import { useSearchStore } from "@/lib/search-store";
 
 const navLinks = [
   { href: "/journal", label: "ژورنال" },
@@ -17,6 +19,8 @@ const navLinks = [
 export default function Navbar() {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const openSearch = useSearchStore((state) => state.open);
+  const reduceMotion = useReducedMotion();
   const mainSiteUrl =
     process.env.NEXT_PUBLIC_MAIN_SITE_URL || "https://vfarzadv.ir";
 
@@ -55,14 +59,15 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-2.5">
-          <Link
-            href="/search"
+          <button
+            type="button"
+            onClick={openSearch}
             aria-label="جستجو"
             className="group grid h-10 w-10 place-items-center rounded-full border border-white/[0.08] bg-white/[0.025] text-slate-400 transition-all hover:border-sky-400/35 hover:bg-sky-400/[0.09] hover:text-sky-300 sm:h-10 sm:w-auto sm:grid-cols-[20px_1fr] sm:px-3"
           >
             <Search className="h-4 w-4 transition-transform group-hover:scale-110" />
             <span className="hidden pr-2 text-xs sm:inline">جستجو</span>
-          </Link>
+          </button>
 
           <a
             href={mainSiteUrl}
@@ -86,8 +91,15 @@ export default function Navbar() {
         </div>
       </div>
 
+      <AnimatePresence initial={false}>
       {menuOpen && (
-        <div className="border-t border-white/[0.07] bg-[#0d1322] px-4 py-3 lg:hidden">
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, height: 0 }}
+          animate={{ opacity: 1, height: "auto" }}
+          exit={{ opacity: 0, height: 0 }}
+          transition={{ duration: reduceMotion ? 0 : 0.18 }}
+          className="overflow-hidden border-t border-white/[0.07] bg-[#0d1322] px-4 py-3 lg:hidden"
+        >
           <nav className="mx-auto grid max-w-[1180px] grid-cols-2 gap-1 sm:grid-cols-3">
             {navLinks.map((link) => {
               const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
@@ -105,8 +117,9 @@ export default function Navbar() {
               );
             })}
           </nav>
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
     </header>
   );
 }

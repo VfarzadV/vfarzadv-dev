@@ -24,9 +24,8 @@ const coreStack = [
   "Next.js (App Router)",
   "TypeScript",
   "Tailwind CSS",
-  "Zustand & Redux",
+  "Zustand",
   "TanStack Query",
-  "Three.js / R3F",
   "Framer Motion",
   "Supabase & PostgreSQL",
   "Technical SEO & Accessibility",
@@ -135,8 +134,7 @@ export default function AboutPage() {
             تجربه کاربری و گرافیک
           </h2>
           <p className="text-xs text-slate-400 leading-6">
-            پیاده‌سازی رابط‌های مدرن تیره، انیمیشن‌های روان با Framer Motion و
-            تجربه‌های تعاملی Three.js.
+            پیاده‌سازی رابط‌های مدرن و انیمیشن‌های روان و دسترس‌پذیر با Framer Motion.
           </p>
         </div>
       </section>
