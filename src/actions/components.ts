@@ -94,7 +94,10 @@ export async function createUiComponent(input: {
 
   if (error || !created) {
     return {
-      error: "خطا در ثبت کامپوننت. احتمالاً slug یا preview_key تکراری است.",
+      error:
+        error?.code === "23505"
+          ? "این slug قبلاً استفاده شده است."
+          : "خطا در ثبت کامپوننت.",
     };
   }
 
