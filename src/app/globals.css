@@ -16,4 +16,17 @@
     background-color: rgba(56, 189, 248, 0.25);
     color: #f8fafc;
   }
+
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a,
+  button {
+    transition-property: color, background-color, border-color, box-shadow, transform;
+  }
 }

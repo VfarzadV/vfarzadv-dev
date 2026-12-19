@@ -18,6 +18,10 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dev.vfarzadv.ir";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  icons: {
+    icon: "/favicon.png",
+    apple: "/apple-touch-icon.png",
+  },
   title: {
     default: "VfarzadV Dev | پلتفرم فنی و آزمایشگاه فرانت‌اند فرزاد وطن‌دوست",
     template: "%s | VfarzadV Dev",

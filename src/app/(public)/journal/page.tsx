@@ -38,12 +38,17 @@ export default async function JournalPage({
   const categoryMap = new Map(categories.map((category) => [category.id, category]));
   const tagMap = new Map(tags.map((tag) => [tag.id, tag]));
   const articleToTagIds = new Map<string, string[]>();
+  const usedTagIds = new Set<string>();
 
   for (const row of relationRows) {
     const ids = articleToTagIds.get(row.article_id) ?? [];
     ids.push(row.tag_id);
     articleToTagIds.set(row.article_id, ids);
+    usedTagIds.add(row.tag_id);
   }
+  const visibleTags = tags
+    .filter((tag) => usedTagIds.has(tag.id))
+    .slice(0, 12);
 
   const filtered = allArticles.filter((article) => {
     if (activeCategory) {
@@ -86,7 +91,7 @@ export default async function JournalPage({
         </p>
       </div>
 
-      <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
+      <div className="space-y-4 rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 text-xs text-slate-400 ml-2">
             <Folder className="w-3.5 h-3.5 text-sky-400" />
@@ -122,7 +127,7 @@ export default async function JournalPage({
             <TagIcon className="w-3.5 h-3.5 text-indigo-400" />
             <span>تگ‌ها:</span>
           </span>
-          {tags.map((tag) => (
+          {visibleTags.map((tag) => (
             <Link
               key={tag.id}
               href={`/journal?tag=${encodeURIComponent(tag.slug)}${categoryQuery}`}
@@ -151,7 +156,7 @@ export default async function JournalPage({
             return (
               <article
                 key={article.id}
-                className="rounded-2xl bg-slate-900 border border-slate-800 hover:border-sky-400/40 overflow-hidden flex flex-col justify-between transition-colors"
+                className="group overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0d1322] transition-all hover:-translate-y-1 hover:border-sky-400/25 hover:shadow-[0_16px_40px_rgba(56,189,248,.06)] flex flex-col justify-between"
               >
                 <div>
                   {article.cover_image && (

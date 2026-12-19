@@ -51,7 +51,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/journal"
-                  className="hover:text-sky-400 transition-colors"
+                  className="inline-flex transition-all hover:translate-x-1 hover:text-sky-300"
                 >
                   ژورنال فنی و مقالات
                 </Link>
@@ -59,7 +59,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/tools"
-                  className="hover:text-sky-400 transition-colors"
+                  className="inline-flex transition-all hover:translate-x-1 hover:text-sky-300"
                 >
                   ابزارهای برنامه‌نویسی
                 </Link>
@@ -67,7 +67,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/ui"
-                  className="hover:text-sky-400 transition-colors"
+                  className="inline-flex transition-all hover:translate-x-1 hover:text-sky-300"
                 >
                   کتابخانه کامپوننت‌های UI
                 </Link>
@@ -75,7 +75,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/projects"
-                  className="hover:text-sky-400 transition-colors"
+                  className="inline-flex transition-all hover:translate-x-1 hover:text-sky-300"
                 >
                   پروژه‌ها و نمونه‌کارها
                 </Link>
@@ -83,7 +83,7 @@ export default function Footer() {
               <li>
                 <Link
                   href="/changelog"
-                  className="hover:text-sky-400 transition-colors"
+                  className="inline-flex transition-all hover:translate-x-1 hover:text-sky-300"
                 >
                   تاریخچه تغییرات (Changelog)
                 </Link>
@@ -103,7 +103,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   dir="ltr"
-                  className="text-xs px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:border-sky-400/50 hover:text-sky-300 transition-colors"
+                  className="text-xs px-3 py-1.5 rounded-xl bg-white/[0.025] border border-white/[0.07] text-slate-300 transition-all hover:-translate-y-0.5 hover:border-sky-400/30 hover:bg-sky-400/[0.07] hover:text-sky-200"
                 >
                   {social.label}
                 </a>

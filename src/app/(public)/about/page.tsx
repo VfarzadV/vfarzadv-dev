@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import {
   Code2,
@@ -37,8 +38,20 @@ const profiles = [
 
 export default function AboutPage() {
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-12">
-      <section className="rounded-3xl bg-slate-900 border border-slate-800 p-8 sm:p-10 space-y-5">
+    <div className="mx-auto max-w-5xl space-y-12 px-4 py-12 sm:px-6">
+      <section className="grid overflow-hidden rounded-[28px] border border-white/[0.07] bg-[#0d1322] lg:grid-cols-[300px_1fr]">
+        <div className="relative min-h-[360px] overflow-hidden border-b border-white/[0.07] lg:min-h-[460px] lg:border-b-0 lg:border-l">
+          <Image
+            src="/mypic.jpg"
+            alt="فرزاد وطن‌دوست"
+            fill
+            priority
+            sizes="(max-width: 1024px) 100vw, 300px"
+            className="object-cover object-[center_24%]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#0d1322] via-transparent to-sky-400/[0.03]" />
+        </div>
+        <div className="flex flex-col justify-center space-y-5 p-7 sm:p-10">
         <div className="inline-flex items-center gap-2 text-xs text-sky-400 bg-sky-400/10 border border-sky-400/20 px-3 py-1 rounded-full">
           <Terminal className="w-3.5 h-3.5" />
           <span>About VfarzadV Dev</span>
@@ -69,10 +82,11 @@ export default function AboutPage() {
           برنامه‌نویسان و کامپوننت‌های آماده UI در یک ساختار یکپارچه در دسترس
           باشند.
         </p>
+        </div>
       </section>
 
       <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
+        <div className="group rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 space-y-2 transition-all hover:-translate-y-1 hover:border-sky-400/25 hover:bg-sky-400/[0.025]">
           <Code2 className="w-5 h-5 text-sky-400" />
           <h2 className="text-sm font-bold text-white">معماری فرانت‌اند</h2>
           <p className="text-xs text-slate-400 leading-6">
@@ -81,7 +95,7 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
+        <div className="group rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 space-y-2 transition-all hover:-translate-y-1 hover:border-indigo-400/25 hover:bg-indigo-400/[0.025]">
           <Cpu className="w-5 h-5 text-indigo-400" />
           <h2 className="text-sm font-bold text-white">پرفورمنس و سئو فنی</h2>
           <p className="text-xs text-slate-400 leading-6">
@@ -90,7 +104,7 @@ export default function AboutPage() {
           </p>
         </div>
 
-        <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-2">
+        <div className="group rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 space-y-2 transition-all hover:-translate-y-1 hover:border-emerald-400/25 hover:bg-emerald-400/[0.025]">
           <Layers className="w-5 h-5 text-emerald-400" />
           <h2 className="text-sm font-bold text-white">
             تجربه کاربری و گرافیک
@@ -102,7 +116,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-4">
+      <section className="rounded-2xl border border-white/[0.07] bg-[#0d1322] p-6 space-y-4">
         <h2 className="text-base font-bold text-white">
           تکنولوژی‌ها و ابزارهای اصلی
         </h2>
@@ -111,7 +125,7 @@ export default function AboutPage() {
             <span
               key={item}
               dir="ltr"
-              className="text-xs font-mono px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 text-slate-300"
+              className="text-xs font-mono px-3 py-1.5 rounded-xl bg-white/[0.025] border border-white/[0.07] text-slate-300 transition-all hover:-translate-y-0.5 hover:border-sky-400/25 hover:bg-sky-400/[0.07] hover:text-sky-200"
             >
               {item}
             </span>
@@ -119,7 +133,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-4">
+      <section className="rounded-2xl border border-white/[0.07] bg-[#0d1322] p-6 space-y-4">
         <h2 className="text-base font-bold text-white">
           حضور در شبکه‌های توسعه‌دهندگان
         </h2>
@@ -130,12 +144,12 @@ export default function AboutPage() {
               href={profile.href}
               target="_blank"
               rel="noreferrer"
-              className="flex items-center justify-between rounded-xl bg-slate-950 hover:bg-slate-800/80 border border-slate-800 px-4 py-3 text-xs text-slate-200 transition-colors"
+              className="group flex items-center justify-between rounded-xl border border-white/[0.07] bg-white/[0.025] px-4 py-3 text-xs text-slate-300 transition-all hover:-translate-y-0.5 hover:border-sky-400/25 hover:bg-sky-400/[0.07] hover:text-white"
             >
               <span dir="ltr" className="font-mono">
                 {profile.label}
               </span>
-              <ExternalLink className="w-3.5 h-3.5 text-sky-400" />
+              <ExternalLink className="w-3.5 h-3.5 text-sky-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           ))}
         </div>
@@ -144,7 +158,7 @@ export default function AboutPage() {
       <div className="flex flex-wrap items-center gap-3">
         <Link
           href="/journal"
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-5 py-2.5 text-sm hover:opacity-95 transition-opacity"
+          className="inline-flex items-center gap-2 rounded-xl bg-sky-400 text-slate-950 font-bold px-5 py-2.5 text-sm transition-all hover:-translate-y-0.5 hover:bg-sky-300"
         >
           <BookOpen className="w-4 h-4" />
           <span>مطالعه مقالات</span>
@@ -152,7 +166,7 @@ export default function AboutPage() {
 
         <Link
           href="/tools"
-          className="inline-flex items-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-white px-5 py-2.5 text-sm transition-colors"
+          className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.035] text-white px-5 py-2.5 text-sm transition-all hover:-translate-y-0.5 hover:border-sky-400/25 hover:bg-sky-400/[0.06]"
         >
           <Wrench className="w-4 h-4 text-sky-400" />
           <span>ابزارهای برنامه‌نویسی</span>

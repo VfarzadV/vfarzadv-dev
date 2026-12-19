@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { Terminal, Search, ArrowUpLeft, Menu, X } from "lucide-react";
+import { Terminal, Search, ArrowUpLeft, Menu, X, ExternalLink } from "lucide-react";
 
 const navLinks = [
   { href: "/journal", label: "ژورنال" },
@@ -21,9 +21,9 @@ export default function Navbar() {
     process.env.NEXT_PUBLIC_MAIN_SITE_URL || "https://vfarzadv.ir";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#080d1a]/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-[72px] max-w-[1180px] items-center justify-between gap-4 px-4 sm:px-6">
-        <div className="flex items-center gap-6">
+    <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#080d1a]/90 backdrop-blur-xl">
+      <div className="mx-auto flex h-[68px] max-w-[1180px] items-center justify-between gap-3 px-4 sm:px-6">
+        <div className="flex min-w-0 items-center gap-7">
           <Link href="/" className="group flex items-center gap-2.5" onClick={() => setMenuOpen(false)}>
             <div className="grid h-9 w-9 place-items-center rounded-xl border border-sky-400/20 bg-sky-400/10 transition group-hover:border-sky-400/40 group-hover:bg-sky-400/15">
               <Terminal className="h-4 w-4 text-sky-300" />
@@ -34,17 +34,17 @@ export default function Navbar() {
             </div>
           </Link>
 
-          <nav className="hidden items-center gap-0.5 lg:flex">
+          <nav className="hidden items-center gap-1 lg:flex">
             {navLinks.map((link) => {
               const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`rounded-lg px-3 py-2 text-[13px] transition ${
+                  className={`relative rounded-lg px-3 py-2 text-[13px] transition-all ${
                     active
-                      ? "bg-sky-400/[0.08] text-sky-300"
-                      : "text-slate-400 hover:bg-white/[0.04] hover:text-white"
+                      ? "bg-sky-400/[0.09] text-sky-200"
+                      : "text-slate-400 hover:-translate-y-px hover:bg-indigo-400/[0.07] hover:text-white"
                   }`}
                 >
                   {link.label}
@@ -57,21 +57,22 @@ export default function Navbar() {
         <div className="flex items-center gap-2.5">
           <Link
             href="/search"
-            className="hidden h-9 items-center gap-2 rounded-xl border border-white/[0.07] bg-white/[0.03] px-3 text-xs text-slate-400 transition hover:border-sky-400/20 hover:text-slate-200 sm:inline-flex"
+            aria-label="جستجو"
+            className="group grid h-10 w-10 place-items-center rounded-full border border-white/[0.08] bg-white/[0.025] text-slate-400 transition-all hover:border-sky-400/35 hover:bg-sky-400/[0.09] hover:text-sky-300 sm:h-10 sm:w-auto sm:grid-cols-[20px_1fr] sm:px-3"
           >
-            <Search className="h-3.5 w-3.5 text-sky-300" />
-            <span>جستجو</span>
-            <kbd dir="ltr" className="rounded border border-white/[0.07] bg-[#080d1a] px-1.5 py-0.5 font-mono text-[9px] text-slate-500">Ctrl K</kbd>
+            <Search className="h-4 w-4 transition-transform group-hover:scale-110" />
+            <span className="hidden pr-2 text-xs sm:inline">جستجو</span>
           </Link>
 
           <a
             href={mainSiteUrl}
             target="_blank"
             rel="noreferrer"
-            className="hidden h-9 items-center gap-1.5 rounded-xl border border-sky-400/20 bg-sky-400/[0.08] px-3.5 text-xs font-medium text-sky-300 transition hover:bg-sky-400/[0.13] md:inline-flex"
+            className="group hidden h-10 items-center gap-2 rounded-xl border border-sky-400/20 bg-gradient-to-l from-sky-400/[0.13] to-indigo-400/[0.08] px-3.5 text-xs font-semibold text-sky-200 shadow-[0_0_0_rgba(56,189,248,0)] transition-all hover:-translate-y-px hover:border-sky-300/35 hover:shadow-[0_8px_24px_rgba(56,189,248,.10)] md:inline-flex"
           >
-            <span>پورتفولیو اصلی</span>
-            <ArrowUpLeft className="h-3.5 w-3.5" />
+            <ExternalLink className="h-3.5 w-3.5" />
+            <span>سایت شخصی من</span>
+            <ArrowUpLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
 
           <button
