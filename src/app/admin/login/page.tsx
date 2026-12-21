@@ -30,13 +30,13 @@ export default function AdminLoginPage() {
     >
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-sky-400/[0.07] blur-[110px]" />
-        <div className="absolute -bottom-40 -left-20 h-[420px] w-[420px] rounded-full bg-indigo-500/8 blur-[120px]" />
+        <div className="absolute -bottom-40 -left-20 h-105 w-105 rounded-full bg-indigo-500/8 blur-[120px]" />
         <div className="absolute inset-0 opacity-[0.025] [background-image:linear-gradient(rgba(255,255,255,.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.5)_1px,transparent_1px)] [background-size:48px_48px]" />
       </div>
 
       <div className="relative mx-auto flex min-h-screen max-w-5xl items-center justify-center py-10">
         <div className="grid w-full overflow-hidden rounded-[28px] border border-white/8 bg-[#0d1322]/90 shadow-[0_30px_100px_rgba(0,0,0,.35)] backdrop-blur-xl lg:grid-cols-[1fr_420px]">
-          <section className="hidden min-h-[560px] flex-col justify-between border-l border-white/[0.07] p-10 lg:flex">
+          <section className="hidden min-h-140 flex-col justify-between border-l border-white/[0.07] p-10 lg:flex">
             <div className="flex items-center gap-3">
               <span className="grid h-10 w-10 place-items-center rounded-xl border border-sky-400/20 bg-sky-400/10 text-sm font-black text-sky-300">
                 VF
@@ -67,7 +67,7 @@ export default function AdminLoginPage() {
             </p>
           </section>
 
-          <section className="flex min-h-[560px] flex-col justify-center p-6 sm:p-10">
+          <section className="flex min-h-140 flex-col justify-center p-6 sm:p-10">
             <div className="mb-8 lg:hidden">
               <div className="mb-5 flex items-center gap-3">
                 <span className="grid h-10 w-10 place-items-center rounded-xl border border-sky-400/20 bg-sky-400/10 text-sm font-black text-sky-300">
@@ -98,7 +98,7 @@ export default function AdminLoginPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="admin@vfarzadv.ir"
-                    className="h-12 w-full rounded-xl border border-white/8 bg-white/2.5 pr-10 pl-4 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-sky-400/60 focus:bg-sky-400/2.5 focus:ring-4 focus:ring-sky-400/[0.05]"
+                    className="h-12 w-full rounded-xl border border-white/8 bg-white/2.5 pr-10 pl-4 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-sky-400/60 focus:bg-sky-400/2.5 focus:ring-4 focus:ring-sky-400/5"
                   />
                 </div>
               </div>
@@ -116,13 +116,13 @@ export default function AdminLoginPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="h-12 w-full rounded-xl border border-white/8 bg-white/2.5 pr-10 pl-4 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-sky-400/60 focus:bg-sky-400/2.5 focus:ring-4 focus:ring-sky-400/[0.05]"
+                    className="h-12 w-full rounded-xl border border-white/8 bg-white/2.5 pr-10 pl-4 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-sky-400/60 focus:bg-sky-400/2.5 focus:ring-4 focus:ring-sky-400/5"
                   />
                 </div>
               </div>
 
               {error && (
-                <div className="rounded-xl border border-red-400/20 bg-red-500/[0.08] px-4 py-3 text-xs leading-6 text-red-300">
+                <div className="rounded-xl border border-red-400/20 bg-red-500/8 px-4 py-3 text-xs leading-6 text-red-300">
                   {error}
                 </div>
               )}
