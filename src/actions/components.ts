@@ -28,6 +28,20 @@ function sanitizePreviewKey(input: string): string {
     .replace(/-+/g, "-");
 }
 
+function getUniqueConstraintMessage(details: string | null, message: string) {
+  const errorText = `${details ?? ""} ${message}`;
+
+  if (/\bKey \(slug\)=/i.test(errorText)) {
+    return "این slug قبلاً استفاده شده است.";
+  }
+
+  if (/\bKey \(preview_key\)=/i.test(errorText)) {
+    return "کلید قالب پیش‌نمایش تکراری است؛ migration مربوط به استفادهٔ مجدد از قالب‌ها را در Supabase اجرا کنید.";
+  }
+
+  return "یکی از مقادیر یکتای کامپوننت قبلاً استفاده شده است.";
+}
+
 function revalidateComponentPaths(slug?: string) {
   revalidatePath("/");
   revalidatePath("/ui");
@@ -96,7 +110,7 @@ export async function createUiComponent(input: {
     return {
       error:
         error?.code === "23505"
-          ? "این slug قبلاً استفاده شده است."
+          ? getUniqueConstraintMessage(error.details, error.message)
           : "خطا در ثبت کامپوننت.",
     };
   }
@@ -179,7 +193,12 @@ export async function updateUiComponent(
     .eq("id", id);
 
   if (error) {
-    return { error: "خطا در ویرایش کامپوننت." };
+    return {
+      error:
+        error.code === "23505"
+          ? getUniqueConstraintMessage(error.details, error.message)
+          : "خطا در ویرایش کامپوننت.",
+    };
   }
 
   await auth.supabase

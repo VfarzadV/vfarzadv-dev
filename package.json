@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@babel/standalone": "^8.1.9",
     "@hookform/resolvers": "^7.0.21",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.120.1",

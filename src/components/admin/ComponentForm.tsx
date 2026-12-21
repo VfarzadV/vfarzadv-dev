@@ -7,8 +7,8 @@ import { createUiComponent, updateUiComponent } from "@/actions/components";
 import {
   COMPONENT_PREVIEW_OPTIONS,
   getComponentStarterCode,
-  SafeComponentPreview,
 } from "@/components/ui-registry/registry";
+import ComponentCodePreview from "@/components/admin/ComponentCodePreview";
 import type {
   Category,
   PublishStatus,
@@ -171,10 +171,10 @@ export default function ComponentForm({
 
           <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-3">
             <h2 className="text-sm font-semibold text-white">
-              انتخاب قالب پیش‌نمایش
+              قالب شروع کد
             </h2>
             <p className="text-xs leading-5 text-slate-400">
-              یک قالب را انتخاب کنید. عنوان و توضیح در پیش‌نمایش نمایش داده می‌شوند.
+              با انتخاب قالب و هماهنگ‌کردن کد، آن را مبنای ویرایش قرار دهید.
             </p>
             <div
               className="grid grid-cols-2 gap-2"
@@ -200,9 +200,18 @@ export default function ComponentForm({
                 );
               })}
             </div>
-            <div className="min-h-40 rounded-xl bg-slate-950 border border-slate-800 p-6 flex items-center justify-center">
-              <SafeComponentPreview
-                previewKey={previewKey}
+          </div>
+
+          <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-3">
+            <h2 className="text-sm font-semibold text-white">
+              پیش‌نمایش زندهٔ کد
+            </h2>
+            <p className="text-xs leading-5 text-slate-400">
+              با هر تغییر، پیش‌نمایش کد به‌روزرسانی می‌شود و در محیط ایزوله اجرا خواهد شد.
+            </p>
+            <div className="min-h-40 rounded-xl bg-slate-950 border border-slate-800 p-3 flex items-center justify-center">
+              <ComponentCodePreview
+                code={code}
                 title={title}
                 description={description}
               />
@@ -230,8 +239,8 @@ export default function ComponentForm({
               }`}
             >
               {isCodeInSync
-                ? "کد فعلی با قالب و عنوان/توضیح پیش‌نمایش هماهنگ است."
-                : "پیش‌نمایش، کد دلخواه را اجرا نمی‌کند. برای دریافت کد شروع منطبق با این قالب، دکمهٔ بالا را بزنید؛ ویرایش دستی کد می‌تواند تفاوت ایجاد کند."}
+                ? "کد فعلی با قالب و عنوان/توضیح هماهنگ است."
+                : "پیش‌نمایش، کامپوننت export شده را اجرا می‌کند. فقط JSX و importهای React پشتیبانی می‌شوند."}
             </p>
             <textarea
               rows={12}
