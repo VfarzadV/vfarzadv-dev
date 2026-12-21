@@ -582,6 +582,7 @@ function CssGradientGeneratorTool() {
       <section className="rounded-2xl border border-slate-800 bg-slate-900 p-6 space-y-4">
         <h2 className="text-base font-bold text-white">پیش‌نمایش</h2>
         <div
+          role="img"
           aria-label="پیش‌نمایش گرادیان"
           style={{ background: gradient }}
           className="min-h-52 rounded-xl border border-white/10"
