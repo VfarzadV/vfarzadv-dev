@@ -1,36 +1,143 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VfarzadV Dev
 
-## Getting Started
+پلتفرم فنی و آزمایشگاه توسعه وب فرزاد وطن‌دوست؛ مجموعه‌ای از یادداشت‌های مهندسی فرانت‌اند، ابزارهای کاربردی توسعه‌دهندگان، کامپوننت‌های رابط کاربری و پروژه‌ها.
 
-First, run the development server:
+## فهرست مطالب
+
+- [قابلیت‌ها](#قابلیت‌ها)
+- [فناوری‌ها](#فناوری‌ها)
+- [پیش‌نیازها](#پیش‌نیازها)
+- [راه‌اندازی محلی](#راهاندازی-محلی)
+- [پیکربندی Supabase](#پیکربندی-supabase)
+- [فرمان‌های پروژه](#فرمانهای-پروژه)
+- [ساختار پروژه](#ساختار-پروژه)
+- [استقرار](#استقرار)
+
+## قابلیت‌ها
+
+- **ژورنال فنی:** فهرست و صفحهٔ مقاله‌ها، دسته‌بندی و برچسب‌ها، زمان مطالعه، نمایش کد و نشان‌کردن مقاله‌ها.
+- **ابزارهای مرورگری:** تبدیل JSON به TypeScript، سازندهٔ افکت شیشه‌ای و سایه، پیش‌نمایش Meta و Open Graph، محیط اجرای HTML/CSS/JavaScript، سازندهٔ Grid/Flexbox، تولیدکنندهٔ گرادیان، بررسی کنتراست WCAG و تولیدکنندهٔ CSS `clamp()`.
+- **کتابخانهٔ UI:** نمایش کامپوننت‌ها، نسخه و کدهای قابل مشاهده و کپی.
+- **پروژه‌ها و تغییرات:** صفحهٔ پروژه‌ها و فهرست تغییرات محصول.
+- **پنل مدیریت:** مدیریت مقاله‌ها، کامپوننت‌ها، پروژه‌ها، تغییرات، برچسب‌ها، دسته‌بندی‌ها و رسانه‌ها.
+- **جست‌وجو و تجربهٔ کاربری:** جست‌وجوی سریع، طراحی واکنش‌گرا و راست‌به‌چپ، حالت تاریک، نوار پیشرفت مطالعه و رضایت کوکی.
+- **SEO و انتشار محتوا:** متادیتا و داده‌های ساختاریافته، sitemap، robots.txt، RSS و مسیر `llms.txt`.
+
+## فناوری‌ها
+
+- Next.js 16 و React 19
+- TypeScript
+- Tailwind CSS 4
+- Supabase برای پایگاه داده، احراز هویت و ذخیره‌سازی رسانه
+- Zod و React Hook Form برای اعتبارسنجی فرم‌ها
+- Framer Motion، Shiki و Lucide React
+
+## پیش‌نیازها
+
+- Node.js سازگار با نسخهٔ Next.js پروژه
+- npm
+- یک پروژهٔ Supabase برای قابلیت‌های متصل به پایگاه داده
+
+## راه‌اندازی محلی
+
+۱. مخزن را دریافت کنید و وارد پوشهٔ پروژه شوید:
+
+```bash
+git clone https://github.com/VfarzadV/vfarzadv-dev.git
+cd vfarzadv-dev
+```
+
+۲. وابستگی‌ها را نصب کنید:
+
+```bash
+npm ci
+```
+
+۳. در ریشهٔ پروژه، فایل `.env.local` بسازید و متغیرهای محیطی بخش بعد را در آن قرار دهید.
+
+۴. تنظیمات Supabase، جدول‌ها و سیاست‌های دسترسی را طبق بخش [پیکربندی Supabase](#پیکربندی-supabase) انجام دهید.
+
+۵. سرور توسعه را اجرا کنید:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+سپس برنامه را در [http://localhost:3000](http://localhost:3000) باز کنید.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## پیکربندی Supabase
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### متغیرهای محیطی
 
-## Learn More
+| متغیر | الزامی | توضیح |
+| --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | بله | آدرس پروژهٔ Supabase |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | بله | کلید عمومی (anon/publishable) پروژه |
+| `ADMIN_ALLOWED_USER_ID` | برای پنل مدیریت | شناسهٔ UUID کاربر Supabase مجاز به مدیریت |
+| `NEXT_PUBLIC_SITE_URL` | خیر | نشانی اصلی سایت برای metadata، sitemap، robots و RSS؛ پیش‌فرض `https://dev.vfarzadv.ir` |
+| `NEXT_PUBLIC_MAIN_SITE_URL` | خیر | نشانی سایت اصلی در پیوندهای ناوبری؛ پیش‌فرض `https://vfarzadv.ir` |
 
-To learn more about Next.js, take a look at the following resources:
+نمونهٔ فایل `.env.local`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```dotenv
+NEXT_PUBLIC_SUPABASE_URL=https://YOUR_PROJECT_ID.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
+ADMIN_ALLOWED_USER_ID=YOUR_ADMIN_USER_UUID
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+NEXT_PUBLIC_MAIN_SITE_URL=https://vfarzadv.ir
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+مقادیر نمونه را با اطلاعات پروژهٔ خود جایگزین کنید. فایل `.env.local` را commit نکنید؛ فایل‌های `.env*` در `.gitignore` قرار دارند. کلید `service_role` را در برنامهٔ مرورگر یا متغیرهای `NEXT_PUBLIC_*` قرار ندهید.
 
-## Deploy on Vercel
+### پایگاه داده، دسترسی و رسانه
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+اسکریپت‌های SQL داخل `supabase/migrations/` را به ترتیب نام و زمان روی پروژهٔ Supabase اعمال کنید. این migrationها RLS و مجوزها، سیاست‌های دسترسی محتوا، bucket رسانهٔ `media` و تغییر مربوط به `preview_key` را تنظیم می‌کنند. می‌توانید آن‌ها را با Supabase CLI یا SQL Editor داشبورد اجرا کنید.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**توجه:** این مخزن migration اولیه‌ای برای ساخت تمام جدول‌های برنامه ندارد. پیش از اجرای migrationهای موجود، مطمئن شوید جدول‌های `categories`، `tags`، `articles`، `article_tags`، `ui_components`، `component_tags`، `projects`، `changelogs` و `analytics_events` با ستون‌های مورد انتظار برنامه در پایگاه داده ساخته شده‌اند. تعریف نوع‌های داده در `src/types/database.ts` موجود است، اما جایگزین schema یا migration پایگاه داده نیست.
+
+برای فعال‌کردن پنل مدیریت:
+
+1. در Supabase Auth یک کاربر مدیریتی بسازید و ورود با ایمیل و رمز عبور را فعال کنید.
+2. UUID همان کاربر را در `ADMIN_ALLOWED_USER_ID` قرار دهید.
+3. پیش از اجرای migrationها، UUIDهای مدیرِ درج‌شده در policyهای RLS را با UUID کاربر خود هماهنگ کنید. این شناسه در migrationهای فعلی به‌صورت ثابت آمده است؛ هماهنگ‌کردن آن با متغیر محیطی به‌تنهایی کافی نیست.
+
+ورود به پنل از مسیر `/admin/login` انجام می‌شود. دسترسی فقط به کاربر احراز هویت‌شده‌ای داده می‌شود که شناسه‌اش با مدیر مجاز مطابقت داشته باشد؛ RLS نیز باید در Supabase فعال بماند.
+
+## فرمان‌های پروژه
+
+| فرمان | کاربرد |
+| --- | --- |
+| `npm run dev` | اجرای سرور توسعه |
+| `npm run build` | ساخت نسخهٔ production |
+| `npm run start` | اجرای نسخهٔ ساخته‌شده |
+| `npm run lint` | بررسی کد با ESLint |
+
+## ساختار پروژه
+
+```text
+src/
+├── actions/          # Server Actions برای مدیریت محتوا و احراز هویت
+├── app/
+│   ├── (public)/     # صفحات عمومی ژورنال، ابزارها، UI و پروژه‌ها
+│   ├── admin/        # ورود و پنل مدیریت
+│   ├── api/          # مسیرهای API
+│   ├── feed.xml/     # خروجی RSS
+│   └── llms.txt/     # اطلاعات سایت برای ابزارهای زبانی
+├── components/       # اجزای رابط کاربری و اجزای مشترک
+├── lib/              # Supabase، احراز هویت، Markdown و ابزارهای مشترک
+└── types/            # نوع‌های TypeScript، از جمله نوع‌های پایگاه داده
+supabase/
+└── migrations/       # migrationهای SQL و سیاست‌های دسترسی
+public/               # فایل‌های ایستا و آیکون‌ها
+```
+
+## استقرار
+
+پروژه را می‌توان روی سرویس‌های میزبانی سازگار با Next.js، از جمله Vercel، مستقر کرد:
+
+1. مخزن را به سرویس میزبانی متصل کنید.
+2. متغیرهای محیطی موردنیاز را در تنظیمات محیط production وارد کنید.
+3. migrationهای Supabase را اعمال و UUID مدیر را در متغیرها و policyهای RLS هماهنگ کنید.
+4. فرمان‌های build و start تعریف‌شده در `package.json` را برای ساخت و اجرا به کار ببرید.
+
+برای دامنهٔ production، مقدار `NEXT_PUBLIC_SITE_URL` را روی نشانی canonical سایت تنظیم کنید.
