@@ -98,7 +98,11 @@ export default async function UiLibraryPage({
                 <div>
                   <div className="h-44 bg-slate-950 border-b border-slate-800 p-4 flex items-center justify-center overflow-hidden">
                     <div className="scale-90 pointer-events-none">
-                      <SafeComponentPreview previewKey={item.preview_key} />
+                      <SafeComponentPreview
+                        previewKey={item.preview_key}
+                        title={item.title}
+                        description={item.description}
+                      />
                     </div>
                   </div>
 

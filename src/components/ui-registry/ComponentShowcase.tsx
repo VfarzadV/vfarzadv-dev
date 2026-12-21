@@ -7,10 +7,14 @@ import { SafeComponentPreview } from "@/components/ui-registry/registry";
 
 export default function ComponentShowcase({
   previewKey,
+  title,
+  description,
   code,
   version,
 }: {
   previewKey: string;
+  title: string;
+  description: string;
   code: string;
   version: string;
 }) {
@@ -98,7 +102,7 @@ export default function ComponentShowcase({
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-3.5 py-2 text-xs hover:opacity-95 transition-opacity cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-linear-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-3.5 py-2 text-xs hover:opacity-95 transition-opacity cursor-pointer"
           >
             {copied ? (
               <>
@@ -124,8 +128,12 @@ export default function ComponentShowcase({
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: reduceMotion ? 0 : 0.18 }}
         >
-        <div className="rounded-2xl bg-gradient-to-br from-slate-900 via-slate-950 to-indigo-950/30 border border-slate-800 p-8 min-h-[240px] flex items-center justify-center">
-          <SafeComponentPreview previewKey={previewKey} />
+        <div className="rounded-2xl bg-linear-to-br from-slate-900 via-slate-950 to-indigo-950/30 border border-slate-800 p-8 min-h-60 flex items-center justify-center">
+          <SafeComponentPreview
+            previewKey={previewKey}
+            title={title}
+            description={description}
+          />
         </div>
         </motion.div>
       )}

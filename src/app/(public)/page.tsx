@@ -77,7 +77,7 @@ export default async function HomePage() {
   const changelogs = changelogsRes.data ?? [];
 
   return (
-    <div className="mx-auto max-w-[1180px] px-4 py-8 sm:px-6 sm:py-12">
+    <div className="mx-auto max-w-295 px-4 py-8 sm:px-6 sm:py-12">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -101,9 +101,9 @@ export default async function HomePage() {
         }}
       />
       <section className="relative mb-16 overflow-hidden rounded-[28px] border border-white/[0.07] bg-[#0d1322] px-6 py-10 sm:px-10 sm:py-14 lg:px-14">
-        <div className="pointer-events-none absolute inset-0 opacity-[0.035] [background-image:linear-gradient(rgba(255,255,255,.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.5)_1px,transparent_1px)] [background-size:48px_48px]" />
-        <div className="pointer-events-none absolute -left-28 -top-32 h-80 w-80 rounded-full bg-sky-400/[0.09] blur-[110px]" />
-        <div className="pointer-events-none absolute -bottom-32 -right-24 h-72 w-72 rounded-full bg-indigo-500/[0.08] blur-[100px]" />
+        <div className="pointer-events-none absolute inset-0 opacity-[0.035] bg-[linear-gradient(rgba(255,255,255,.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.5)_1px,transparent_1px)] bg-size-[48px_48px]" />
+        <div className="pointer-events-none absolute -left-28 -top-32 h-80 w-80 rounded-full bg-sky-400/9 blur-[110px]" />
+        <div className="pointer-events-none absolute -bottom-32 -right-24 h-72 w-72 rounded-full bg-indigo-500/8 blur-[100px]" />
 
         <div className="relative max-w-4xl space-y-6">
           <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/15 bg-sky-400/[0.07] px-3.5 py-1.5 text-xs text-sky-300">
@@ -113,7 +113,7 @@ export default async function HomePage() {
 
           <h1 className="max-w-3xl text-3xl font-bold leading-[1.45] text-white sm:text-5xl sm:leading-[1.35]">
             مرجع یادداشت‌های مهندسی،{" "}
-            <span className="bg-gradient-to-l from-sky-400 to-indigo-400 bg-clip-text text-transparent">
+            <span className="bg-linear-to-l from-sky-400 to-indigo-400 bg-clip-text text-transparent">
               ابزارهای برنامه‌نویسی
             </span>{" "}
             و کامپوننت‌های UI
@@ -137,7 +137,7 @@ export default async function HomePage() {
 
             <Link
               href="/tools"
-              className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.035] px-5 text-sm text-slate-200 transition hover:border-sky-400/30 hover:bg-sky-400/[0.06]"
+              className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/8 bg-white/[0.035] px-5 text-sm text-slate-200 transition hover:border-sky-400/30 hover:bg-sky-400/6"
             >
               <Wrench className="w-4 h-4 text-sky-400" />
               <span>ابزارهای برنامه‌نویسی</span>
@@ -145,7 +145,7 @@ export default async function HomePage() {
 
             <Link
               href="/ui"
-              className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.035] px-5 text-sm text-slate-200 transition hover:border-indigo-400/30 hover:bg-indigo-400/[0.06]"
+              className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/8 bg-white/[0.035] px-5 text-sm text-slate-200 transition hover:border-indigo-400/30 hover:bg-indigo-400/6"
             >
               <Layers className="w-4 h-4 text-indigo-400" />
               <span>کتابخانه کامپوننت‌ها</span>

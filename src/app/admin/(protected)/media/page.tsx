@@ -197,7 +197,7 @@ export default function AdminMediaPage() {
           </p>
         </div>
 
-        <label className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-4 py-2.5 text-sm hover:opacity-95 cursor-pointer">
+        <label className="inline-flex items-center gap-2 rounded-xl bg-linear-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-4 py-2.5 text-sm hover:opacity-95 cursor-pointer">
           <Upload className="w-4 h-4" />
           <span>{uploading ? "در حال آپلود..." : "آپلود تصویر"}</span>
           <input

@@ -58,11 +58,11 @@ export default function AdminShell({
       )}
 
       <aside
-        className={`fixed inset-y-0 right-0 z-50 flex w-[280px] flex-col border-l border-white/[0.07] bg-[#0d1322]/95 backdrop-blur-xl transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:w-[260px] lg:translate-x-0 ${
+        className={`fixed inset-y-0 right-0 z-50 flex w-70 flex-col border-l border-white/[0.07] bg-[#0d1322]/95 backdrop-blur-xl transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:w-65 lg:translate-x-0 ${
           menuOpen ? "translate-x-0" : "translate-x-full lg:translate-x-0"
         }`}
       >
-        <div className="flex h-[72px] items-center justify-between px-5">
+        <div className="flex h-18 items-center justify-between px-5">
           <Link
             href="/admin/dashboard"
             className="flex items-center gap-3"
@@ -82,7 +82,7 @@ export default function AdminShell({
             type="button"
             aria-label="بستن منو"
             onClick={() => setMenuOpen(false)}
-            className="grid h-9 w-9 place-items-center rounded-lg text-slate-400 hover:bg-white/[0.05] lg:hidden"
+            className="grid h-9 w-9 place-items-center rounded-lg text-slate-400 hover:bg-white/5 lg:hidden"
           >
             <X className="h-5 w-5" />
           </button>
@@ -105,15 +105,15 @@ export default function AdminShell({
                 onClick={() => setMenuOpen(false)}
                 className={`group flex h-11 items-center gap-3 rounded-xl px-3 text-[13px] transition-all ${
                   active
-                    ? "bg-sky-400/[0.11] text-sky-300"
-                    : "text-slate-400 hover:bg-white/[0.04] hover:text-slate-100"
+                    ? "bg-sky-400/11 text-sky-300"
+                    : "text-slate-400 hover:bg-white/4 hover:text-slate-100"
                 }`}
               >
                 <span
                   className={`grid h-8 w-8 place-items-center rounded-lg transition-colors ${
                     active
                       ? "bg-sky-400/15"
-                      : "bg-white/[0.03] group-hover:bg-white/[0.05]"
+                      : "bg-white/3 group-hover:bg-white/5"
                   }`}
                 >
                   <Icon className="h-4 w-4" />
@@ -129,7 +129,7 @@ export default function AdminShell({
           <Link
             href="/"
             target="_blank"
-            className="mb-1 flex h-10 items-center gap-3 rounded-xl px-3 text-xs text-slate-400 hover:bg-white/[0.04] hover:text-white"
+            className="mb-1 flex h-10 items-center gap-3 rounded-xl px-3 text-xs text-slate-400 hover:bg-white/4 hover:text-white"
           >
             <ExternalLink className="h-4 w-4" />
             مشاهده سایت عمومی
@@ -137,7 +137,7 @@ export default function AdminShell({
           <form action={logoutAction}>
             <button
               type="submit"
-              className="flex h-10 w-full items-center gap-3 rounded-xl px-3 text-xs text-slate-400 hover:bg-red-500/[0.08] hover:text-red-400"
+              className="flex h-10 w-full items-center gap-3 rounded-xl px-3 text-xs text-slate-400 hover:bg-red-500/8 hover:text-red-400"
             >
               <LogOut className="h-4 w-4" />
               خروج از حساب
@@ -147,13 +147,13 @@ export default function AdminShell({
       </aside>
 
       <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-30 flex h-[72px] items-center justify-between border-b border-white/[0.07] bg-[#080d1a]/85 px-4 backdrop-blur-xl sm:px-7 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-18 items-center justify-between border-b border-white/[0.07] bg-[#080d1a]/85 px-4 backdrop-blur-xl sm:px-7 lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
               aria-label="باز کردن منو"
               onClick={() => setMenuOpen(true)}
-              className="grid h-10 w-10 place-items-center rounded-xl border border-white/[0.08] bg-white/[0.03] text-slate-300 lg:hidden"
+              className="grid h-10 w-10 place-items-center rounded-xl border border-white/8 bg-white/3 text-slate-300 lg:hidden"
             >
               <Menu className="h-5 w-5" />
             </button>
@@ -170,15 +170,15 @@ export default function AdminShell({
               href="/search"
               target="_blank"
               aria-label="جستجو"
-              className="hidden h-9 w-9 place-items-center rounded-xl border border-white/[0.07] bg-white/[0.03] text-slate-400 hover:text-white sm:grid"
+              className="hidden h-9 w-9 place-items-center rounded-xl border border-white/[0.07] bg-white/3 text-slate-400 hover:text-white sm:grid"
             >
               <Search className="h-4 w-4" />
             </Link>
-            <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.03] py-1.5 pl-2 pr-1.5">
-              <div className="grid h-7 w-7 place-items-center rounded-lg bg-gradient-to-br from-sky-400 to-indigo-500 text-[10px] font-black text-slate-950">
+            <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.07] bg-white/3 py-1.5 pl-2 pr-1.5">
+              <div className="grid h-7 w-7 place-items-center rounded-lg bg-linear-to-br from-sky-400 to-indigo-500 text-[10px] font-black text-slate-950">
                 VF
               </div>
-              <div className="hidden max-w-[170px] sm:block">
+              <div className="hidden max-w-42.5 sm:block">
                 <p className="truncate text-[11px] text-slate-300" dir="ltr">
                   {email ?? "مدیر سیستم"}
                 </p>
@@ -188,7 +188,7 @@ export default function AdminShell({
         </header>
 
         <main className="px-4 py-6 sm:px-7 lg:px-8 lg:py-8">
-          <div className="mx-auto max-w-[1180px]">{children}</div>
+          <div className="mx-auto max-w-295">{children}</div>
         </main>
       </div>
     </div>

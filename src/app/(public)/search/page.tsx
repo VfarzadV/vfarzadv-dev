@@ -86,7 +86,7 @@ export default async function SearchPage({
           </div>
           <button
             type="submit"
-            className="rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-6 py-3 text-sm hover:opacity-95 transition-opacity cursor-pointer"
+            className="rounded-xl bg-linear-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-6 py-3 text-sm hover:opacity-95 transition-opacity cursor-pointer"
           >
             جستجو
           </button>

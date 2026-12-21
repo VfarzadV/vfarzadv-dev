@@ -116,6 +116,8 @@ export default async function ComponentDetailPage({
 
       <ComponentShowcase
         previewKey={item.preview_key}
+        title={item.title}
+        description={item.description}
         code={item.code}
         version={item.version}
       />

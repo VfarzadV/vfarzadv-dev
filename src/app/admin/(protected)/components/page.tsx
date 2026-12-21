@@ -44,10 +44,10 @@ export default async function AdminComponentsPage() {
                 <th className="py-3.5 px-4 font-medium">عملیات</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.06] text-sm">
+            <tbody className="divide-y divide-white/6 text-sm">
               {items && items.length > 0 ? (
                 items.map((item) => (
-                  <tr key={item.id} className="transition hover:bg-white/[0.025]">
+                  <tr key={item.id} className="transition hover:bg-white/2.5">
                     <td className="py-3.5 px-4 font-medium text-white">
                       {item.title}
                     </td>

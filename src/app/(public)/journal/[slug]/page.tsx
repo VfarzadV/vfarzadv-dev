@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Clock, List, ArrowRight, ExternalLink } from "lucide-react";
@@ -143,11 +144,14 @@ export default async function ArticleDetailPage({
           </p>
 
           {article.cover_image && (
-            <div className="aspect-video rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden mt-6">
-              <img
+            <div className="relative aspect-video rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden mt-6">
+              <Image
                 src={article.cover_image}
                 alt={article.title}
-                className="w-full h-full object-cover"
+                fill
+                unoptimized
+                sizes="(max-width: 1024px) 100vw, 66vw"
+                className="object-cover"
               />
             </div>
           )}

@@ -110,7 +110,7 @@ export default async function AdminDashboardPage() {
 
           <Link
             href="/admin/components/new"
-            className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.035] px-4 text-sm text-slate-200 transition hover:border-sky-400/30 hover:bg-sky-400/[0.06]"
+            className="inline-flex h-11 items-center gap-2 rounded-xl border border-white/8 bg-white/[0.035] px-4 text-sm text-slate-200 transition hover:border-sky-400/30 hover:bg-sky-400/6"
           >
             <Plus className="w-4 h-4 text-sky-400" />
             <span>کامپوننت جدید</span>
@@ -155,11 +155,11 @@ export default async function AdminDashboardPage() {
         </div>
 
         {recentArticlesRes.data && recentArticlesRes.data.length > 0 ? (
-          <div className="divide-y divide-white/[0.06]">
+          <div className="divide-y divide-white/6">
             {recentArticlesRes.data.map((article) => (
               <div
                 key={article.id}
-                className="flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-white/[0.025]"
+                className="flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-white/2.5"
               >
                 <div>
                   <Link

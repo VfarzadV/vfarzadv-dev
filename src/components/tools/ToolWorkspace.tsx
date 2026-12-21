@@ -170,7 +170,7 @@ function JsonToTsTool() {
 
         <pre
           dir="ltr"
-          className="min-h-[348px] rounded-xl bg-slate-950 border border-slate-800 p-4 text-xs font-mono text-sky-300 overflow-x-auto"
+          className="min-h-87 rounded-xl bg-slate-950 border border-slate-800 p-4 text-xs font-mono text-sky-300 overflow-x-auto"
         >
           {tsOutput || "// منتظر JSON معتبر..."}
         </pre>
@@ -261,7 +261,7 @@ function GlassShadowTool() {
         </div>
       </div>
 
-      <div className="rounded-2xl bg-gradient-to-br from-sky-500/20 via-slate-900 to-indigo-600/20 border border-slate-800 p-8 flex items-center justify-center min-h-[340px]">
+      <div className="rounded-2xl bg-linear-to-br from-sky-500/20 via-slate-900 to-indigo-600/20 border border-slate-800 p-8 flex items-center justify-center min-h-85">
         <div
           style={inlineStyle}
           className="w-full max-w-sm rounded-2xl border border-sky-400/25 p-6 space-y-3"
@@ -773,7 +773,7 @@ function CssClampGeneratorTool() {
         <div className="rounded-xl border border-slate-800 bg-slate-950 p-5">
           <p
             style={validRange ? { fontSize: clampValue } : undefined}
-            className="break-words font-bold text-sky-300"
+            className="wrap-break-word font-bold text-sky-300"
           >
             متن واکنش‌گرا با clamp()
           </p>
@@ -821,7 +821,7 @@ function CodePlaygroundTool() {
           <button
             type="button"
             onClick={runCode}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-3.5 py-1.5 text-xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-linear-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-3.5 py-1.5 text-xs cursor-pointer"
           >
             <Play className="w-3.5 h-3.5" />
             <span>اجرا</span>
@@ -864,7 +864,7 @@ function CodePlaygroundTool() {
         </div>
       </div>
 
-      <div className="min-w-0 rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden flex flex-col min-h-[520px]">
+      <div className="min-w-0 rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden flex flex-col min-h-130">
         <div className="px-4 py-3 bg-slate-950 border-b border-slate-800 text-xs text-slate-400">
           خروجی زنده (Sandboxed Preview)
         </div>

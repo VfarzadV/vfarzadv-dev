@@ -26,7 +26,7 @@ export default function ReadingProgress() {
   return (
     <div className="fixed top-16 left-0 right-0 z-30 h-0.5 bg-slate-900/80">
       <div
-        className="h-full bg-gradient-to-r from-sky-400 to-indigo-500 transition-[width] duration-150"
+        className="h-full bg-linear-to-r from-sky-400 to-indigo-500 transition-[width] duration-150"
         style={{ width: `${progress}%` }}
       />
     </div>

@@ -19,7 +19,7 @@ export default function Footer() {
 
   return (
     <footer className="mt-20 border-t border-white/[0.07] bg-[#080d1a]">
-      <div className="mx-auto max-w-[1180px] space-y-10 px-4 py-12 sm:px-6">
+      <div className="mx-auto max-w-295 space-y-10 px-4 py-12 sm:px-6">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-3">
             <div className="flex items-center gap-2.5">
@@ -103,7 +103,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   dir="ltr"
-                  className="text-xs px-3 py-1.5 rounded-xl bg-white/[0.025] border border-white/[0.07] text-slate-300 transition-all hover:-translate-y-0.5 hover:border-sky-400/30 hover:bg-sky-400/[0.07] hover:text-sky-200"
+                  className="text-xs px-3 py-1.5 rounded-xl bg-white/2.5 border border-white/[0.07] text-slate-300 transition-all hover:-translate-y-0.5 hover:border-sky-400/30 hover:bg-sky-400/[0.07] hover:text-sky-200"
                 >
                   {social.label}
                 </a>

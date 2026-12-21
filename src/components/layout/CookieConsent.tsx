@@ -106,10 +106,10 @@ export default function CookieConsent() {
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: 12 }}
       transition={{ duration: reduceMotion ? 0 : 0.2 }}
-      className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-2xl rounded-2xl border border-white/[0.10] bg-[#101827]/95 p-4 shadow-[0_20px_60px_rgba(0,0,0,.45)] backdrop-blur-xl sm:bottom-5 sm:p-5"
+      className="fixed inset-x-3 bottom-3 z-70 mx-auto max-w-2xl rounded-2xl border border-white/10 bg-[#101827]/95 p-4 shadow-[0_20px_60px_rgba(0,0,0,.45)] backdrop-blur-xl sm:bottom-5 sm:p-5"
     >
       <div className="flex items-start gap-3">
-        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-sky-400/20 bg-sky-400/[0.08] text-sky-300">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-sky-400/20 bg-sky-400/8 text-sky-300">
           <Cookie className="h-5 w-5" />
         </span>
 
@@ -128,7 +128,7 @@ export default function CookieConsent() {
               type="button"
               aria-label="بستن بنر کوکی‌ها"
               onClick={() => save(false)}
-              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-slate-500 transition hover:bg-white/[0.05] hover:text-white"
+              className="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-slate-500 transition hover:bg-white/5 hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -141,7 +141,7 @@ export default function CookieConsent() {
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: reduceMotion ? 0 : 0.18 }}
-              className="mt-4 space-y-2 overflow-hidden rounded-xl border border-white/[0.07] bg-white/[0.025] p-3"
+              className="mt-4 space-y-2 overflow-hidden rounded-xl border border-white/[0.07] bg-white/2.5 p-3"
             >
               <div className="flex items-center justify-between gap-4">
                 <div>
@@ -153,7 +153,7 @@ export default function CookieConsent() {
                   همیشه فعال
                 </span>
               </div>
-              <label className="flex items-center justify-between gap-4 border-t border-white/[0.06] pt-3">
+              <label className="flex items-center justify-between gap-4 border-t border-white/6 pt-3">
                 <span>
                   <span className="block text-xs font-medium text-slate-200">آنالیتیکس اختیاری</span>
                   <span className="mt-1 block text-[11px] text-slate-500">بهبود تجربه و آمار کلی استفاده.</span>
@@ -190,7 +190,7 @@ export default function CookieConsent() {
                 <button
                   type="button"
                   onClick={() => save(false)}
-                  className="h-9 rounded-xl border border-white/[0.08] bg-white/[0.035] px-4 text-xs text-slate-200 transition hover:border-slate-500"
+                  className="h-9 rounded-xl border border-white/8 bg-white/[0.035] px-4 text-xs text-slate-200 transition hover:border-slate-500"
                 >
                   فقط ضروری‌ها
                 </button>
@@ -199,7 +199,7 @@ export default function CookieConsent() {
             <button
               type="button"
               onClick={toggleSettings}
-              className="inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-xs text-slate-400 transition hover:bg-white/[0.04] hover:text-white"
+              className="inline-flex h-9 items-center gap-1.5 rounded-xl px-3 text-xs text-slate-400 transition hover:bg-white/4 hover:text-white"
             >
               <Settings2 className="h-3.5 w-3.5" />
               تنظیمات

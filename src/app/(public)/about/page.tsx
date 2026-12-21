@@ -65,7 +65,7 @@ export default function AboutPage() {
         }}
       />
       <section className="grid overflow-hidden rounded-[28px] border border-white/[0.07] bg-[#0d1322] lg:grid-cols-[300px_1fr]">
-        <div className="relative min-h-[360px] overflow-hidden border-b border-white/[0.07] lg:min-h-[460px] lg:border-b-0 lg:border-l">
+        <div className="relative min-h-90 overflow-hidden border-b border-white/[0.07] lg:min-h-115 lg:border-b-0 lg:border-l">
           <Image
             src="/mypic.jpg"
             alt="فرزاد وطن‌دوست"
@@ -74,7 +74,7 @@ export default function AboutPage() {
             sizes="(max-width: 1024px) 100vw, 300px"
             className="object-cover object-[center_24%]"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#0d1322] via-transparent to-sky-400/[0.03]" />
+          <div className="absolute inset-0 bg-linear-to-t from-[#0d1322] via-transparent to-sky-400/3" />
         </div>
         <div className="flex flex-col justify-center space-y-5 p-7 sm:p-10">
         <div className="inline-flex items-center gap-2 text-xs text-sky-400 bg-sky-400/10 border border-sky-400/20 px-3 py-1 rounded-full">
@@ -111,7 +111,7 @@ export default function AboutPage() {
       </section>
 
       <section className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <MotionCard className="group rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 space-y-2 transition-all hover:border-sky-400/25 hover:bg-sky-400/[0.025]">
+        <MotionCard className="group rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 space-y-2 transition-all hover:border-sky-400/25 hover:bg-sky-400/2.5">
           <Code2 className="w-5 h-5 text-sky-400" />
           <h2 className="text-sm font-bold text-white">معماری فرانت‌اند</h2>
           <p className="text-xs text-slate-400 leading-6">
@@ -120,7 +120,7 @@ export default function AboutPage() {
           </p>
         </MotionCard>
 
-        <MotionCard className="group rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 space-y-2 transition-all hover:border-indigo-400/25 hover:bg-indigo-400/[0.025]">
+        <MotionCard className="group rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 space-y-2 transition-all hover:border-indigo-400/25 hover:bg-indigo-400/2.5">
           <Cpu className="w-5 h-5 text-indigo-400" />
           <h2 className="text-sm font-bold text-white">پرفورمنس و سئو فنی</h2>
           <p className="text-xs text-slate-400 leading-6">
@@ -129,7 +129,7 @@ export default function AboutPage() {
           </p>
         </MotionCard>
 
-        <MotionCard className="group rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 space-y-2 transition-all hover:border-emerald-400/25 hover:bg-emerald-400/[0.025]">
+        <MotionCard className="group rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 space-y-2 transition-all hover:border-emerald-400/25 hover:bg-emerald-400/2.5">
           <Layers className="w-5 h-5 text-emerald-400" />
           <h2 className="text-sm font-bold text-white">
             تجربه کاربری و گرافیک
@@ -149,7 +149,7 @@ export default function AboutPage() {
             <span
               key={item}
               dir="ltr"
-              className="text-xs font-mono px-3 py-1.5 rounded-xl bg-white/[0.025] border border-white/[0.07] text-slate-300 transition-all hover:-translate-y-0.5 hover:border-sky-400/25 hover:bg-sky-400/[0.07] hover:text-sky-200"
+              className="text-xs font-mono px-3 py-1.5 rounded-xl bg-white/2.5 border border-white/[0.07] text-slate-300 transition-all hover:-translate-y-0.5 hover:border-sky-400/25 hover:bg-sky-400/[0.07] hover:text-sky-200"
             >
               {item}
             </span>
@@ -168,7 +168,7 @@ export default function AboutPage() {
                 href={profile.href}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex h-full items-center justify-between rounded-xl border border-white/[0.07] bg-white/[0.025] px-4 py-3 text-xs text-slate-300 transition-all hover:border-sky-400/25 hover:bg-sky-400/[0.07] hover:text-white"
+                className="group flex h-full items-center justify-between rounded-xl border border-white/[0.07] bg-white/2.5 px-4 py-3 text-xs text-slate-300 transition-all hover:border-sky-400/25 hover:bg-sky-400/[0.07] hover:text-white"
               >
                 <span dir="ltr" className="font-mono">
                   {profile.label}
@@ -191,7 +191,7 @@ export default function AboutPage() {
 
         <Link
           href="/tools"
-          className="inline-flex items-center gap-2 rounded-xl border border-white/[0.08] bg-white/[0.035] text-white px-5 py-2.5 text-sm transition-all hover:-translate-y-0.5 hover:border-sky-400/25 hover:bg-sky-400/[0.06]"
+          className="inline-flex items-center gap-2 rounded-xl border border-white/8 bg-white/[0.035] text-white px-5 py-2.5 text-sm transition-all hover:-translate-y-0.5 hover:border-sky-400/25 hover:bg-sky-400/6"
         >
           <Wrench className="w-4 h-4 text-sky-400" />
           <span>ابزارهای برنامه‌نویسی</span>

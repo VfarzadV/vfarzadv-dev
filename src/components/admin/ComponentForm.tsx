@@ -2,10 +2,11 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { Save, ArrowRight } from "lucide-react";
+import { Save, ArrowRight, RefreshCw } from "lucide-react";
 import { createUiComponent, updateUiComponent } from "@/actions/components";
 import {
-  REGISTERED_PREVIEW_KEYS,
+  COMPONENT_PREVIEW_OPTIONS,
+  getComponentStarterCode,
   SafeComponentPreview,
 } from "@/components/ui-registry/registry";
 import type {
@@ -33,7 +34,7 @@ export default function ComponentForm({
   );
   const [code, setCode] = useState(initialData?.code ?? "");
   const [previewKey, setPreviewKey] = useState(
-    initialData?.preview_key ?? REGISTERED_PREVIEW_KEYS[0] ?? "glass-card",
+    initialData?.preview_key ?? COMPONENT_PREVIEW_OPTIONS[0]?.key ?? "glass-card",
   );
   const [categoryId, setCategoryId] = useState(initialData?.category_id ?? "");
   const [status, setStatus] = useState<PublishStatus>(
@@ -45,6 +46,8 @@ export default function ComponentForm({
   );
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const starterCode = getComponentStarterCode(previewKey, title, description);
+  const isCodeInSync = code === starterCode;
 
   function toggleTag(tagId: string) {
     setSelectedTagIds((prev) =>
@@ -104,7 +107,7 @@ export default function ComponentForm({
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-5 py-2.5 text-sm hover:opacity-95 disabled:opacity-50 cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl bg-linear-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-5 py-2.5 text-sm hover:opacity-95 disabled:opacity-50 cursor-pointer"
         >
           <Save className="w-4 h-4" />
           <span>{isPending ? "در حال ذخیره..." : "ذخیره کامپوننت"}</span>
@@ -167,9 +170,69 @@ export default function ComponentForm({
           </div>
 
           <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-3">
-            <label className="block text-xs font-medium text-slate-300">
-              کد کامپوننت (TSX / Tailwind)
-            </label>
+            <h2 className="text-sm font-semibold text-white">
+              انتخاب قالب پیش‌نمایش
+            </h2>
+            <p className="text-xs leading-5 text-slate-400">
+              یک قالب را انتخاب کنید. عنوان و توضیح در پیش‌نمایش نمایش داده می‌شوند.
+            </p>
+            <div
+              className="grid grid-cols-2 gap-2"
+              role="group"
+              aria-label="قالب پیش‌نمایش"
+            >
+              {COMPONENT_PREVIEW_OPTIONS.map((option) => {
+                const active = previewKey === option.key;
+                return (
+                  <button
+                    key={option.key}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setPreviewKey(option.key)}
+                    className={`rounded-xl border px-3 py-2.5 text-right text-xs transition-colors ${
+                      active
+                        ? "border-sky-400/50 bg-sky-400/10 text-sky-300"
+                        : "border-slate-800 bg-slate-950 text-slate-400 hover:border-slate-700 hover:text-white"
+                    }`}
+                  >
+                    {option.label}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="min-h-40 rounded-xl bg-slate-950 border border-slate-800 p-6 flex items-center justify-center">
+              <SafeComponentPreview
+                previewKey={previewKey}
+                title={title}
+                description={description}
+              />
+            </div>
+          </div>
+
+          <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <label className="block text-xs font-medium text-slate-300">
+                کد کامپوننت (TSX / Tailwind)
+              </label>
+              <button
+                type="button"
+                onClick={() => setCode(starterCode)}
+                disabled={!title.trim() || !description.trim()}
+                className="inline-flex items-center gap-2 rounded-lg border border-sky-400/20 bg-sky-400/[0.07] px-3 py-2 text-xs font-medium text-sky-300 transition hover:bg-sky-400/12 disabled:cursor-not-allowed disabled:opacity-40"
+              >
+                <RefreshCw className="h-3.5 w-3.5" />
+                <span>هماهنگ‌کردن کد با پیش‌نمایش</span>
+              </button>
+            </div>
+            <p
+              className={`text-[11px] leading-5 ${
+                isCodeInSync ? "text-emerald-400" : "text-amber-400"
+              }`}
+            >
+              {isCodeInSync
+                ? "کد فعلی با قالب و عنوان/توضیح پیش‌نمایش هماهنگ است."
+                : "پیش‌نمایش، کد دلخواه را اجرا نمی‌کند. برای دریافت کد شروع منطبق با این قالب، دکمهٔ بالا را بزنید؛ ویرایش دستی کد می‌تواند تفاوت ایجاد کند."}
+            </p>
             <textarea
               rows={12}
               required
@@ -179,15 +242,6 @@ export default function ComponentForm({
               placeholder="export function GlassCard() { ... }"
               className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-400 focus:outline-none p-4 text-sm font-mono text-slate-200"
             />
-          </div>
-
-          <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-3">
-            <h2 className="text-sm font-semibold text-white">
-              پیش‌نمایش امن از Registry
-            </h2>
-            <div className="min-h-40 rounded-xl bg-slate-950 border border-slate-800 p-6 flex items-center justify-center">
-              <SafeComponentPreview previewKey={previewKey} />
-            </div>
           </div>
         </div>
 
@@ -208,24 +262,6 @@ export default function ComponentForm({
               >
                 <option value="draft">پیش‌نویس</option>
                 <option value="published">منتشرشده</option>
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-xs font-medium text-slate-300 mb-2">
-                کلید پیش‌نمایش در Registry
-              </label>
-              <select
-                dir="ltr"
-                value={previewKey}
-                onChange={(e) => setPreviewKey(e.target.value)}
-                className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-400 focus:outline-none px-3.5 py-2.5 text-sm text-white"
-              >
-                {REGISTERED_PREVIEW_KEYS.map((key) => (
-                  <option key={key} value={key}>
-                    {key}
-                  </option>
-                ))}
               </select>
             </div>
 

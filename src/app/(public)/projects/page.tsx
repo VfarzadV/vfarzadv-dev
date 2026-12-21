@@ -1,5 +1,6 @@
 import { ExternalLink, FolderGit2, Star } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import MotionCard from "@/components/motion/MotionCard";
 
@@ -44,11 +45,14 @@ export default async function ProjectsPage() {
             >
               <div>
                 {project.cover_image && (
-                  <div className="aspect-video bg-slate-950 border-b border-slate-800 overflow-hidden">
-                    <img
+                  <div className="relative aspect-video bg-slate-950 border-b border-slate-800 overflow-hidden">
+                    <Image
                       src={project.cover_image}
                       alt={project.title}
-                      className="w-full h-full object-cover"
+                      fill
+                      unoptimized
+                      sizes="(max-width: 768px) 100vw, 50vw"
+                      className="object-cover"
                     />
                   </div>
                 )}

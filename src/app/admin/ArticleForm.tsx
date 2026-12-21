@@ -94,7 +94,7 @@ export default function ArticleForm({
         <button
           type="submit"
           disabled={isPending}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-5 py-2.5 text-sm hover:opacity-95 disabled:opacity-50 cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-xl bg-linear-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-5 py-2.5 text-sm hover:opacity-95 disabled:opacity-50 cursor-pointer"
         >
           <Save className="w-4 h-4" />
           <span>{isPending ? "در حال ذخیره..." : "ذخیره مقاله"}</span>
@@ -198,7 +198,7 @@ export default function ArticleForm({
                 className="w-full rounded-xl bg-slate-950 border border-slate-800 focus:border-sky-400 focus:outline-none p-4 text-sm font-mono text-slate-200 placeholder:text-slate-600"
               />
             ) : (
-              <div className="min-h-[360px] rounded-xl bg-slate-950 border border-slate-800 p-5 whitespace-pre-wrap text-sm text-slate-300 leading-7">
+              <div className="min-h-90 rounded-xl bg-slate-950 border border-slate-800 p-5 whitespace-pre-wrap text-sm text-slate-300 leading-7">
                 {content || "محتوایی برای پیش‌نمایش ثبت نشده است."}
               </div>
             )}
