@@ -30,13 +30,27 @@ function sanitizePreviewKey(input: string): string {
 
 function getUniqueConstraintMessage(details: string | null, message: string) {
   const errorText = `${details ?? ""} ${message}`;
+  const duplicatedKey = errorText.match(/\bKey\s+\(([^)]+)\)=/i)?.[1];
+  const constraint = errorText.match(
+    /unique constraint\s+["']?([^"'\s"']+)/i,
+  )?.[1];
+  const field = duplicatedKey ?? constraint;
 
-  if (/\bKey \(slug\)=/i.test(errorText)) {
+  if (field && /(^|[_-])slug([_-]|$)/i.test(field)) {
     return "این slug قبلاً استفاده شده است.";
   }
 
-  if (/\bKey \(preview_key\)=/i.test(errorText)) {
+  if (field && /preview[_-]?key/i.test(field)) {
     return "کلید قالب پیش‌نمایش تکراری است؛ migration مربوط به استفادهٔ مجدد از قالب‌ها را در Supabase اجرا کنید.";
+  }
+
+  if (field) {
+    return `مقدار یکتای «${field}» قبلاً استفاده شده است.`;
+  }
+
+  const databaseMessage = (details || message).trim();
+  if (databaseMessage) {
+    return `خطای مقدار تکراری در پایگاه داده: ${databaseMessage.slice(0, 250)}`;
   }
 
   return "یکی از مقادیر یکتای کامپوننت قبلاً استفاده شده است.";
