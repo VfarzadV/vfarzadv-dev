@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Terminal, ArrowUpLeft, Rss } from "lucide-react";
+import Image from "next/image";
+import { ArrowUpLeft, Rss } from "lucide-react";
 
 const socialLinks = [
   { label: "GitHub", href: "https://github.com/VfarzadV" },
@@ -23,7 +24,13 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           <div className="space-y-3">
             <div className="flex items-center gap-2.5">
-              <Terminal className="w-5 h-5 text-sky-400" />
+              <Image
+                src="/favicon/favicon-96x96.png"
+                alt="VfarzadV Dev"
+                width={20}
+                height={20}
+                className="rounded"
+              />
               <span className="font-bold text-white" dir="ltr">
                 VfarzadV Dev
               </span>

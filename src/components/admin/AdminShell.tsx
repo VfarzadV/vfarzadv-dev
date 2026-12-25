@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -68,8 +69,14 @@ export default function AdminShell({
             className="flex items-center gap-3"
             onClick={() => setMenuOpen(false)}
           >
-            <span className="grid h-9 w-9 place-items-center rounded-xl border border-sky-400/20 bg-sky-400/10 text-sm font-black text-sky-300">
-              VF
+            <span className="grid h-9 w-9 place-items-center overflow-hidden rounded-xl border border-sky-400/20 bg-sky-400/10">
+              <Image
+                src="/favicon/favicon-96x96.png"
+                alt=""
+                width={36}
+                height={36}
+                className="h-full w-full object-cover"
+              />
             </span>
             <div>
               <p className="text-[13px] font-bold text-white">کنسول مدیریت</p>
@@ -175,8 +182,14 @@ export default function AdminShell({
               <Search className="h-4 w-4" />
             </Link>
             <div className="flex items-center gap-2.5 rounded-xl border border-white/[0.07] bg-white/3 py-1.5 pl-2 pr-1.5">
-              <div className="grid h-7 w-7 place-items-center rounded-lg bg-linear-to-br from-sky-400 to-indigo-500 text-[10px] font-black text-slate-950">
-                VF
+              <div className="h-7 w-7 overflow-hidden rounded-lg">
+                <Image
+                  src="/favicon/favicon-96x96.png"
+                  alt=""
+                  width={28}
+                  height={28}
+                  className="h-full w-full object-cover"
+                />
               </div>
               <div className="hidden max-w-42.5 sm:block">
                 <p className="truncate text-[11px] text-slate-300" dir="ltr">

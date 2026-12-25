@@ -36,7 +36,9 @@ export const metadata: Metadata = {
     title: "VfarzadV Dev | آموزش و آزمایشگاه مهندسی فرانت‌اند",
     description:
       "ژورنال تخصصی، ابزارهای توسعه، کامپوننت‌های React و Next.js و پروژه‌های فرزاد وطن‌دوست.",
-    images: [{ url: "/mypic.jpg", width: 1200, height: 630, alt: "فرزاد وطن‌دوست" }],
+    images: [
+      { url: "/mypic.jpg", width: 1200, height: 630, alt: "فرزاد وطن‌دوست" },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -56,8 +58,16 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: "/favicon.png",
-    apple: "/apple-touch-icon.png",
+    icon: [
+      { url: "/favicon/favicon.svg", type: "image/svg+xml" },
+      {
+        url: "/favicon/favicon-96x96.png",
+        sizes: "96x96",
+        type: "image/png",
+      },
+      { url: "/favicon/favicon.ico", sizes: "any" },
+    ],
+    apple: "/favicon/apple-touch-icon.png",
   },
   title: {
     default: "VfarzadV Dev | پلتفرم فنی و آزمایشگاه فرانت‌اند فرزاد وطن‌دوست",
@@ -86,11 +96,17 @@ export default function RootLayout({
               {
                 "@type": "Person",
                 "@id": `${siteUrl}/#person`,
-                name: "Farzad Vatandoust",
-                alternateName: "فرزاد وطن‌دوست",
+                name: "فرزاد وطن‌دوست, Farzad Vatandoust",
+                alternateName: ["Farzad Vatandoust", "VfarzadV", "vfarzadv"],
                 url: "https://vfarzadv.ir",
                 image: `${siteUrl}/mypic.jpg`,
-                jobTitle: "Frontend Developer",
+                jobTitle: "توسعه‌دهنده فرانت‌اند, frontend developer, Technical Content Creator",
+                description: "توسعه‌دهنده فرانت‌اند و تولیدکننده محتوای فنی, متخصص React، Next.js و Tailwind CSS",
+                address: {
+                  "@type": "PostalAddress",
+                  addressLocality: "Tehran",
+                  addressCountry: "IR",
+                },
                 knowsAbout: [
                   "React",
                   "Next.js",
@@ -100,10 +116,25 @@ export default function RootLayout({
                   "Technical SEO",
                 ],
                 sameAs: [
-                  "https://github.com/VfarzadV",
+                  "https://vfarzadv.github.io/",
+                  "https://github.com/vfarzadv",
+                  "https://codepen.io/vfarzadv",
+                  "https://dev.to/vfarzadv",
+                  "https://hashnode.com/@vfarzadv",
+                  "https://virgool.io/@vfarzadv",
                   "https://medium.com/@vfarzadv",
+                  "https://medium.com/vfarzadv",
                   "https://www.linkedin.com/in/vfarzadv",
                   "https://stackoverflow.com/users/33365399/vfarzadv",
+                  "https://app.daily.dev/vfarzadv",
+                  "https://x.com/vfarzadv",
+                  "https://www.threads.net/@vfarzadv",
+                  "https://www.youtube.com/@vfarzadv",
+                  "https://www.instagram.com/vfarzadv",
+                  "https://www.facebook.com/vfarzadv",
+                  "https://t.me/vfarzadv",
+                  "https://t.me/vfarzadv_ir",
+                  "https://www.aparat.com/VfarzadV",
                 ],
               },
               {

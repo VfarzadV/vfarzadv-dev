@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Lock, Mail, ArrowLeft, ShieldCheck } from "lucide-react";
 import { loginAdmin } from "@/actions/auth";
 
@@ -38,8 +39,14 @@ export default function AdminLoginPage() {
         <div className="grid w-full overflow-hidden rounded-[28px] border border-white/8 bg-[#0d1322]/90 shadow-[0_30px_100px_rgba(0,0,0,.35)] backdrop-blur-xl lg:grid-cols-[1fr_420px]">
           <section className="hidden min-h-140 flex-col justify-between border-l border-white/[0.07] p-10 lg:flex">
             <div className="flex items-center gap-3">
-              <span className="grid h-10 w-10 place-items-center rounded-xl border border-sky-400/20 bg-sky-400/10 text-sm font-black text-sky-300">
-                VF
+              <span className="grid h-10 w-10 place-items-center overflow-hidden rounded-xl border border-sky-400/20 bg-sky-400/10">
+                <Image
+                  src="/favicon/favicon-96x96.png"
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="h-full w-full object-cover"
+                />
               </span>
               <div>
                 <p className="text-sm font-bold text-white">کنسول مدیریت</p>
@@ -70,8 +77,14 @@ export default function AdminLoginPage() {
           <section className="flex min-h-140 flex-col justify-center p-6 sm:p-10">
             <div className="mb-8 lg:hidden">
               <div className="mb-5 flex items-center gap-3">
-                <span className="grid h-10 w-10 place-items-center rounded-xl border border-sky-400/20 bg-sky-400/10 text-sm font-black text-sky-300">
-                  VF
+                <span className="grid h-10 w-10 place-items-center overflow-hidden rounded-xl border border-sky-400/20 bg-sky-400/10">
+                  <Image
+                    src="/favicon/favicon-96x96.png"
+                    alt=""
+                    width={40}
+                    height={40}
+                    className="h-full w-full object-cover"
+                  />
                 </span>
                 <span className="text-sm font-bold text-white">کنسول مدیریت</span>
               </div>

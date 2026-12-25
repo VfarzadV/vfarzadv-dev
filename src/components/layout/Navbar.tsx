@@ -1,10 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { Terminal, Search, ArrowUpLeft, Menu, X, ExternalLink } from "lucide-react";
+import { Search, ArrowUpLeft, Menu, X, ExternalLink } from "lucide-react";
 import { useSearchStore } from "@/lib/search-store";
 
 const navLinks = [
@@ -30,7 +31,13 @@ export default function Navbar() {
         <div className="flex min-w-0 items-center gap-7">
           <Link href="/" className="group flex items-center gap-2.5" onClick={() => setMenuOpen(false)}>
             <div className="grid h-9 w-9 place-items-center rounded-xl border border-sky-400/20 bg-sky-400/10 transition group-hover:border-sky-400/40 group-hover:bg-sky-400/15">
-              <Terminal className="h-4 w-4 text-sky-300" />
+              <Image
+                src="/favicon/favicon-96x96.png"
+                alt="VfarzadV Dev"
+                width={36}
+                height={36}
+                className="h-full w-full rounded-xl object-cover"
+              />
             </div>
             <div className="flex items-baseline gap-1" dir="ltr">
               <span className="text-[15px] font-bold tracking-tight text-white">VfarzadV</span>
