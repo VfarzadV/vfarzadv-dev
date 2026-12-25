@@ -220,7 +220,7 @@ export default async function ArticleDetailPage({
               );
             })}
 
-            <div className="rounded-2xl bg-slate-900 border border-slate-800 p-6 mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="iso-surface rounded-2xl p-6 mt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div className="space-y-1">
                 <p className="text-xs text-sky-400 font-medium">
                   نویسنده مقاله
@@ -238,7 +238,7 @@ export default async function ArticleDetailPage({
                 href="https://vfarzadv.ir"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 px-4 py-2 text-xs text-sky-300 shrink-0 transition-colors"
+                className="iso-button inline-flex items-center gap-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-700 px-4 py-2 text-xs text-sky-300 shrink-0 transition-colors"
               >
                 <span>پورتفولیو vfarzadv.ir</span>
                 <ExternalLink className="w-3.5 h-3.5" />
@@ -247,7 +247,7 @@ export default async function ArticleDetailPage({
           </article>
 
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
-            <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
+            <div className="iso-surface rounded-2xl p-5 space-y-4">
               <div className="flex items-center gap-2 text-sm font-bold text-white">
                 <List className="w-4 h-4 text-sky-400" />
                 <span>فهرست مطالب</span>
@@ -279,7 +279,7 @@ export default async function ArticleDetailPage({
             </div>
 
             {relatedArticles.length > 0 && (
-              <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
+              <div className="iso-surface rounded-2xl p-5 space-y-4">
                 <h3 className="text-sm font-bold text-white">مقالات مرتبط</h3>
                 <div className="space-y-3">
                   {relatedArticles.map((rel) => (

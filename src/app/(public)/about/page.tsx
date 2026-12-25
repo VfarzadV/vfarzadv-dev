@@ -72,7 +72,7 @@ export default function AboutPage() {
         image="/3d-img/3d-img2.png"
         imageAlt="هسته ایزومتریک فناوری و توسعه نرم‌افزار"
       />
-      <section className="grid overflow-hidden rounded-[28px] border border-white/[0.07] bg-[#0d1322] lg:grid-cols-[300px_1fr]">
+      <section className="iso-surface grid overflow-hidden rounded-[28px] lg:grid-cols-[300px_1fr]">
         <div className="relative min-h-90 overflow-hidden border-b border-white/[0.07] lg:min-h-115 lg:border-b-0 lg:border-l">
           <Image
             src="/mypic.jpg"

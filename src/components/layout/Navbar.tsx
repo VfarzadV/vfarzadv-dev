@@ -26,11 +26,11 @@ export default function Navbar() {
     process.env.NEXT_PUBLIC_MAIN_SITE_URL || "https://vfarzadv.ir";
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/[0.07] bg-[#080d1a]/90 backdrop-blur-xl">
+    <header className="nav-glass sticky top-0 z-40 border-b border-white/[0.07] backdrop-blur-xl">
       <div className="mx-auto flex h-17 max-w-295 items-center justify-between gap-3 px-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-7">
           <Link href="/" className="group flex items-center gap-2.5" onClick={() => setMenuOpen(false)}>
-            <div className="grid h-9 w-9 place-items-center rounded-xl border border-sky-400/20 bg-sky-400/10 transition group-hover:border-sky-400/40 group-hover:bg-sky-400/15">
+            <div className="iso-surface grid h-9 w-9 place-items-center rounded-xl border border-sky-400/20 bg-sky-400/10 transition group-hover:border-sky-400/40 group-hover:bg-sky-400/15">
               <Image
                 src="/favicon/favicon-96x96.png"
                 alt="VfarzadV Dev"

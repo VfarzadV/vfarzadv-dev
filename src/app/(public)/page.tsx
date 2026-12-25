@@ -101,7 +101,7 @@ export default async function HomePage() {
           },
         }}
       />
-      <section className="relative isolate mb-16 overflow-hidden rounded-[32px] border border-white/[0.07] bg-[#0d1322] px-6 py-10 sm:px-10 sm:py-12 lg:min-h-130 lg:px-14 lg:py-14">
+      <section className="iso-hero relative isolate mb-16 overflow-hidden rounded-[32px] border border-white/[0.07] bg-[#0d1322] px-6 py-10 sm:px-10 sm:py-12 lg:min-h-130 lg:px-14 lg:py-14">
         <div className="pointer-events-none absolute inset-0 opacity-[0.025] bg-[linear-gradient(rgba(255,255,255,.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.5)_1px,transparent_1px)] bg-size-[48px_48px]" />
         <div className="pointer-events-none absolute -left-28 -top-32 h-96 w-96 rounded-full bg-sky-400/10 blur-[120px]" />
         <div className="pointer-events-none absolute -bottom-32 -right-24 h-80 w-80 rounded-full bg-indigo-500/10 blur-[110px]" />
@@ -131,7 +131,7 @@ export default async function HomePage() {
           <div className="flex flex-wrap items-center gap-3 pt-2">
             <Link
               href="/journal"
-              className="inline-flex h-12 items-center gap-2 rounded-xl bg-sky-400 px-5 text-sm font-bold text-slate-950 transition hover:bg-sky-300"
+              className="iso-button inline-flex h-12 items-center gap-2 rounded-xl bg-sky-400 px-5 text-sm font-bold text-slate-950 transition hover:bg-sky-300"
             >
               <BookOpen className="w-4 h-4" />
               <span>مطالعه ژورنال فنی</span>
@@ -163,7 +163,7 @@ export default async function HomePage() {
               fill
               priority
               sizes="(max-width: 1024px) 90vw, 45vw"
-              className="object-contain drop-shadow-[0_35px_55px_rgba(2,6,23,.72)]"
+              className="iso-art object-contain"
             />
             <div className="absolute right-3 top-8 hidden rounded-xl border border-sky-400/15 bg-[#09101f]/90 px-3 py-2 shadow-2xl backdrop-blur-md sm:block">
               <p dir="ltr" className="font-mono text-[10px] text-sky-300">BUILD / ONLINE</p>
@@ -200,7 +200,7 @@ export default async function HomePage() {
               <MotionCard key={article.id} className="h-full">
               <Link
                 href={`/journal/${article.slug}`}
-                className="group flex flex-col justify-between rounded-2xl border border-white/[0.07] bg-[#0d1322] p-6 transition hover:-translate-y-0.5 hover:border-sky-400/25"
+                className="iso-surface group flex flex-col justify-between rounded-2xl p-6"
               >
                 <div className="space-y-3">
                   <div className="flex items-center gap-2 text-xs text-slate-400">
@@ -252,7 +252,7 @@ export default async function HomePage() {
             <MotionCard key={tool.slug} className="h-full">
               <Link
                 href={`/tools/${tool.slug}`}
-                className="group flex h-full flex-col justify-between rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 transition hover:border-indigo-400/25"
+                className="iso-surface group flex h-full flex-col justify-between rounded-2xl p-5"
               >
               <div className="space-y-2.5">
                 <div className="w-9 h-9 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center">
@@ -298,7 +298,7 @@ export default async function HomePage() {
                 <MotionCard key={item.id} className="h-full">
                   <Link
                     href={`/ui/${item.slug}`}
-                    className="block h-full space-y-2.5 rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 transition hover:border-sky-400/25"
+                    className="iso-surface block h-full space-y-2.5 rounded-2xl p-5"
                   >
                   <span
                     dir="ltr"

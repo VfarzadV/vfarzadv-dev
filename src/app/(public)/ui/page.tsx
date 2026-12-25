@@ -52,7 +52,7 @@ export default async function UiLibraryPage({
         imageAlt="ساختار ایزومتریک رابط‌ها و کامپوننت‌ها"
       />
 
-      <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 flex flex-wrap items-center gap-2">
+      <div className="iso-surface rounded-2xl p-4 flex flex-wrap items-center gap-2">
         <span className="inline-flex items-center gap-1.5 text-xs text-slate-400 ml-2">
           <Folder className="w-3.5 h-3.5 text-sky-400" />
           <span>دسته‌بندی:</span>
@@ -92,7 +92,7 @@ export default async function UiLibraryPage({
             return (
               <MotionCard
                 key={item.id}
-                className="flex flex-col justify-between overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 transition-colors hover:border-sky-400/40"
+                className="iso-surface flex flex-col justify-between overflow-hidden rounded-2xl"
               >
                 <div>
                   <div className="h-44 bg-slate-950 border-b border-slate-800 p-4 flex items-center justify-center overflow-hidden">

@@ -40,7 +40,7 @@ export default async function ProjectsPage() {
           {items.map((project) => (
             <MotionCard key={project.id} className="h-full">
             <article
-              className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 transition-colors hover:border-sky-400/40"
+              className="iso-surface flex h-full flex-col justify-between overflow-hidden rounded-2xl"
             >
               <div>
                 {project.cover_image && (

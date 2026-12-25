@@ -101,7 +101,7 @@ export default async function JournalPage({
         imageAlt="پلتفرم فنی متصل و ایزومتریک"
       />
 
-      <div className="space-y-4 rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5">
+      <div className="iso-surface space-y-4 rounded-2xl p-5">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 text-xs text-slate-400 ml-2">
             <Folder className="w-3.5 h-3.5 text-sky-400" />
@@ -166,7 +166,7 @@ export default async function JournalPage({
             return (
               <MotionCard key={article.id} className="h-full">
               <article
-                className="group flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0d1322] transition-all hover:border-sky-400/25 hover:shadow-[0_16px_40px_rgba(56,189,248,.06)]"
+                className="iso-surface group flex h-full flex-col justify-between overflow-hidden rounded-2xl"
               >
                 <div>
                   {article.cover_image && (

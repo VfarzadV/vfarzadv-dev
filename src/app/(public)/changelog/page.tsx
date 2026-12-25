@@ -78,7 +78,7 @@ export default async function ChangelogPage() {
               <MotionCard key={item.id} className="relative">
                 <span className="w-3 h-3 rounded-full bg-sky-400 ring-4 ring-slate-950 absolute -right-7.5 top-6" />
 
-                <div className="rounded-2xl bg-slate-900 border border-slate-800 p-6 space-y-3">
+                <div className="iso-surface rounded-2xl p-6 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
                       <span

@@ -95,14 +95,14 @@ export default function ComponentShowcase({
         <div className="flex items-center gap-3">
           <span
             dir="ltr"
-            className="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-400"
+            className="iso-chip text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-400"
           >
             v{version}
           </span>
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-linear-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-3.5 py-2 text-xs hover:opacity-95 transition-opacity cursor-pointer"
+            className="iso-button inline-flex items-center gap-1.5 rounded-xl bg-linear-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-3.5 py-2 text-xs hover:opacity-95 transition-opacity cursor-pointer"
           >
             {copied ? (
               <>
@@ -128,7 +128,7 @@ export default function ComponentShowcase({
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: reduceMotion ? 0 : 0.18 }}
         >
-        <div className="rounded-2xl bg-linear-to-br from-slate-900 via-slate-950 to-indigo-950/30 border border-slate-800 p-8 min-h-60 flex items-center justify-center">
+        <div className="iso-surface rounded-2xl p-8 min-h-60 flex items-center justify-center">
           <SafeComponentPreview
             previewKey={previewKey}
             title={title}
@@ -148,7 +148,7 @@ export default function ComponentShowcase({
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: reduceMotion ? 0 : 0.18 }}
         >
-        <div className="rounded-2xl bg-slate-900 border border-slate-800 overflow-hidden">
+        <div className="iso-surface rounded-2xl overflow-hidden">
           <div className="px-4 py-2.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between">
             <span dir="ltr" className="text-xs font-mono text-sky-400">
               TSX / Tailwind CSS

@@ -124,7 +124,7 @@ function JsonToTsTool() {
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
+      <div className="iso-surface rounded-2xl p-5 space-y-4">
         <div className="flex items-center justify-between gap-3">
           <span className="text-sm font-bold text-white">ورودی JSON</span>
           <div className="flex items-center gap-2">

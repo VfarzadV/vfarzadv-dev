@@ -28,7 +28,7 @@ export default function ToolsIndexPage() {
           <MotionCard key={tool.slug} className="h-full">
           <Link
             href={`/tools/${tool.slug}`}
-            className="group flex h-full flex-col justify-between gap-6 rounded-2xl border border-slate-800 bg-slate-900 p-6 transition-colors hover:border-sky-400/50"
+            className="iso-surface group flex h-full flex-col justify-between gap-6 rounded-2xl p-6"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between">
