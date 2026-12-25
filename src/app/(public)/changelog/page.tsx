@@ -1,8 +1,9 @@
-import { History, Sparkles, Wrench, Bug, FileText } from "lucide-react";
+import { Sparkles, Wrench, Bug, FileText } from "lucide-react";
 import type { Metadata } from "next";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import MotionCard from "@/components/motion/MotionCard";
 import type { ChangeType } from "@/types/database";
+import PageHero from "@/components/layout/PageHero";
 
 const changeTypeMeta: Record<
   ChangeType,
@@ -49,19 +50,13 @@ export default async function ChangelogPage() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 space-y-10">
-      <div className="space-y-2">
-        <div className="inline-flex items-center gap-2 text-xs text-sky-400">
-          <History className="w-4 h-4" />
-          <span>Release Notes</span>
-        </div>
-        <h1 className="text-3xl font-extrabold text-white">
-          تاریخچه تغییرات پلتفرم
-        </h1>
-        <p className="text-sm text-slate-400 leading-7">
-          گزارش شفاف تمام نسخه‌ها، قابلیت‌های جدید، بهبودهای عملکردی و محتوای
-          اضافه‌شده به VfarzadV Dev.
-        </p>
-      </div>
+      <PageHero
+        eyebrow="Release Notes"
+        title="تاریخچه تغییرات پلتفرم"
+        description="گزارش شفاف تمام نسخه‌ها، قابلیت‌های جدید، بهبودهای عملکردی و محتوای اضافه‌شده به VfarzadV Dev."
+        image="/3d-img/3d-img1.png"
+        imageAlt="معماری ایزومتریک زیرساخت و انتشار نرم‌افزار"
+      />
 
       {items.length > 0 ? (
         <div className="relative border-r border-slate-800 pr-6 space-y-8">

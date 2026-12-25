@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import MotionCard from "@/components/motion/MotionCard";
+import PageHero from "@/components/layout/PageHero";
 
 export const metadata: Metadata = {
   title: "پروژه‌ها و نمونه‌کارهای فرانت‌اند",
@@ -26,15 +27,13 @@ export default async function ProjectsPage() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-10">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-extrabold text-white">
-          پروژه‌ها و نمونه‌کارها
-        </h1>
-        <p className="text-sm text-slate-400 leading-7">
-          مجموعه پروژه‌های مستقل، پلتفرم‌های وب، ابزارها و آزمایش‌های معماری
-          فرانت‌اند ساخته شده توسط فرزاد وطن‌دوست.
-        </p>
-      </div>
+      <PageHero
+        eyebrow="Selected Work"
+        title="پروژه‌ها و نمونه‌کارها"
+        description="مجموعه پروژه‌های مستقل، پلتفرم‌های وب، ابزارها و آزمایش‌های معماری فرانت‌اند ساخته شده توسط فرزاد وطن‌دوست."
+        image="/3d-img/3d-img5.png"
+        imageAlt="شهر ایزومتریک محصولات و پلتفرم‌های فناوری"
+      />
 
       {items.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

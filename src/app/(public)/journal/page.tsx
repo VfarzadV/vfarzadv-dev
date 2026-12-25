@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, Clock, Folder, Tag as TagIcon } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import MotionCard from "@/components/motion/MotionCard";
+import PageHero from "@/components/layout/PageHero";
 
 const PAGE_SIZE = 6;
 
@@ -92,13 +93,13 @@ export default async function JournalPage({
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-10">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-extrabold text-white">ژورنال فنی</h1>
-        <p className="text-sm text-slate-400 leading-7">
-          یادداشت‌های عمیق، معماری سیستم‌ها، تجربیات واقعی فرانت‌اند و راهکارهای
-          مهندسی وب.
-        </p>
-      </div>
+      <PageHero
+        eyebrow="Technical Journal"
+        title="ژورنال مهندسی فرانت‌اند"
+        description="یادداشت‌های عمیق، معماری سیستم‌ها، تجربیات واقعی فرانت‌اند و راهکارهای مهندسی وب."
+        image="/3d-img/3d-img3.png"
+        imageAlt="پلتفرم فنی متصل و ایزومتریک"
+      />
 
       <div className="space-y-4 rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5">
         <div className="flex flex-wrap items-center gap-2">

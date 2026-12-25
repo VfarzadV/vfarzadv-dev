@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Wrench, ArrowLeft } from "lucide-react";
 import { DEVELOPER_TOOLS } from "@/lib/tools-registry";
 import MotionCard from "@/components/motion/MotionCard";
+import PageHero from "@/components/layout/PageHero";
 
 export const metadata: Metadata = {
   title: "ابزارهای آنلاین توسعه‌دهندگان",
@@ -14,15 +15,13 @@ export const metadata: Metadata = {
 export default function ToolsIndexPage() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-10">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-extrabold text-white">
-          ابزارهای کاربردی برنامه‌نویسی
-        </h1>
-        <p className="text-sm text-slate-400 leading-7">
-          مجموعه ابزارهای سریع و کاملاً کلاینتی برای تبدیل داده‌ها، ساخت
-          استایل‌های Tailwind، بررسی متاتگ‌ها و تست کد.
-        </p>
-      </div>
+      <PageHero
+        eyebrow="Developer Toolkit"
+        title="ابزارهای کاربردی برنامه‌نویسی"
+        description="مجموعه ابزارهای سریع و کاملاً کلاینتی برای تبدیل داده‌ها، ساخت استایل‌های Tailwind، بررسی متاتگ‌ها و تست کد."
+        image="/3d-img/3d-img6.png"
+        imageAlt="فضای ایزومتریک ابزارهای نرم‌افزاری"
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {DEVELOPER_TOOLS.map((tool) => (

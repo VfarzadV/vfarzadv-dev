@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import JsonLd from "@/components/seo/JsonLd";
 import MotionCard from "@/components/motion/MotionCard";
+import PageHero from "@/components/layout/PageHero";
 
 export const metadata: Metadata = {
   title: "درباره فرزاد وطن‌دوست",
@@ -63,6 +64,13 @@ export default function AboutPage() {
             image: "/mypic.jpg",
           },
         }}
+      />
+      <PageHero
+        eyebrow="About VfarzadV"
+        title="فرزاد وطن‌دوست"
+        description="توسعه‌دهنده فرانت‌اند و طراح رابط کاربری متمرکز بر ساخت وب‌اپلیکیشن‌های سریع، مقیاس‌پذیر و بهینه برای موتورهای جستجو."
+        image="/3d-img/3d-img2.png"
+        imageAlt="هسته ایزومتریک فناوری و توسعه نرم‌افزار"
       />
       <section className="grid overflow-hidden rounded-[28px] border border-white/[0.07] bg-[#0d1322] lg:grid-cols-[300px_1fr]">
         <div className="relative min-h-90 overflow-hidden border-b border-white/[0.07] lg:min-h-115 lg:border-b-0 lg:border-l">

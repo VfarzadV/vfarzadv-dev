@@ -4,6 +4,7 @@ import { Layers, ArrowLeft, Folder } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { SafeComponentPreview } from "@/components/ui-registry/registry";
 import MotionCard from "@/components/motion/MotionCard";
+import PageHero from "@/components/layout/PageHero";
 
 export const metadata: Metadata = {
   title: "کتابخانه کامپوننت‌های React و Tailwind",
@@ -43,15 +44,13 @@ export default async function UiLibraryPage({
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-10">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-extrabold text-white">
-          کتابخانه کامپوننت‌های UI
-        </h1>
-        <p className="text-sm text-slate-400 leading-7">
-          کامپوننت‌های آماده و قابل کپی ساخته شده با React، TypeScript و
-          Tailwind CSS همراه با پیش‌نمایش زنده.
-        </p>
-      </div>
+      <PageHero
+        eyebrow="Component Registry"
+        title="کتابخانه کامپوننت‌های UI"
+        description="کامپوننت‌های آماده و قابل کپی ساخته شده با React، TypeScript و Tailwind CSS همراه با پیش‌نمایش زنده."
+        image="/3d-img/3d-img4.png"
+        imageAlt="ساختار ایزومتریک رابط‌ها و کامپوننت‌ها"
+      />
 
       <div className="rounded-2xl bg-slate-900 border border-slate-800 p-4 flex flex-wrap items-center gap-2">
         <span className="inline-flex items-center gap-1.5 text-xs text-slate-400 ml-2">
