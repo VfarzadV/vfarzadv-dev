@@ -70,7 +70,7 @@ export default async function SearchPage({
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-10">
-      <div className="space-y-4">
+      <div className="iso-hero space-y-5 rounded-[28px] border border-white/[0.07] bg-[#0d1322] p-6 sm:p-8">
         <h1 className="text-3xl font-extrabold text-white">جستجوی سراسری</h1>
         <form action="/search" method="GET" className="flex gap-3">
           <div className="relative flex-1">
@@ -86,7 +86,7 @@ export default async function SearchPage({
           </div>
           <button
             type="submit"
-            className="rounded-xl bg-linear-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-6 py-3 text-sm hover:opacity-95 transition-opacity cursor-pointer"
+            className="iso-button rounded-xl bg-linear-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-6 py-3 text-sm hover:opacity-95 transition-opacity cursor-pointer"
           >
             جستجو
           </button>
@@ -104,7 +104,7 @@ export default async function SearchPage({
               <MotionCard key={item.id} className="h-full">
               <Link
                 href={`/journal/${item.slug}`}
-                className="block h-full space-y-2 rounded-2xl border border-slate-800 bg-slate-900 p-5 transition-colors hover:border-sky-400/50"
+                className="iso-surface block h-full space-y-2 rounded-2xl p-5"
               >
                 <h2 className="text-sm font-bold text-white">{item.title}</h2>
                 <p className="text-xs text-slate-400 line-clamp-2 leading-6">
@@ -132,7 +132,7 @@ export default async function SearchPage({
               <MotionCard key={tool.slug} className="h-full">
               <Link
                 href={`/tools/${tool.slug}`}
-                className="block h-full space-y-1.5 rounded-2xl border border-slate-800 bg-slate-900 p-5 transition-colors hover:border-indigo-400/50"
+                className="iso-surface block h-full space-y-1.5 rounded-2xl p-5"
               >
                 <h2 dir="ltr" className="text-sm font-bold text-white">
                   {tool.title}
@@ -160,7 +160,7 @@ export default async function SearchPage({
               <MotionCard key={item.id} className="h-full">
               <Link
                 href={`/ui/${item.slug}`}
-                className="block h-full space-y-1.5 rounded-2xl border border-slate-800 bg-slate-900 p-5 transition-colors hover:border-emerald-400/50"
+                className="iso-surface block h-full space-y-1.5 rounded-2xl p-5"
               >
                 <h2 className="text-sm font-bold text-white">{item.title}</h2>
                 <p className="text-xs text-slate-400 line-clamp-2 leading-6">
@@ -188,7 +188,7 @@ export default async function SearchPage({
               <MotionCard key={item.id} className="h-full">
               <Link
                 href="/projects"
-                className="block h-full space-y-1.5 rounded-2xl border border-slate-800 bg-slate-900 p-5 transition-colors hover:border-sky-400/50"
+                className="iso-surface block h-full space-y-1.5 rounded-2xl p-5"
               >
                 <h2 className="text-sm font-bold text-white">{item.title}</h2>
                 <p className="text-xs text-slate-400 line-clamp-2 leading-6">

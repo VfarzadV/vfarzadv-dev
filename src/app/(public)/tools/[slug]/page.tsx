@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -49,31 +50,38 @@ export default async function ToolDetailPage({
           author: { "@type": "Person", name: "Farzad Vatandoust" },
         }}
       />
-      <div className="flex items-center justify-between gap-4">
-        <Link
-          href="/tools"
-          className="inline-flex items-center gap-2 text-xs text-slate-400 hover:text-sky-400 transition-colors"
-        >
-          <ArrowRight className="w-4 h-4" />
-          <span>بازگشت به لیست ابزارها</span>
-        </Link>
-
-        <span
-          dir="ltr"
-          className="text-xs font-mono px-3 py-1 rounded-full bg-sky-400/10 text-sky-300 border border-sky-400/20"
-        >
-          {tool.badge}
-        </span>
-      </div>
-
-      <div className="space-y-2">
-        <h1
-          dir="ltr"
-          className="text-2xl sm:text-3xl font-extrabold text-white"
-        >
-          {tool.title}
-        </h1>
-        <p className="text-sm text-slate-400 leading-7">{tool.description}</p>
+      <div className="iso-hero relative mb-2 grid min-h-72 overflow-hidden rounded-[28px] border border-white/[0.07] bg-[#0d1322] px-6 py-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_38%]">
+        <div className="relative z-10 flex flex-col justify-center space-y-4">
+          <Link
+            href="/tools"
+            className="inline-flex w-fit items-center gap-2 text-xs text-slate-400 transition-colors hover:text-sky-400"
+          >
+            <ArrowRight className="w-4 h-4" />
+            <span>بازگشت به لیست ابزارها</span>
+          </Link>
+          <span
+            dir="ltr"
+            className="iso-chip w-fit rounded-full border border-sky-400/20 bg-sky-400/10 px-3 py-1 font-mono text-xs text-sky-300"
+          >
+            {tool.badge}
+          </span>
+          <h1
+            dir="ltr"
+            className="text-2xl font-extrabold text-white sm:text-3xl"
+          >
+            {tool.title}
+          </h1>
+          <p className="text-sm leading-7 text-slate-400">{tool.description}</p>
+        </div>
+        <div className="relative mt-4 h-48 lg:mt-0 lg:h-full">
+          <Image
+            src="/3d-img/3d-img6.png"
+            alt="فضای ایزومتریک ابزارهای نرم‌افزاری"
+            fill
+            sizes="(max-width: 1024px) 80vw, 38vw"
+            className="iso-art object-contain"
+          />
+        </div>
       </div>
 
       <ToolWorkspace slug={tool.slug} />

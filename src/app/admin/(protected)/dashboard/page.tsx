@@ -102,7 +102,7 @@ export default async function AdminDashboardPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/admin/articles/new"
-            className="inline-flex h-11 items-center gap-2 rounded-xl bg-sky-400 px-4 text-sm font-bold text-slate-950 transition hover:bg-sky-300"
+            className="iso-button inline-flex h-11 items-center gap-2 rounded-xl bg-sky-400 px-4 text-sm font-bold text-slate-950 transition hover:bg-sky-300"
           >
             <Plus className="w-4 h-4" />
             <span>مقاله جدید</span>
@@ -124,7 +124,7 @@ export default async function AdminDashboardPage() {
           return (
             <div
               key={stat.label}
-              className="group flex min-h-36 items-start justify-between rounded-2xl border border-white/[0.07] bg-[#0d1322] p-5 transition hover:-translate-y-0.5 hover:border-sky-400/20"
+              className="iso-surface group flex min-h-36 items-start justify-between rounded-2xl p-5"
             >
               <div>
                 <p className="text-xs text-slate-400">{stat.label}</p>
@@ -141,7 +141,7 @@ export default async function AdminDashboardPage() {
         })}
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0d1322]">
+      <div className="iso-surface overflow-hidden rounded-2xl">
         <div className="flex items-center justify-between border-b border-white/[0.07] px-5 py-4">
           <h2 className="text-base font-semibold text-white">
             آخرین مقالات ثبت‌شده

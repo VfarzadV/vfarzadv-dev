@@ -101,68 +101,20 @@ export default async function HomePage() {
           },
         }}
       />
-      <section className="iso-hero relative isolate mb-16 overflow-hidden rounded-[32px] border border-white/[0.07] bg-[#0d1322] px-6 py-10 sm:px-10 sm:py-12 lg:min-h-130 lg:px-14 lg:py-14">
+      <section className="iso-hero relative isolate mb-16 overflow-hidden rounded-[32px] border border-white/[0.07] bg-[#0d1322] px-6 py-8 sm:px-10 sm:py-10 lg:px-14 lg:py-12">
         <div className="pointer-events-none absolute inset-0 opacity-[0.025] bg-[linear-gradient(rgba(255,255,255,.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.5)_1px,transparent_1px)] bg-size-[48px_48px]" />
         <div className="pointer-events-none absolute -left-28 -top-32 h-96 w-96 rounded-full bg-sky-400/10 blur-[120px]" />
         <div className="pointer-events-none absolute -bottom-32 -right-24 h-80 w-80 rounded-full bg-indigo-500/10 blur-[110px]" />
 
-        <div className="relative grid items-center gap-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,.95fr)]">
-          <div className="max-w-3xl space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/15 bg-sky-400/[0.07] px-3.5 py-1.5 text-xs text-sky-300">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>پلتفرم فنی و آزمایشگاه توسعه وب VfarzadV</span>
-          </div>
-
-          <h1 className="max-w-3xl text-3xl font-bold leading-[1.45] text-white sm:text-5xl sm:leading-[1.35]">
-            مرجع یادداشت‌های مهندسی،{" "}
-            <span className="bg-linear-to-l from-sky-400 to-indigo-400 bg-clip-text text-transparent">
-              ابزارهای برنامه‌نویسی
-            </span>{" "}
-            و کامپوننت‌های UI
-          </h1>
-
-          <p className="max-w-3xl text-sm leading-8 text-slate-400 sm:text-base">
-            اینجا فضای تخصصی فرزاد وطن‌دوست (Farzad Vatandoust) برای به اشتراک
-            گذاشتن تجربه‌های واقعی توسعه فرانت‌اند با React، Next.js و TypeScript،
-            ارائه ابزارهای سریع برای برنامه‌نویسان و نمایش کامپوننت‌های آماده
-            Tailwind CSS است.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <Link
-              href="/journal"
-              className="iso-button inline-flex h-12 items-center gap-2 rounded-xl bg-sky-400 px-5 text-sm font-bold text-slate-950 transition hover:bg-sky-300"
-            >
-              <BookOpen className="w-4 h-4" />
-              <span>مطالعه ژورنال فنی</span>
-            </Link>
-
-            <Link
-              href="/tools"
-              className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/8 bg-white/[0.035] px-5 text-sm text-slate-200 transition hover:border-sky-400/30 hover:bg-sky-400/6"
-            >
-              <Wrench className="w-4 h-4 text-sky-400" />
-              <span>ابزارهای برنامه‌نویسی</span>
-            </Link>
-
-            <Link
-              href="/ui"
-              className="inline-flex h-12 items-center gap-2 rounded-xl border border-white/8 bg-white/[0.035] px-5 text-sm text-slate-200 transition hover:border-indigo-400/30 hover:bg-indigo-400/6"
-            >
-              <Layers className="w-4 h-4 text-indigo-400" />
-              <span>کتابخانه کامپوننت‌ها</span>
-            </Link>
-          </div>
-          </div>
-
-          <div className="relative mx-auto h-72 w-full max-w-145 sm:h-88 lg:h-105">
+        <div className="relative">
+          <div className="relative mx-auto h-72 w-full max-w-190 sm:h-96 lg:h-125">
             <div className="absolute inset-12 rounded-[50%] bg-sky-400/10 blur-3xl" />
             <Image
               src="/3d-img/3d-img7.png"
               alt="ایستگاه کاری ایزومتریک توسعه‌دهنده"
               fill
               priority
-              sizes="(max-width: 1024px) 90vw, 45vw"
+              sizes="(max-width: 1024px) 90vw, 70vw"
               className="iso-art object-contain"
             />
             <div className="absolute right-3 top-8 hidden rounded-xl border border-sky-400/15 bg-[#09101f]/90 px-3 py-2 shadow-2xl backdrop-blur-md sm:block">
@@ -172,6 +124,54 @@ export default async function HomePage() {
             <div className="absolute bottom-5 left-1 hidden rounded-xl border border-indigo-400/15 bg-[#09101f]/90 px-3 py-2 shadow-2xl backdrop-blur-md sm:block">
               <p dir="ltr" className="font-mono text-[10px] text-indigo-300">0.0.1 → stable</p>
               <p className="mt-1 text-[10px] text-slate-400">UI system ready</p>
+            </div>
+          </div>
+
+          <div className="mx-auto mt-2 max-w-4xl space-y-5 text-center">
+            <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-sky-400/15 bg-sky-400/[0.07] px-3.5 py-1.5 text-xs text-sky-300">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>پلتفرم فنی و آزمایشگاه توسعه وب VfarzadV</span>
+            </div>
+
+            <h1 className="mx-auto max-w-4xl text-3xl font-bold leading-[1.45] text-white sm:text-5xl sm:leading-[1.35]">
+              مرجع یادداشت‌های مهندسی،{" "}
+              <span className="bg-linear-to-l from-sky-400 to-indigo-400 bg-clip-text text-transparent">
+                ابزارهای برنامه‌نویسی
+              </span>{" "}
+              و کامپوننت‌های UI
+            </h1>
+
+            <p className="mx-auto max-w-3xl text-sm leading-8 text-slate-400 sm:text-base">
+              اینجا فضای تخصصی فرزاد وطن‌دوست (Farzad Vatandoust) برای به اشتراک
+              گذاشتن تجربه‌های واقعی توسعه فرانت‌اند با React، Next.js و TypeScript،
+              ارائه ابزارهای سریع برای برنامه‌نویسان و نمایش کامپوننت‌های آماده
+              Tailwind CSS است.
+            </p>
+
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <Link
+                href="/journal"
+                className="iso-button inline-flex h-12 items-center gap-2 rounded-xl bg-sky-400 px-5 text-sm font-bold text-slate-950 transition hover:bg-sky-300"
+              >
+                <BookOpen className="w-4 h-4" />
+                <span>مطالعه ژورنال فنی</span>
+              </Link>
+
+              <Link
+                href="/tools"
+                className="iso-surface inline-flex h-12 items-center gap-2 rounded-xl border border-white/8 px-5 text-sm text-slate-200"
+              >
+                <Wrench className="w-4 h-4 text-sky-400" />
+                <span>ابزارهای برنامه‌نویسی</span>
+              </Link>
+
+              <Link
+                href="/ui"
+                className="iso-surface inline-flex h-12 items-center gap-2 rounded-xl border border-white/8 px-5 text-sm text-slate-200"
+              >
+                <Layers className="w-4 h-4 text-indigo-400" />
+                <span>کتابخانه کامپوننت‌ها</span>
+              </Link>
             </div>
           </div>
         </div>

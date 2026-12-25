@@ -884,13 +884,15 @@ function CodePlaygroundTool() {
 }
 
 export default function ToolWorkspace({ slug }: { slug: string }) {
-  if (slug === "json-to-typescript") return <JsonToTsTool />;
-  if (slug === "glass-shadow-generator") return <GlassShadowTool />;
-  if (slug === "meta-og-preview") return <MetaOgTool />;
-  if (slug === "code-playground") return <CodePlaygroundTool />;
-  if (slug === "css-layout-builder") return <CssLayoutBuilderTool />;
-  if (slug === "css-gradient-generator") return <CssGradientGeneratorTool />;
-  if (slug === "color-contrast-checker") return <ColorContrastCheckerTool />;
-  if (slug === "css-clamp-generator") return <CssClampGeneratorTool />;
-  return null;
+  let tool = null;
+  if (slug === "json-to-typescript") tool = <JsonToTsTool />;
+  if (slug === "glass-shadow-generator") tool = <GlassShadowTool />;
+  if (slug === "meta-og-preview") tool = <MetaOgTool />;
+  if (slug === "code-playground") tool = <CodePlaygroundTool />;
+  if (slug === "css-layout-builder") tool = <CssLayoutBuilderTool />;
+  if (slug === "css-gradient-generator") tool = <CssGradientGeneratorTool />;
+  if (slug === "color-contrast-checker") tool = <ColorContrastCheckerTool />;
+  if (slug === "css-clamp-generator") tool = <CssClampGeneratorTool />;
+
+  return <div className="tool-workspace">{tool}</div>;
 }

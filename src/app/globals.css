@@ -139,6 +139,36 @@
     height: 1px;
     background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.32), rgba(129, 140, 248, 0.24), transparent);
   }
+
+  .public-3d [class*="rounded-2xl"][class*="border"] ,
+  .admin-3d [class*="rounded-2xl"][class*="border"] {
+    border-color: rgba(148, 163, 184, 0.11);
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.018), transparent 36%),
+      linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(9, 14, 27, 0.96));
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.035) inset,
+      0 14px 32px rgba(2, 6, 23, 0.20),
+      0 4px 0 rgba(30, 41, 59, 0.38);
+  }
+
+  .tool-workspace [class*="rounded-2xl"][class*="border-slate-800"] {
+    transform-style: preserve-3d;
+    border-color: rgba(148, 163, 184, 0.12);
+    background:
+      linear-gradient(145deg, rgba(255, 255, 255, 0.025), transparent 38%),
+      linear-gradient(180deg, rgba(15, 23, 42, 0.98), rgba(9, 14, 27, 0.98));
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.035) inset,
+      0 16px 34px rgba(2, 6, 23, 0.28),
+      0 4px 0 rgba(30, 41, 59, 0.52);
+  }
+
+  .tool-workspace [class*="rounded-xl"][class*="border-slate"] {
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.035) inset,
+      0 6px 14px rgba(2, 6, 23, 0.18);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

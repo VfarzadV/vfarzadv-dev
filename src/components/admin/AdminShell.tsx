@@ -48,7 +48,7 @@ export default function AdminShell({
     ) ?? navItems[0];
 
   return (
-    <div dir="rtl" className="min-h-screen bg-[#080d1a] text-slate-100 lg:flex">
+    <div dir="rtl" className="admin-3d min-h-screen bg-[radial-gradient(circle_at_75%_10%,rgba(56,189,248,.05),transparent_22rem)] text-slate-100 lg:flex">
       {menuOpen && (
         <button
           type="button"
@@ -59,7 +59,7 @@ export default function AdminShell({
       )}
 
       <aside
-        className={`fixed inset-y-0 right-0 z-50 flex w-70 flex-col border-l border-white/[0.07] bg-[#0d1322]/95 backdrop-blur-xl transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:w-65 lg:translate-x-0 ${
+        className={`iso-surface fixed inset-y-0 right-0 z-50 flex w-70 flex-col border-l border-white/[0.07] bg-[#0d1322]/95 backdrop-blur-xl transition-transform duration-300 lg:sticky lg:top-0 lg:h-screen lg:w-65 lg:translate-x-0 ${
           menuOpen ? "translate-x-0" : "translate-x-full lg:translate-x-0"
         }`}
       >
@@ -112,7 +112,7 @@ export default function AdminShell({
                 onClick={() => setMenuOpen(false)}
                 className={`group flex h-11 items-center gap-3 rounded-xl px-3 text-[13px] transition-all ${
                   active
-                    ? "bg-sky-400/11 text-sky-300"
+                    ? "iso-surface bg-sky-400/11 text-sky-300"
                     : "text-slate-400 hover:bg-white/4 hover:text-slate-100"
                 }`}
               >

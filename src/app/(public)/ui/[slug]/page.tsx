@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
@@ -87,31 +88,41 @@ export default async function ComponentDetailPage({
         <span>بازگشت به کتابخانه کامپوننت‌ها</span>
       </Link>
 
-      <header className="space-y-3">
-        {categoryRes.data && (
-          <span className="inline-block text-xs px-2.5 py-1 rounded-lg bg-sky-400/10 text-sky-300 border border-sky-400/20">
-            {categoryRes.data.name}
-          </span>
-        )}
-        <h1 className="text-2xl sm:text-4xl font-extrabold text-white">
-          {item.title}
-        </h1>
-        <p className="text-sm sm:text-base text-slate-400 leading-8">
-          {item.description}
-        </p>
-
-        {tags.length > 0 && (
-          <div className="flex flex-wrap gap-2 pt-1">
-            {tags.map((tag) => (
-              <span
-                key={tag.id}
-                className="text-xs px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-400"
-              >
-                #{tag.name}
-              </span>
-            ))}
-          </div>
-        )}
+      <header className="iso-hero relative grid min-h-72 overflow-hidden rounded-[28px] border border-white/[0.07] bg-[#0d1322] px-6 py-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_38%]">
+        <div className="relative z-10 flex flex-col justify-center space-y-3">
+          {categoryRes.data && (
+            <span className="iso-chip w-fit rounded-lg border border-sky-400/20 bg-sky-400/10 px-2.5 py-1 text-xs text-sky-300">
+              {categoryRes.data.name}
+            </span>
+          )}
+          <h1 className="text-2xl sm:text-4xl font-extrabold text-white">
+            {item.title}
+          </h1>
+          <p className="text-sm leading-8 text-slate-400 sm:text-base">
+            {item.description}
+          </p>
+          {tags.length > 0 && (
+            <div className="flex flex-wrap gap-2 pt-1">
+              {tags.map((tag) => (
+                <span
+                  key={tag.id}
+                  className="text-xs px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-400"
+                >
+                  #{tag.name}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+        <div className="relative mt-4 h-48 lg:mt-0 lg:h-full">
+          <Image
+            src="/3d-img/3d-img4.png"
+            alt="ساختار ایزومتریک کامپوننت‌های رابط"
+            fill
+            sizes="(max-width: 1024px) 80vw, 38vw"
+            className="iso-art object-contain"
+          />
+        </div>
       </header>
 
       <ComponentShowcase

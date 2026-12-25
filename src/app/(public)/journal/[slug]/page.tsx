@@ -122,7 +122,7 @@ export default async function ArticleDetailPage({
           <BookmarkButton slug={article.slug} title={article.title} />
         </div>
 
-        <header className="max-w-3xl space-y-4">
+        <header className="iso-hero relative max-w-5xl overflow-hidden rounded-[28px] border border-white/[0.07] bg-[#0d1322] p-6 sm:p-8 space-y-4">
           <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
             {categoryRes.data && (
               <span className="px-2.5 py-1 rounded-lg bg-sky-400/10 text-sky-300 border border-sky-400/20">
