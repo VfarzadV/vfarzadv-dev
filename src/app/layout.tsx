@@ -11,7 +11,7 @@ const vazirmatn = Vazirmatn({
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-jetbrains-mono",
   display: "swap",
 });
 
@@ -88,7 +88,7 @@ export default function RootLayout({
       dir="rtl"
       className={`${vazirmatn.variable} ${jetbrainsMono.variable} dark`}
     >
-      <body className="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased">
+      <body className="min-h-screen text-slate-100 font-sans antialiased">
         <JsonLd
           data={{
             "@context": "https://schema.org",

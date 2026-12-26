@@ -27,7 +27,7 @@ export default function AdminLoginPage() {
   return (
     <main
       dir="rtl"
-      className="relative min-h-screen overflow-hidden bg-[#080d1a] px-4 text-slate-100"
+      className="admin-3d relative min-h-screen overflow-hidden bg-[#080d1a] px-4 text-slate-100"
     >
       <div className="pointer-events-none absolute inset-0">
         <div className="absolute -right-32 -top-32 h-96 w-96 rounded-full bg-sky-400/[0.07] blur-[110px]" />
@@ -36,7 +36,7 @@ export default function AdminLoginPage() {
       </div>
 
       <div className="relative mx-auto flex min-h-screen max-w-5xl items-center justify-center py-10">
-        <div className="grid w-full overflow-hidden rounded-[28px] border border-white/8 bg-[#0d1322]/90 shadow-[0_30px_100px_rgba(0,0,0,.35)] backdrop-blur-xl lg:grid-cols-[1fr_420px]">
+        <div className="iso-hero grid w-full overflow-hidden rounded-[28px] border border-white/8 shadow-[0_30px_100px_rgba(0,0,0,.35)] backdrop-blur-xl lg:grid-cols-[1fr_420px]">
           <section className="hidden min-h-140 flex-col justify-between border-l border-white/[0.07] p-10 lg:flex">
             <div className="flex items-center gap-3">
               <span className="grid h-10 w-10 place-items-center overflow-hidden rounded-xl border border-sky-400/20 bg-sky-400/10">

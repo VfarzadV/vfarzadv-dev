@@ -106,29 +106,9 @@ export default async function HomePage() {
         <div className="pointer-events-none absolute -left-28 -top-32 h-96 w-96 rounded-full bg-sky-400/10 blur-[120px]" />
         <div className="pointer-events-none absolute -bottom-32 -right-24 h-80 w-80 rounded-full bg-indigo-500/10 blur-[110px]" />
 
-        <div className="relative">
-          <div className="relative mx-auto h-72 w-full max-w-190 sm:h-96 lg:h-125">
-            <div className="absolute inset-12 rounded-[50%] bg-sky-400/10 blur-3xl" />
-            <Image
-              src="/3d-img/3d-img7.png"
-              alt="ایستگاه کاری ایزومتریک توسعه‌دهنده"
-              fill
-              priority
-              sizes="(max-width: 1024px) 90vw, 70vw"
-              className="iso-art object-contain"
-            />
-            <div className="absolute right-3 top-8 hidden rounded-xl border border-sky-400/15 bg-[#09101f]/90 px-3 py-2 shadow-2xl backdrop-blur-md sm:block">
-              <p dir="ltr" className="font-mono text-[10px] text-sky-300">BUILD / ONLINE</p>
-              <p className="mt-1 text-[10px] text-slate-400">Next.js + TypeScript</p>
-            </div>
-            <div className="absolute bottom-5 left-1 hidden rounded-xl border border-indigo-400/15 bg-[#09101f]/90 px-3 py-2 shadow-2xl backdrop-blur-md sm:block">
-              <p dir="ltr" className="font-mono text-[10px] text-indigo-300">0.0.1 → stable</p>
-              <p className="mt-1 text-[10px] text-slate-400">UI system ready</p>
-            </div>
-          </div>
-
-          <div className="mx-auto mt-2 max-w-4xl space-y-5 text-center">
-            <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-sky-400/15 bg-sky-400/[0.07] px-3.5 py-1.5 text-xs text-sky-300">
+        <div className="relative grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+          <div className="mx-auto max-w-4xl space-y-5 text-center lg:text-right">
+            <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-sky-400/15 bg-sky-400/[0.07] px-3.5 py-1.5 text-xs text-sky-300 lg:mx-0">
               <Sparkles className="h-3.5 w-3.5" />
               <span>پلتفرم فنی و آزمایشگاه توسعه وب VfarzadV</span>
             </div>
@@ -141,14 +121,14 @@ export default async function HomePage() {
               و کامپوننت‌های UI
             </h1>
 
-            <p className="mx-auto max-w-3xl text-sm leading-8 text-slate-400 sm:text-base">
+            <p className="mx-auto max-w-3xl text-sm leading-8 text-slate-400 sm:text-base lg:mx-0">
               اینجا فضای تخصصی فرزاد وطن‌دوست (Farzad Vatandoust) برای به اشتراک
               گذاشتن تجربه‌های واقعی توسعه فرانت‌اند با React، Next.js و TypeScript،
               ارائه ابزارهای سریع برای برنامه‌نویسان و نمایش کامپوننت‌های آماده
               Tailwind CSS است.
             </p>
 
-            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2 lg:justify-start">
               <Link
                 href="/journal"
                 className="iso-button inline-flex h-12 items-center gap-2 rounded-xl bg-sky-400 px-5 text-sm font-bold text-slate-950 transition hover:bg-sky-300"
@@ -172,6 +152,26 @@ export default async function HomePage() {
                 <Layers className="w-4 h-4 text-indigo-400" />
                 <span>کتابخانه کامپوننت‌ها</span>
               </Link>
+            </div>
+          </div>
+
+          <div className="relative mx-auto h-72 w-full max-w-190 sm:h-96 lg:h-125">
+            <div className="absolute inset-12 rounded-[50%] bg-sky-400/10 blur-3xl" />
+            <Image
+              src="/3d-img/3d-img7.png"
+              alt="ایستگاه کاری ایزومتریک توسعه‌دهنده"
+              fill
+              priority
+              sizes="(max-width: 1024px) 90vw, 45vw"
+              className="iso-art object-contain"
+            />
+            <div className="absolute right-3 top-8 hidden rounded-xl border border-sky-400/15 bg-[#09101f]/90 px-3 py-2 shadow-2xl backdrop-blur-md sm:block">
+              <p dir="ltr" className="font-mono text-[10px] text-sky-300">BUILD / ONLINE</p>
+              <p className="mt-1 text-[10px] text-slate-400">Next.js + TypeScript</p>
+            </div>
+            <div className="absolute bottom-5 left-1 hidden rounded-xl border border-indigo-400/15 bg-[#09101f]/90 px-3 py-2 shadow-2xl backdrop-blur-md sm:block">
+              <p dir="ltr" className="font-mono text-[10px] text-indigo-300">0.0.1 → stable</p>
+              <p className="mt-1 text-[10px] text-slate-400">UI system ready</p>
             </div>
           </div>
         </div>
