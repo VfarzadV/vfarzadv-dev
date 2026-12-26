@@ -13,6 +13,7 @@ import {
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import JsonLd from "@/components/seo/JsonLd";
 import MotionCard from "@/components/motion/MotionCard";
+import MotionReveal from "@/components/motion/MotionReveal";
 
 export const metadata: Metadata = {
   title: "ژورنال، ابزارها و کتابخانه کامپوننت‌های فرانت‌اند",
@@ -107,7 +108,7 @@ export default async function HomePage() {
         <div className="pointer-events-none absolute -bottom-32 -right-24 h-80 w-80 rounded-full bg-indigo-500/10 blur-[110px]" />
 
         <div className="relative grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
-          <div className="mx-auto max-w-4xl space-y-5 text-center lg:text-right">
+          <MotionReveal className="mx-auto max-w-4xl space-y-5 text-center lg:text-right">
             <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-sky-400/15 bg-sky-400/[0.07] px-3.5 py-1.5 text-xs text-sky-300 lg:mx-0">
               <Sparkles className="h-3.5 w-3.5" />
               <span>پلتفرم فنی و آزمایشگاه توسعه وب VfarzadV</span>
@@ -153,9 +154,12 @@ export default async function HomePage() {
                 <span>کتابخانه کامپوننت‌ها</span>
               </Link>
             </div>
-          </div>
+          </MotionReveal>
 
-          <div className="relative mx-auto h-72 w-full max-w-190 sm:h-96 lg:h-125">
+          <MotionReveal
+            className="relative mx-auto h-72 w-full max-w-190 sm:h-96 lg:h-125"
+            delay={0.12}
+          >
             <div className="absolute inset-12 rounded-[50%] bg-sky-400/10 blur-3xl" />
             <Image
               src="/3d-img/3d-img7.png"
@@ -173,7 +177,7 @@ export default async function HomePage() {
               <p dir="ltr" className="font-mono text-[10px] text-indigo-300">0.0.1 → stable</p>
               <p className="mt-1 text-[10px] text-slate-400">UI system ready</p>
             </div>
-          </div>
+          </MotionReveal>
         </div>
       </section>
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { Plus, Edit3 } from "lucide-react";
+import { Plus } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import DeleteComponentButton from "@/components/admin/DeleteComponentButton";
+import AdminContentManager from "@/components/admin/AdminContentManager";
 
 export default async function AdminComponentsPage() {
   const supabase = await createServerSupabaseClient();
@@ -9,6 +9,13 @@ export default async function AdminComponentsPage() {
     .from("ui_components")
     .select("id, title, slug, preview_key, version, status, created_at")
     .order("created_at", { ascending: false });
+  const contentItems = (items ?? []).map((item) => ({
+    id: item.id,
+    title: item.title,
+    slug: item.slug,
+    status: item.status,
+    detail: `v${item.version} · ${item.preview_key}`,
+  }));
 
   return (
     <div className="space-y-6">
@@ -32,72 +39,7 @@ export default async function AdminComponentsPage() {
         </Link>
       </div>
 
-      <div className="overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0d1322]">
-        <div className="overflow-x-auto">
-          <table className="w-full text-right border-collapse">
-            <thead>
-              <tr className="border-b border-white/[0.07] bg-white/[0.018] text-xs text-slate-500">
-                <th className="py-3.5 px-4 font-medium">عنوان</th>
-                <th className="py-3.5 px-4 font-medium">Preview Key</th>
-                <th className="py-3.5 px-4 font-medium">نسخه</th>
-                <th className="py-3.5 px-4 font-medium">وضعیت</th>
-                <th className="py-3.5 px-4 font-medium">عملیات</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-white/6 text-sm">
-              {items && items.length > 0 ? (
-                items.map((item) => (
-                  <tr key={item.id} className="transition hover:bg-white/2.5">
-                    <td className="py-3.5 px-4 font-medium text-white">
-                      {item.title}
-                    </td>
-                    <td className="py-3.5 px-4 text-xs text-sky-400" dir="ltr">
-                      {item.preview_key}
-                    </td>
-                    <td
-                      className="py-3.5 px-4 text-xs text-slate-400"
-                      dir="ltr"
-                    >
-                      v{item.version}
-                    </td>
-                    <td className="py-3.5 px-4">
-                      <span
-                        className={`text-xs px-2.5 py-1 rounded-full border ${
-                          item.status === "published"
-                            ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"
-                            : "bg-amber-500/10 text-amber-400 border-amber-500/20"
-                        }`}
-                      >
-                        {item.status === "published" ? "منتشرشده" : "پیش‌نویس"}
-                      </span>
-                    </td>
-                    <td className="py-3.5 px-4">
-                      <div className="flex items-center gap-2">
-                        <Link
-                          href={`/admin/components/${item.id}`}
-                          className="p-2 rounded-lg text-slate-400 hover:text-sky-400 hover:bg-slate-800 transition-colors"
-                        >
-                          <Edit3 className="w-4 h-4" />
-                        </Link>
-                        <DeleteComponentButton id={item.id} slug={item.slug} />
-                      </div>
-                    </td>
-                  </tr>
-                ))
-              ) : (
-                <tr>
-                  <td
-                    colSpan={5}
-                    className="py-10 text-center text-sm text-slate-500"
-                  >
-                    هنوز کامپوننتی ثبت نشده است.
-                  </td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <AdminContentManager items={contentItems} kind="component" />
     </div>
   );
 }

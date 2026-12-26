@@ -34,12 +34,19 @@ export default function MotionCard({
   return (
     <motion.div
       className={className}
+      initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.12 }}
       onPointerMove={handlePointerMove}
       onPointerLeave={resetTilt}
       style={{ rotateX, rotateY, transformPerspective: 1000 }}
       whileHover={reduceMotion ? undefined : { y: -5 }}
       whileTap={reduceMotion ? undefined : { scale: 0.985 }}
-      transition={{ type: "spring", stiffness: 360, damping: 28 }}
+      transition={
+        reduceMotion
+          ? { duration: 0 }
+          : { type: "spring", stiffness: 360, damping: 28 }
+      }
     >
       {children}
     </motion.div>

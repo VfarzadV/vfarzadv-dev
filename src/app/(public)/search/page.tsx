@@ -4,6 +4,7 @@ import { Search, FileText, Wrench, Layers, FolderGit2 } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { DEVELOPER_TOOLS } from "@/lib/tools-registry";
 import MotionCard from "@/components/motion/MotionCard";
+import AnimatedEmptyState from "@/components/motion/AnimatedEmptyState";
 
 export const metadata: Metadata = {
   title: "جستجو",
@@ -115,9 +116,9 @@ export default async function SearchPage({
             ))}
           </div>
         ) : (
-          <p className="text-xs text-slate-500">
+          <AnimatedEmptyState className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-5 text-xs text-slate-500">
             مقاله‌ای مطابق عبارت یافت نشد.
-          </p>
+          </AnimatedEmptyState>
         )}
       </section>
 
@@ -145,7 +146,9 @@ export default async function SearchPage({
             ))}
           </div>
         ) : (
-          <p className="text-xs text-slate-500">ابزاری مطابق عبارت یافت نشد.</p>
+          <AnimatedEmptyState className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-5 text-xs text-slate-500">
+            ابزاری مطابق عبارت یافت نشد.
+          </AnimatedEmptyState>
         )}
       </section>
 
@@ -171,9 +174,9 @@ export default async function SearchPage({
             ))}
           </div>
         ) : (
-          <p className="text-xs text-slate-500">
+          <AnimatedEmptyState className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-5 text-xs text-slate-500">
             کامپوننتی مطابق عبارت یافت نشد.
-          </p>
+          </AnimatedEmptyState>
         )}
       </section>
 
@@ -199,9 +202,9 @@ export default async function SearchPage({
             ))}
           </div>
         ) : (
-          <p className="text-xs text-slate-500">
+          <AnimatedEmptyState className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-5 text-xs text-slate-500">
             پروژه‌ای مطابق عبارت یافت نشد.
-          </p>
+          </AnimatedEmptyState>
         )}
       </section>
     </div>

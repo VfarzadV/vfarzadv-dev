@@ -19,6 +19,8 @@ const componentSchema = z.object({
   tagIds: z.array(z.string().uuid()).default([]),
 });
 
+const componentIdsSchema = z.array(z.string().uuid()).min(1).max(50);
+
 function sanitizePreviewKey(input: string): string {
   return input
     .toLowerCase()
@@ -256,5 +258,48 @@ export async function deleteUiComponent(
   }
 
   revalidateComponentPaths(slug);
+  return { error: null };
+}
+
+export async function deleteUiComponents(
+  ids: string[],
+): Promise<{ error: string | null }> {
+  const auth = await verifyAdminAction();
+  if (!auth.authorized) {
+    return { error: "دسترسی غیرمجاز است." };
+  }
+
+  const parsed = componentIdsSchema.safeParse(ids);
+  if (!parsed.success) {
+    return { error: "فهرست کامپوننت‌های انتخاب‌شده معتبر نیست." };
+  }
+  const uniqueIds = [...new Set(parsed.data)];
+
+  const { data: components, error: lookupError } = await auth.supabase
+    .from("ui_components")
+    .select("slug")
+    .in("id", uniqueIds);
+
+  if (lookupError) {
+    return { error: "خطا در بررسی کامپوننت‌های انتخاب‌شده." };
+  }
+
+  if (components.length !== uniqueIds.length) {
+    return { error: "بعضی از کامپوننت‌های انتخاب‌شده دیگر در دسترس نیستند." };
+  }
+
+  const { error } = await auth.supabase
+    .from("ui_components")
+    .delete()
+    .in("id", uniqueIds);
+
+  if (error) {
+    return { error: "خطا در حذف کامپوننت‌های انتخاب‌شده." };
+  }
+
+  revalidateComponentPaths();
+  for (const component of components) {
+    revalidatePath(`/ui/${component.slug}`);
+  }
   return { error: null };
 }

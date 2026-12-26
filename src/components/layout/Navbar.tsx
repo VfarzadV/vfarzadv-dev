@@ -73,15 +73,17 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-2.5">
-          <button
+          <motion.button
             type="button"
             onClick={openSearch}
             aria-label="جستجو"
             className="group grid h-10 w-10 place-items-center rounded-full border border-white/8 bg-white/2.5 text-slate-400 transition-all hover:border-sky-400/35 hover:bg-sky-400/9 hover:text-sky-300 sm:h-10 sm:w-auto sm:grid-cols-[20px_1fr] sm:px-3"
+            whileTap={reduceMotion ? undefined : { scale: 0.94 }}
+            transition={{ type: "spring", stiffness: 420, damping: 24 }}
           >
             <Search className="h-4 w-4 transition-transform group-hover:scale-110" />
             <span className="hidden pr-2 text-xs sm:inline">جستجو</span>
-          </button>
+          </motion.button>
 
           <a
             href={mainSiteUrl}
@@ -94,14 +96,20 @@ export default function Navbar() {
             <ArrowUpLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
 
-          <button
+          <motion.button
             type="button"
             aria-label={menuOpen ? "بستن منو" : "باز کردن منو"}
             onClick={() => setMenuOpen((open) => !open)}
             className="grid h-9 w-9 place-items-center rounded-xl border border-white/[0.07] bg-white/3 text-slate-300 lg:hidden"
+            whileTap={
+              reduceMotion
+                ? undefined
+                : { scale: 0.9, rotate: menuOpen ? -90 : 90 }
+            }
+            transition={{ type: "spring", stiffness: 420, damping: 24 }}
           >
             {menuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          </button>
+          </motion.button>
         </div>
       </div>
 

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Vazirmatn, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
 import JsonLd from "@/components/seo/JsonLd";
+import FloatingToolbar from "@/components/layout/FloatingToolbar";
 import "./globals.css";
 
 const vazirmatn = Vazirmatn({
@@ -86,7 +88,10 @@ export default function RootLayout({
     <html
       lang="fa"
       dir="rtl"
+      data-scroll-behavior="smooth"
+      data-theme="dark"
       className={`${vazirmatn.variable} ${jetbrainsMono.variable} dark`}
+      suppressHydrationWarning
     >
       <body className="min-h-screen text-slate-100 font-sans antialiased">
         <JsonLd
@@ -149,6 +154,18 @@ export default function RootLayout({
           }}
         />
         {children}
+        <FloatingToolbar />
+        <Script id="vfarzadv-theme-preference" strategy="beforeInteractive">
+          {`try {
+            const savedTheme = localStorage.getItem("vfarzadv-theme");
+            if (savedTheme === "light" || savedTheme === "dark") {
+              document.documentElement.dataset.theme = savedTheme;
+              document.documentElement.classList.toggle("dark", savedTheme === "dark");
+            }
+          } catch {
+            document.documentElement.dataset.theme = "dark";
+          }`}
+        </Script>
       </body>
     </html>
   );

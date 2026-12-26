@@ -2,8 +2,10 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { ArrowRight, Save } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight, LoaderCircle, Save } from "lucide-react";
 import { createArticle, updateArticle } from "@/actions/articles";
+import FormProgress from "@/components/admin/FormProgress";
 import type {
   ArticleWithRelations,
   Category,
@@ -40,6 +42,10 @@ export default function ArticleForm({
   );
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
+  const completion = Math.round(
+    ([title, excerpt, content].filter((value) => value.trim()).length / 3) *
+      100,
+  );
 
   function toggleTag(tagId: string) {
     setSelectedTagIds((previous) =>
@@ -100,16 +106,30 @@ export default function ArticleForm({
           disabled={isPending}
           className="inline-flex items-center gap-2 rounded-xl bg-linear-to-r from-sky-400 to-indigo-500 text-slate-950 font-semibold px-5 py-2.5 text-sm hover:opacity-95 disabled:opacity-50 cursor-pointer"
         >
-          <Save className="w-4 h-4" />
+          {isPending ? (
+            <LoaderCircle className="w-4 h-4 animate-spin" />
+          ) : (
+            <Save className="w-4 h-4" />
+          )}
           <span>{isPending ? "در حال ذخیره..." : "ذخیره مقاله"}</span>
         </button>
       </div>
 
-      {error && (
-        <div className="rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-sm text-red-400">
-          {error}
-        </div>
-      )}
+      <FormProgress value={completion} />
+
+      <AnimatePresence initial={false}>
+        {error && (
+          <motion.div
+            role="alert"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            className="rounded-xl bg-red-500/10 border border-red-500/30 px-4 py-3 text-sm text-red-400"
+          >
+            {error}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 space-y-5">

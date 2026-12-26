@@ -93,13 +93,15 @@ export default function CommandPalette() {
           className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-800"
         >
           <Search className="w-4 h-4 text-sky-400 shrink-0" />
-          <input
+          <motion.input
             type="text"
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="جستجو در مقالات، ابزارها، کامپوننت‌ها و پروژه‌ها..."
             className="flex-1 bg-transparent text-sm text-white placeholder:text-slate-500 focus:outline-none"
+            whileFocus={reduceMotion ? undefined : { scale: 1.005 }}
+            transition={{ type: "spring", stiffness: 300, damping: 24 }}
           />
           <button
             type="button"
@@ -167,6 +169,20 @@ export default function CommandPalette() {
               ))}
             </div>
           )}
+
+          <AnimatePresence initial={false}>
+            {trimmed && matchingTools.length === 0 && matchingRoutes.length === 0 && (
+              <motion.p
+                key="empty-search"
+                initial={reduceMotion ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                className="rounded-xl border border-white/[0.07] bg-white/[0.025] px-3 py-4 text-center text-xs text-slate-400"
+              >
+                نتیجه‌ای پیدا نشد؛ جستجوی کامل را امتحان کنید.
+              </motion.p>
+            )}
+          </AnimatePresence>
 
           {query.trim() && (
             <button

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import MotionReveal from "@/components/motion/MotionReveal";
 
 type PageHeroProps = {
   eyebrow: string;
@@ -24,7 +25,7 @@ export default function PageHero({
       <div className="pointer-events-none absolute inset-0 opacity-[0.025] bg-[linear-gradient(rgba(255,255,255,.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.5)_1px,transparent_1px)] bg-size-[44px_44px]" />
 
       <div className="relative grid items-center gap-6 lg:grid-cols-[minmax(0,1fr)_38%]">
-        <div className="max-w-2xl space-y-4">
+        <MotionReveal className="max-w-2xl space-y-4">
           <span className="iso-chip inline-flex items-center rounded-full border border-sky-400/15 bg-sky-400/[0.07] px-3 py-1 text-xs text-sky-300">
             {eyebrow}
           </span>
@@ -35,9 +36,12 @@ export default function PageHero({
             {description}
           </p>
           {children}
-        </div>
+        </MotionReveal>
 
-        <div className="relative mx-auto h-52 w-full max-w-105 lg:h-64">
+        <MotionReveal
+          className="relative mx-auto h-52 w-full max-w-105 lg:h-64"
+          delay={0.12}
+        >
           <div className="absolute inset-8 rounded-full bg-sky-400/10 blur-3xl" />
           <Image
             src={image}
@@ -46,7 +50,7 @@ export default function PageHero({
             sizes="(max-width: 1024px) 80vw, 38vw"
             className="iso-art object-contain"
           />
-        </div>
+        </MotionReveal>
       </div>
     </section>
   );

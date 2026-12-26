@@ -1,33 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 
 export default function ReadingProgress() {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    function handleScroll() {
-      const scrollTop = window.scrollY;
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      if (docHeight <= 0) {
-        setProgress(0);
-        return;
-      }
-      const pct = Math.min(100, Math.max(0, (scrollTop / docHeight) * 100));
-      setProgress(pct);
-    }
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 120,
+    damping: 30,
+    restDelta: 0.001,
+  });
+  const reduceMotion = useReducedMotion();
 
   return (
-    <div className="fixed top-16 left-0 right-0 z-30 h-0.5 bg-slate-900/80">
-      <div
-        className="h-full bg-linear-to-r from-sky-400 to-indigo-500 transition-[width] duration-150"
-        style={{ width: `${progress}%` }}
+    <div aria-hidden="true" className="fixed top-16 left-0 right-0 z-30 h-0.5 bg-slate-900/80">
+      <motion.div
+        className="h-full origin-right bg-linear-to-l from-sky-400 to-indigo-500"
+        style={{
+          scaleX: reduceMotion ? scrollYProgress : smoothProgress,
+          transformOrigin: "right",
+        }}
       />
     </div>
   );

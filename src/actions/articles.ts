@@ -20,6 +20,8 @@ const articleSchema = z.object({
   tagIds: z.array(z.string().uuid()).default([]),
 });
 
+const articleIdsSchema = z.array(z.string().uuid()).min(1).max(50);
+
 function getArticleValidationMessage(field: unknown): string {
   const messages: Record<string, string> = {
     title: "عنوان مقاله باید بین ۲ تا ۱۸۰ نویسه باشد.",
@@ -249,5 +251,48 @@ export async function deleteArticle(
   }
 
   revalidateArticlePaths(slug);
+  return { error: null };
+}
+
+export async function deleteArticles(
+  ids: string[],
+): Promise<{ error: string | null }> {
+  const auth = await verifyAdminAction();
+  if (!auth.authorized) {
+    return { error: "دسترسی غیرمجاز است." };
+  }
+
+  const parsed = articleIdsSchema.safeParse(ids);
+  if (!parsed.success) {
+    return { error: "فهرست مقاله‌های انتخاب‌شده معتبر نیست." };
+  }
+  const uniqueIds = [...new Set(parsed.data)];
+
+  const { data: articles, error: lookupError } = await auth.supabase
+    .from("articles")
+    .select("slug")
+    .in("id", uniqueIds);
+
+  if (lookupError) {
+    return { error: "خطا در بررسی مقاله‌های انتخاب‌شده." };
+  }
+
+  if (articles.length !== uniqueIds.length) {
+    return { error: "بعضی از مقاله‌های انتخاب‌شده دیگر در دسترس نیستند." };
+  }
+
+  const { error } = await auth.supabase
+    .from("articles")
+    .delete()
+    .in("id", uniqueIds);
+
+  if (error) {
+    return { error: "خطا در حذف مقاله‌های انتخاب‌شده." };
+  }
+
+  revalidateArticlePaths();
+  for (const article of articles) {
+    revalidatePath(`/journal/${article.slug}`);
+  }
   return { error: null };
 }
