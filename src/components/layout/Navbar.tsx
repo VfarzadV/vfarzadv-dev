@@ -15,6 +15,7 @@ const navLinks = [
   { href: "/projects", label: "پروژه‌ها" },
   { href: "/changelog", label: "تغییرات" },
   { href: "/about", label: "درباره من" },
+  { href: "/login", label: "حساب کاربری" },
 ];
 
 export default function Navbar() {
