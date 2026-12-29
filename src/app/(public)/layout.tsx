@@ -3,6 +3,7 @@ import Footer from "@/components/layout/Footer";
 import CommandPalette from "@/components/search/CommandPalette";
 import CookieConsent from "@/components/layout/CookieConsent";
 import ScrollProgress from "@/components/motion/ScrollProgress";
+import AccountFloatingButton from "@/components/layout/AccountFloatingButton";
 
 export default function PublicLayout({
   children,
@@ -20,9 +21,12 @@ export default function PublicLayout({
       </a>
       <Navbar />
       <CommandPalette />
-      <main id="main-content" tabIndex={-1} className="flex-1">{children}</main>
+      <main id="main-content" tabIndex={-1} className="flex-1">
+        {children}
+      </main>
       <Footer />
       <CookieConsent />
+      <AccountFloatingButton />
     </div>
   );
 }
