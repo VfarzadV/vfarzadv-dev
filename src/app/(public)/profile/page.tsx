@@ -3,23 +3,85 @@ import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import {
+  Activity,
+  ArrowLeft,
+  AtSign,
+  Bookmark,
   CalendarDays,
+  CheckCircle2,
+  CircleUserRound,
+  Code2,
+  FolderHeart,
+  LogOut,
   Mail,
-  Settings,
+  Settings2,
+  ShieldCheck,
+  Sparkles,
   UserRound,
 } from "lucide-react";
 import { logoutUser } from "@/actions/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import type { Profile } from "@/types/database";
+import MotionCard from "@/components/motion/MotionCard";
 
 export const metadata: Metadata = {
   title: "پروفایل من",
-  description: "فضای شخصی کاربر در VfarzadV Dev",
+  description: "فضای شخصی و داشبورد کاربری در VfarzadV Dev",
   robots: {
     index: false,
     follow: false,
   },
 };
+
+function SectionHeading({
+  eyebrow,
+  title,
+  description,
+}: {
+  eyebrow: string;
+  title: string;
+  description: string;
+}) {
+  return (
+    <div className="mb-5">
+      <p className="text-[10px] font-bold tracking-[0.2em] text-sky-400">
+        {eyebrow}
+      </p>
+      <h2 className="mt-2 text-xl font-bold text-white">{title}</h2>
+      <p className="mt-2 text-sm leading-7 text-slate-400">{description}</p>
+    </div>
+  );
+}
+
+function InfoItem({
+  icon: Icon,
+  label,
+  value,
+  direction,
+}: {
+  icon: typeof UserRound;
+  label: string;
+  value: string;
+  direction?: "ltr" | "rtl";
+}) {
+  return (
+    <div className="flex min-w-0 items-center gap-3 rounded-xl border border-white/[0.07] bg-slate-950/30 p-4">
+      <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-sky-400/15 bg-sky-400/[0.07] text-sky-300">
+        <Icon className="h-4 w-4" />
+      </div>
+
+      <div className="min-w-0">
+        <p className="text-[11px] text-slate-500">{label}</p>
+        <p
+          dir={direction}
+          className="mt-1 truncate text-sm font-medium text-slate-200"
+        >
+          {value}
+        </p>
+      </div>
+    </div>
+  );
+}
 
 export default async function ProfilePage() {
   const supabase = await createServerSupabaseClient();
@@ -33,11 +95,15 @@ export default async function ProfilePage() {
     redirect("/login");
   }
 
-  const { data } = await supabase
+  const { data, error: profileError } = await supabase
     .from("profiles")
     .select("*")
     .eq("id", user.id)
     .maybeSingle();
+
+  if (profileError) {
+    throw new Error("امکان دریافت اطلاعات پروفایل وجود ندارد.");
+  }
 
   const profile = data as Profile | null;
 
@@ -47,135 +113,334 @@ export default async function ProfilePage() {
         dir="rtl"
         className="mx-auto flex min-h-[65vh] max-w-3xl items-center justify-center px-4 py-16"
       >
-        <div className="iso-surface w-full rounded-2xl p-8 text-center">
-          <UserRound className="mx-auto h-10 w-10 text-sky-300" />
-          <h1 className="mt-5 text-xl font-bold text-white">
+        <div className="iso-surface w-full rounded-3xl p-8 text-center sm:p-12">
+          <div className="mx-auto grid h-16 w-16 place-items-center rounded-2xl border border-sky-400/20 bg-sky-400/10 text-sky-300">
+            <UserRound className="h-8 w-8" />
+          </div>
+
+          <h1 className="mt-6 text-xl font-bold text-white">
             پروفایل هنوز آماده نیست
           </h1>
-          <p className="mt-3 text-sm leading-7 text-slate-400">
-            اطلاعات پروفایل شما پیدا نشد. ابتدا Migration مربوط به حساب
-            کاربری را در Supabase اجرا کنید.
+
+          <p className="mx-auto mt-3 max-w-md text-sm leading-8 text-slate-400">
+            اطلاعات پروفایل شما پیدا نشد. وضعیت جدول profiles و اجرای Migration
+            حساب کاربری را در Supabase بررسی کنید.
           </p>
+
+          <Link
+            href="/"
+            className="iso-button mt-6 inline-flex h-11 items-center gap-2 rounded-xl bg-sky-400 px-5 text-sm font-bold text-slate-950"
+          >
+            بازگشت به صفحه اصلی
+            <ArrowLeft className="h-4 w-4" />
+          </Link>
         </div>
       </div>
     );
   }
 
-  const displayName = profile.display_name || profile.username;
-  const joinedAt = new Date(profile.created_at).toLocaleDateString("fa-IR");
+  const displayName = profile.display_name?.trim() || profile.username;
+  const joinedAt = new Date(profile.created_at).toLocaleDateString("fa-IR", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+
+  const completionItems = [
+    Boolean(profile.display_name?.trim()),
+    Boolean(profile.bio?.trim()),
+    Boolean(profile.avatar_url),
+  ];
+
+  const completedCount = completionItems.filter(Boolean).length;
+  const completionPercentage = Math.round(
+    (completedCount / completionItems.length) * 100,
+  );
 
   return (
     <div
       dir="rtl"
-      className="mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:py-16"
+      className="mx-auto w-full max-w-7xl px-4 pb-20 pt-10 sm:px-6 lg:pt-14"
     >
-      <div className="mb-8">
-        <span className="text-xs font-semibold tracking-wider text-sky-300">
-          PERSONAL WORKSPACE
-        </span>
-        <h1 className="mt-3 text-3xl font-bold text-white">
-          پروفایل من
-        </h1>
-        <p className="mt-3 text-sm leading-7 text-slate-400">
-          اطلاعات حساب و فضای شخصی شما در VfarzadV Dev
-        </p>
-      </div>
-
-      <section className="iso-hero overflow-hidden rounded-3xl border border-white/10 p-6 sm:p-9">
-        <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-          <div className="relative grid h-24 w-24 shrink-0 place-items-center overflow-hidden rounded-3xl border border-sky-400/20 bg-sky-400/10">
-            {profile.avatar_url ? (
-              <Image
-                src={profile.avatar_url}
-                alt={displayName}
-                fill
-                unoptimized
-                sizes="96px"
-                className="object-cover"
-              />
-            ) : (
-              <UserRound className="h-10 w-10 text-sky-300" />
-            )}
+      {/* Page heading */}
+      <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/15 bg-sky-400/[0.06] px-3 py-1.5 text-[10px] font-bold tracking-wider text-sky-300">
+            <Sparkles className="h-3.5 w-3.5" />
+            PERSONAL WORKSPACE
           </div>
 
-          <div className="min-w-0 flex-1">
-            <h2 className="text-2xl font-bold text-white">
-              {displayName}
-            </h2>
+          <h1 className="mt-4 text-3xl font-black tracking-tight text-white sm:text-4xl">
+            فضای شخصی من
+          </h1>
 
-            <p className="mt-2 font-mono text-sm text-sky-300" dir="ltr">
-              @{profile.username}
-            </p>
-
-            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-400">
-              {profile.bio || "هنوز توضیحی برای این پروفایل ثبت نشده است."}
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-2">
-            <Link
-              href="/profile/edit"
-              className="iso-button inline-flex h-10 items-center gap-2 rounded-xl bg-sky-400 px-4 text-xs font-bold text-slate-950"
-            >
-              <Settings className="h-4 w-4" />
-              ویرایش پروفایل
-            </Link>
-          </div>
+          <p className="mt-3 max-w-xl text-sm leading-7 text-slate-400">
+            مدیریت هویت، اطلاعات حساب و محتوای شخصی شما در VfarzadV Dev.
+          </p>
         </div>
 
-        <div className="mt-8 grid gap-3 border-t border-white/[0.08] pt-6 sm:grid-cols-2">
-          <div className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.025] p-4">
-            <Mail className="h-4 w-4 text-sky-300" />
-            <div className="min-w-0">
-              <p className="text-[11px] text-slate-500">ایمیل حساب</p>
-              <p className="mt-1 truncate text-sm text-slate-200" dir="ltr">
-                {user.email}
+        <div className="flex items-center gap-2 text-xs text-slate-500">
+          <ShieldCheck className="h-4 w-4 text-emerald-400" />
+          حساب کاربری شما فعال است
+        </div>
+      </div>
+
+      {/* Profile hero */}
+      <section className="iso-hero relative overflow-hidden rounded-[28px] border border-white/10">
+        <div className="pointer-events-none absolute -left-20 -top-28 h-80 w-80 rounded-full border border-sky-400/[0.08]" />
+        <div className="pointer-events-none absolute -left-10 -top-16 h-60 w-60 rounded-full border border-indigo-400/[0.08]" />
+        <div className="pointer-events-none absolute bottom-0 right-0 h-48 w-48 rounded-full bg-sky-500/[0.06] blur-3xl" />
+
+        <div className="relative z-10 p-6 sm:p-9 lg:p-10">
+          <div className="flex flex-col gap-7 lg:flex-row lg:items-center">
+            {/* Avatar */}
+            <div className="relative mx-auto shrink-0 sm:mx-0">
+              <div className="absolute -inset-2 rounded-[30px] bg-linear-to-br from-sky-400/30 via-indigo-500/20 to-transparent blur-xl" />
+
+              <div className="relative grid h-28 w-28 place-items-center overflow-hidden rounded-[26px] border border-sky-300/25 bg-slate-900 shadow-[0_18px_40px_rgba(2,6,23,0.5)] sm:h-32 sm:w-32">
+                {profile.avatar_url ? (
+                  <Image
+                    src={profile.avatar_url}
+                    alt={displayName}
+                    fill
+                    unoptimized
+                    sizes="128px"
+                    className="object-cover"
+                  />
+                ) : (
+                  <UserRound className="h-12 w-12 text-sky-300" />
+                )}
+              </div>
+
+              <span className="absolute -bottom-2 -left-2 grid h-8 w-8 place-items-center rounded-xl border border-slate-800 bg-emerald-400 text-slate-950 shadow-lg">
+                <CheckCircle2 className="h-4 w-4" />
+              </span>
+            </div>
+
+            {/* Identity */}
+            <div className="min-w-0 flex-1 text-center sm:text-right">
+              <div className="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
+                <span className="rounded-full border border-emerald-400/15 bg-emerald-400/[0.07] px-3 py-1 text-[10px] font-semibold text-emerald-300">
+                  عضو VfarzadV
+                </span>
+
+                <span className="rounded-full border border-white/[0.08] bg-white/[0.035] px-3 py-1 text-[10px] font-medium text-slate-400">
+                  Personal Account
+                </span>
+              </div>
+
+              <h2 className="mt-4 break-words text-2xl font-black text-white sm:text-3xl">
+                {displayName}
+              </h2>
+
+              <p
+                dir="ltr"
+                className="mt-2 text-sm font-medium tracking-wide text-sky-300"
+              >
+                @{profile.username}
+              </p>
+
+              <p className="mx-auto mt-4 max-w-2xl text-sm leading-8 text-slate-300 sm:mx-0">
+                {profile.bio ||
+                  "هنوز توضیحی برای این پروفایل ثبت نشده است. با تکمیل اطلاعات، هویت حرفه‌ای خود را در VfarzadV بسازید."}
+              </p>
+
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-xs text-slate-400 sm:justify-start">
+                <span className="inline-flex items-center gap-2">
+                  <CalendarDays className="h-4 w-4 text-sky-400" />
+                  عضویت از {joinedAt}
+                </span>
+
+                <span className="inline-flex items-center gap-2">
+                  <AtSign className="h-4 w-4 text-sky-400" />
+                  <span dir="ltr">{profile.username}</span>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Completion */}
+          <div className="mt-9 rounded-2xl border border-white/[0.08] bg-slate-950/35 p-4 sm:p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p className="text-sm font-bold text-white">
+                  تکمیل اطلاعات پروفایل
+                </p>
+                <p className="mt-1 text-xs text-slate-500">
+                  با افزودن تصویر و توضیحات، پروفایل خود را کامل‌تر کنید.
+                </p>
+              </div>
+
+              <span className="font-mono text-lg font-bold text-sky-300">
+                {completionPercentage}%
+              </span>
+            </div>
+
+            <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-800">
+              <div
+                className="h-full rounded-full bg-linear-to-l from-sky-400 to-indigo-500 transition-all"
+                style={{ width: `${completionPercentage}%` }}
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Account overview */}
+      <div className="mt-12">
+        <SectionHeading
+          eyebrow="ACCOUNT OVERVIEW"
+          title="اطلاعات حساب"
+          description="اطلاعات اصلی حساب کاربری شما در یک نگاه."
+        />
+
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <MotionCard className="iso-surface rounded-2xl p-4">
+            <InfoItem icon={UserRound} label="نام نمایشی" value={displayName} />
+          </MotionCard>
+
+          <MotionCard className="iso-surface rounded-2xl p-4">
+            <InfoItem
+              icon={AtSign}
+              label="نام کاربری"
+              value={`@${profile.username}`}
+              direction="ltr"
+            />
+          </MotionCard>
+
+          <MotionCard className="iso-surface rounded-2xl p-4">
+            <InfoItem
+              icon={Mail}
+              label="ایمیل حساب"
+              value={user.email || "ثبت نشده"}
+              direction="ltr"
+            />
+          </MotionCard>
+
+          <MotionCard className="iso-surface rounded-2xl p-4">
+            <InfoItem
+              icon={CalendarDays}
+              label="تاریخ عضویت"
+              value={joinedAt}
+            />
+          </MotionCard>
+
+          <MotionCard className="iso-surface rounded-2xl p-4">
+            <InfoItem icon={ShieldCheck} label="وضعیت حساب" value="فعال" />
+          </MotionCard>
+
+          <MotionCard className="iso-surface rounded-2xl p-4">
+            <InfoItem
+              icon={CircleUserRound}
+              label="نوع حساب"
+              value="حساب شخصی"
+            />
+          </MotionCard>
+        </div>
+      </div>
+
+      {/* Personal workspace */}
+      <div className="mt-12">
+        <SectionHeading
+          eyebrow="YOUR WORKSPACE"
+          title="فضای شخصی شما"
+          description="دسترسی به محتواها و فعالیت‌های شخصی در یک محیط یکپارچه."
+        />
+
+        <div className="grid gap-5 lg:grid-cols-2">
+          <MotionCard className="iso-surface group rounded-3xl p-6 sm:p-7">
+            <div className="flex items-start justify-between gap-4">
+              <div className="grid h-12 w-12 place-items-center rounded-2xl border border-sky-400/20 bg-sky-400/[0.08] text-sky-300">
+                <FolderHeart className="h-6 w-6" />
+              </div>
+
+              <span className="rounded-full border border-white/[0.08] bg-white/[0.035] px-3 py-1 text-[10px] text-slate-400">
+                در حال توسعه
+              </span>
+            </div>
+
+            <h3 className="mt-6 text-lg font-bold text-white">My Collection</h3>
+
+            <p className="mt-2 text-sm leading-8 text-slate-400">
+              کامپوننت‌ها، ابزارها، مقالات و پروژه‌هایی که انتخاب می‌کنید در این
+              قسمت جمع‌آوری خواهند شد.
+            </p>
+
+            <div className="mt-6 flex items-center gap-2 text-xs font-semibold text-sky-300">
+              <Bookmark className="h-4 w-4" />
+              مجموعه محتوای منتخب شما
+            </div>
+          </MotionCard>
+
+          <MotionCard className="iso-surface group rounded-3xl p-6 sm:p-7">
+            <div className="flex items-start justify-between gap-4">
+              <div className="grid h-12 w-12 place-items-center rounded-2xl border border-indigo-400/20 bg-indigo-400/[0.08] text-indigo-300">
+                <Activity className="h-6 w-6" />
+              </div>
+
+              <span className="rounded-full border border-white/[0.08] bg-white/[0.035] px-3 py-1 text-[10px] text-slate-400">
+                در حال توسعه
+              </span>
+            </div>
+
+            <h3 className="mt-6 text-lg font-bold text-white">
+              Recent Activity
+            </h3>
+
+            <p className="mt-2 text-sm leading-8 text-slate-400">
+              فعالیت‌های اخیر شما مانند مشاهده مقالات، استفاده از ابزارها و
+              ذخیره کامپوننت‌ها در این بخش نمایش داده خواهد شد.
+            </p>
+
+            <div className="mt-6 flex items-center gap-2 text-xs font-semibold text-indigo-300">
+              <Code2 className="h-4 w-4" />
+              تاریخچه فعالیت‌های شما
+            </div>
+          </MotionCard>
+        </div>
+      </div>
+
+      {/* Account management */}
+      <div className="mt-12">
+        <SectionHeading
+          eyebrow="ACCOUNT MANAGEMENT"
+          title="مدیریت حساب"
+          description="دسترسی به امکانات مدیریتی حساب کاربری."
+        />
+
+        <div className="iso-surface flex flex-col gap-5 rounded-3xl p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="flex items-center gap-4">
+            <div className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl border border-slate-400/15 bg-slate-400/[0.06] text-slate-300">
+              <Settings2 className="h-5 w-5" />
+            </div>
+
+            <div>
+              <h3 className="text-sm font-bold text-white">
+                تنظیمات حساب کاربری
+              </h3>
+              <p className="mt-1 text-xs leading-6 text-slate-400">
+                ویرایش اطلاعات، مدیریت تصویر و تنظیمات شخصی.
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.025] p-4">
-            <CalendarDays className="h-4 w-4 text-sky-300" />
-            <div>
-              <p className="text-[11px] text-slate-500">تاریخ عضویت</p>
-              <p className="mt-1 text-sm text-slate-200">{joinedAt}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="mt-8 grid gap-4 md:grid-cols-2">
-        <div className="iso-surface rounded-2xl p-6">
-          <h3 className="font-bold text-white">مجموعه شخصی</h3>
-          <p className="mt-2 text-sm leading-7 text-slate-400">
-            در مرحله بعد، کامپوننت‌ها، ابزارها، مقالات و منابع منتخب شما
-            در این قسمت نمایش داده خواهند شد.
-          </p>
-          <span className="mt-4 inline-flex rounded-lg border border-sky-400/15 bg-sky-400/[0.07] px-3 py-1.5 text-xs text-sky-300">
-            در حال توسعه
+          <span className="inline-flex items-center gap-2 self-start rounded-xl border border-sky-400/15 bg-sky-400/[0.06] px-4 py-3 text-xs font-semibold text-sky-300 sm:self-auto">
+            مرحله بعدی توسعه
+            <ArrowLeft className="h-4 w-4" />
           </span>
         </div>
+      </div>
 
-        <div className="iso-surface rounded-2xl p-6">
-          <h3 className="font-bold text-white">تنظیمات حساب</h3>
-          <p className="mt-2 text-sm leading-7 text-slate-400">
-            مدیریت اطلاعات پروفایل و تنظیمات شخصی در این بخش قرار خواهد
-            گرفت.
-          </p>
-          <Link
-            href="/profile/edit"
-            className="mt-4 inline-flex items-center gap-2 text-xs font-semibold text-sky-300 hover:text-sky-200"
-          >
-            مدیریت پروفایل
-          </Link>
-        </div>
-      </section>
-
-      <form action={logoutUser} className="mt-8 flex justify-end">
+      {/* Logout */}
+      <form
+        action={logoutUser}
+        className="mt-10 flex justify-center border-t border-white/[0.07] pt-8"
+      >
         <button
           type="submit"
-          className="rounded-xl border border-red-400/20 bg-red-500/[0.06] px-5 py-3 text-xs font-semibold text-red-300 transition hover:bg-red-500/10"
+          className="inline-flex h-11 items-center gap-2 rounded-xl border border-red-400/20 bg-red-500/[0.06] px-5 text-xs font-semibold text-red-300 transition hover:border-red-400/40 hover:bg-red-500/10"
         >
+          <LogOut className="h-4 w-4" />
           خروج از حساب کاربری
         </button>
       </form>
