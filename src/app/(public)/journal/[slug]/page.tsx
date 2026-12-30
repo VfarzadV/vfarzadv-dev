@@ -61,6 +61,24 @@ export default async function ArticleDetailPage({
     notFound();
   }
 
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  let isFavorite = false;
+
+  if (user) {
+    const { data: favorite } = await supabase
+      .from("favorites")
+      .select("id")
+      .eq("user_id", user.id)
+      .eq("item_type", "article")
+      .eq("item_slug", article.slug)
+      .maybeSingle();
+
+    isFavorite = Boolean(favorite);
+  }
+
   const [categoryRes, relatedRes] = await Promise.all([
     article.category_id
       ? supabase
@@ -119,7 +137,12 @@ export default async function ArticleDetailPage({
             <span>بازگشت به ژورنال</span>
           </Link>
 
-          <BookmarkButton slug={article.slug} title={article.title} />
+          <BookmarkButton
+            key={`${article.slug}-${isFavorite}`}
+            slug={article.slug}
+            title={article.title}
+            initialSaved={isFavorite}
+          />
         </div>
 
         <header className="iso-hero relative max-w-5xl overflow-hidden rounded-[28px] border border-white/[0.07] bg-[#0d1322] p-6 sm:p-8 space-y-4">
@@ -197,9 +220,7 @@ export default async function ArticleDetailPage({
                       >
                         {block.lang}
                       </span>
-                      {block.rawCode && (
-                        <CopyCodeButton code={block.rawCode} />
-                      )}
+                      {block.rawCode && <CopyCodeButton code={block.rawCode} />}
                     </div>
                     <div
                       dir="ltr"

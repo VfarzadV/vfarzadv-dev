@@ -107,3 +107,11 @@ export interface Profile {
   created_at: string;
   updated_at: string;
 }
+
+export interface Favorite {
+  id: string;
+  user_id: string;
+  item_type: "article" | "project" | "component" | "tool";
+  item_slug: string;
+  created_at: string;
+}
