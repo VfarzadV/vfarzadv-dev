@@ -6,13 +6,12 @@ import {
   Activity,
   ArrowLeft,
   AtSign,
-  Bookmark,
+  LogOut,
   CalendarDays,
   CheckCircle2,
   CircleUserRound,
   FolderHeart,
   Globe,
-  LogOut,
   Mail,
   Pencil,
   Settings2,
@@ -22,6 +21,9 @@ import {
   Code2,
   Camera,
   BriefcaseBusiness,
+  BookOpen,
+  FolderGit2,
+  Wrench,
 } from "lucide-react";
 
 import { logoutUser } from "@/actions/auth";
@@ -146,6 +148,35 @@ export default async function ProfilePage() {
   }
 
   const profile = data as Profile;
+
+  const favoriteTypes = ["article", "project", "component", "tool"] as const;
+
+  const favoriteCountResults = await Promise.all(
+    favoriteTypes.map((itemType) =>
+      supabase
+        .from("favorites")
+        .select("id", { count: "exact", head: true })
+        .eq("user_id", user.id)
+        .eq("item_type", itemType),
+    ),
+  );
+
+  if (favoriteCountResults.some((result) => result.error)) {
+    throw new Error("امکان دریافت آمار علاقه‌مندی‌ها وجود ندارد.");
+  }
+
+  const favoriteCounts = {
+    article: favoriteCountResults[0].count ?? 0,
+    project: favoriteCountResults[1].count ?? 0,
+    component: favoriteCountResults[2].count ?? 0,
+    tool: favoriteCountResults[3].count ?? 0,
+  };
+
+  const totalFavorites =
+    favoriteCounts.article +
+    favoriteCounts.project +
+    favoriteCounts.component +
+    favoriteCounts.tool;
 
   const displayName = profile.display_name?.trim() || profile.username;
 
@@ -498,22 +529,68 @@ export default async function ProfilePage() {
                 <FolderHeart className="h-6 w-6" />
               </div>
 
-              <span className="rounded-full border border-white/[0.08] bg-white/[0.035] px-3 py-1 text-[10px] text-slate-400">
-                در حال توسعه
+              <span className="rounded-full border border-sky-400/20 bg-sky-400/[0.08] px-3 py-1 text-[10px] font-semibold text-sky-300">
+                {totalFavorites.toLocaleString("fa-IR")} مورد ذخیره‌شده
               </span>
             </div>
 
             <h3 className="mt-6 text-lg font-bold text-white">My Collection</h3>
 
             <p className="mt-2 text-sm leading-8 text-slate-400">
-              کامپوننت‌ها، ابزارها، مقالات و پروژه‌هایی که انتخاب می‌کنید در این
-              قسمت جمع‌آوری خواهند شد.
+              مجموعه شخصی شما شامل مقاله‌ها، پروژه‌ها، کامپوننت‌ها و ابزارهایی
+              است که برای دسترسی سریع‌تر ذخیره کرده‌اید.
             </p>
 
-            <div className="mt-6 flex items-center gap-2 text-xs font-semibold text-sky-300">
-              <Bookmark className="h-4 w-4" />
-              مجموعه محتوای منتخب شما
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              {[
+                {
+                  label: "مقالات",
+                  count: favoriteCounts.article,
+                  icon: BookOpen,
+                },
+                {
+                  label: "پروژه‌ها",
+                  count: favoriteCounts.project,
+                  icon: FolderGit2,
+                },
+                {
+                  label: "کامپوننت‌ها",
+                  count: favoriteCounts.component,
+                  icon: Code2,
+                },
+                {
+                  label: "ابزارها",
+                  count: favoriteCounts.tool,
+                  icon: Wrench,
+                },
+              ].map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <div
+                    key={item.label}
+                    className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.06] bg-slate-950/30 px-3 py-3"
+                  >
+                    <span className="flex items-center gap-2 text-xs text-slate-400">
+                      <Icon className="h-3.5 w-3.5 text-sky-400" />
+                      {item.label}
+                    </span>
+
+                    <span className="text-sm font-bold tabular-nums text-white">
+                      {item.count.toLocaleString("fa-IR")}
+                    </span>
+                  </div>
+                );
+              })}
             </div>
+
+            <Link
+              href="/favorites"
+              className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-sky-300 transition-colors hover:text-sky-200"
+            >
+              مشاهده مجموعه علاقه‌مندی‌ها
+              <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
+            </Link>
           </MotionCard>
 
           <MotionCard className="iso-surface group rounded-3xl p-6 sm:p-7">
