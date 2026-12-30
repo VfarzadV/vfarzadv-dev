@@ -1,16 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  Bookmark,
-  BookOpen,
-  Code2,
-  FolderGit2,
-  Wrench,
-  ArrowLeft,
-} from "lucide-react";
+import { ArrowLeft, Bookmark } from "lucide-react";
+import FavoriteCollection from "@/components/favorites/FavoriteCollection";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { DEVELOPER_TOOLS } from "@/lib/tools-registry";
-import FavoriteToggle from "@/components/favorites/FavoriteToggle";
 
 export const metadata: Metadata = {
   title: "علاقه‌مندی‌های من",
@@ -33,24 +26,10 @@ interface FavoriteContent {
   type: FavoriteType;
   slug: string;
   title: string;
-  description: string;
+  description: string | null;
   href: string;
   createdAt: string;
 }
-
-const typeLabels: Record<FavoriteType, string> = {
-  article: "مقاله",
-  project: "پروژه",
-  component: "کامپوننت",
-  tool: "ابزار",
-};
-
-const typeIcons = {
-  article: BookOpen,
-  project: FolderGit2,
-  component: Code2,
-  tool: Wrench,
-};
 
 export default async function FavoritesPage() {
   const supabase = await createServerSupabaseClient();
@@ -250,78 +229,7 @@ export default async function FavoritesPage() {
         </p>
       </header>
 
-      {contentItems.length > 0 ? (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {contentItems.map((item) => {
-            const Icon = typeIcons[item.type];
-
-            return (
-              <article
-                key={`${item.type}-${item.slug}`}
-                className="iso-surface space-y-4 rounded-2xl p-5"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="inline-flex items-center gap-2 text-xs text-sky-300">
-                    <Icon className="h-4 w-4" />
-                    {typeLabels[item.type]}
-                  </span>
-
-                  <span className="text-[11px] text-slate-500">
-                    {new Date(item.createdAt).toLocaleDateString("fa-IR")}
-                  </span>
-                </div>
-
-                <div className="space-y-2">
-                  <h2 className="text-base font-bold text-white">
-                    {item.title}
-                  </h2>
-
-                  <p className="line-clamp-3 text-xs leading-7 text-slate-400">
-                    {item.description}
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-4">
-                  <Link
-                    href={item.href}
-                    className="inline-flex items-center gap-2 text-xs text-sky-400 transition-colors hover:text-sky-300"
-                  >
-                    مشاهده محتوا
-                    <ArrowLeft className="h-3.5 w-3.5" />
-                  </Link>
-
-                  <FavoriteToggle
-                    key={`${item.type}-${item.slug}`}
-                    itemType={item.type}
-                    slug={item.slug}
-                    initialSaved
-                  />
-                </div>
-              </article>
-            );
-          })}
-        </div>
-      ) : (
-        <div className="iso-surface space-y-4 rounded-3xl p-10 text-center sm:p-14">
-          <Bookmark className="mx-auto h-9 w-9 text-slate-600" />
-
-          <h2 className="text-lg font-bold text-white">
-            هنوز چیزی ذخیره نکرده‌اید
-          </h2>
-
-          <p className="text-sm text-slate-400">
-            با استفاده از دکمه ذخیره، محتوای موردعلاقه خود را اینجا نگه دارید.
-          </p>
-
-          <Link
-            href="/journal"
-            className="inline-flex items-center gap-2 text-sm text-sky-400 hover:text-sky-300"
-          >
-            مشاهده مقالات
-            <ArrowLeft className="h-4 w-4" />
-          </Link>
-        </div>
-      )}
+      <FavoriteCollection items={contentItems} />
     </main>
   );
 }

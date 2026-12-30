@@ -13,6 +13,7 @@ interface FavoriteToggleProps {
   slug: string;
   initialSaved: boolean;
   compact?: boolean;
+  onSavedChange?: (saved: boolean) => void;
 }
 
 export default function FavoriteToggle({
@@ -20,6 +21,7 @@ export default function FavoriteToggle({
   slug,
   initialSaved,
   compact = false,
+  onSavedChange,
 }: FavoriteToggleProps) {
   const [saved, setSaved] = useState(initialSaved);
   const [error, setError] = useState("");
@@ -30,13 +32,13 @@ export default function FavoriteToggle({
   const reduceMotion = useReducedMotion();
 
   useEffect(
-  () => () => {
-    if (resetTimer.current !== null) {
-      window.clearTimeout(resetTimer.current);
-    }
-  },
-  [],
-);
+    () => () => {
+      if (resetTimer.current !== null) {
+        window.clearTimeout(resetTimer.current);
+      }
+    },
+    [],
+  );
 
   function handleToggle() {
     if (isPending) return;
@@ -56,6 +58,7 @@ export default function FavoriteToggle({
         }
 
         setSaved(result.saved);
+        onSavedChange?.(result.saved);
 
         if (result.saved) {
           setBurst((current) => current + 1);
