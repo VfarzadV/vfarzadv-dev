@@ -10,15 +10,20 @@ import {
   CalendarDays,
   CheckCircle2,
   CircleUserRound,
-  Code2,
   FolderHeart,
+  Globe,
   LogOut,
   Mail,
+  Pencil,
   Settings2,
   ShieldCheck,
   Sparkles,
   UserRound,
+  Code2,
+  Camera,
+  BriefcaseBusiness,
 } from "lucide-react";
+
 import { logoutUser } from "@/actions/auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import type { Profile } from "@/types/database";
@@ -47,7 +52,9 @@ function SectionHeading({
       <p className="text-[10px] font-bold tracking-[0.2em] text-sky-400">
         {eyebrow}
       </p>
+
       <h2 className="mt-2 text-xl font-bold text-white">{title}</h2>
+
       <p className="mt-2 text-sm leading-7 text-slate-400">{description}</p>
     </div>
   );
@@ -72,6 +79,7 @@ function InfoItem({
 
       <div className="min-w-0">
         <p className="text-[11px] text-slate-500">{label}</p>
+
         <p
           dir={direction}
           className="mt-1 truncate text-sm font-medium text-slate-200"
@@ -105,9 +113,7 @@ export default async function ProfilePage() {
     throw new Error("امکان دریافت اطلاعات پروفایل وجود ندارد.");
   }
 
-  const profile = data as Profile | null;
-
-  if (!profile) {
+  if (!data) {
     return (
       <div
         dir="rtl"
@@ -139,20 +145,63 @@ export default async function ProfilePage() {
     );
   }
 
+  const profile = data as Profile;
+
   const displayName = profile.display_name?.trim() || profile.username;
+
   const joinedAt = new Date(profile.created_at).toLocaleDateString("fa-IR", {
     year: "numeric",
     month: "long",
     day: "numeric",
   });
 
+  const skills = profile.skills ?? [];
+
+  const socialLinks = [
+    {
+      label: "Website",
+      href: profile.website_url,
+      icon: Globe,
+    },
+    {
+      label: "GitHub",
+      href: profile.github_url,
+      icon: Code2,
+    },
+    {
+      label: "LinkedIn",
+      href: profile.linkedin_url,
+      icon: BriefcaseBusiness,
+    },
+    {
+      label: "Instagram",
+      href: profile.instagram_url,
+      icon: Camera,
+    },
+    {
+      label: "X",
+      href: profile.x_url,
+      icon: Globe,
+    },
+  ].filter(
+    (
+      item,
+    ): item is typeof item & {
+      href: string;
+    } => Boolean(item.href),
+  );
+
   const completionItems = [
     Boolean(profile.display_name?.trim()),
     Boolean(profile.bio?.trim()),
     Boolean(profile.avatar_url),
+    skills.length > 0,
+    Boolean(profile.website_url || profile.github_url),
+    Boolean(profile.linkedin_url || profile.instagram_url || profile.x_url),
   ];
 
   const completedCount = completionItems.filter(Boolean).length;
+
   const completionPercentage = Math.round(
     (completedCount / completionItems.length) * 100,
   );
@@ -179,16 +228,28 @@ export default async function ProfilePage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-slate-500">
-          <ShieldCheck className="h-4 w-4 text-emerald-400" />
-          حساب کاربری شما فعال است
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-2 text-xs text-slate-500">
+            <ShieldCheck className="h-4 w-4 text-emerald-400" />
+            حساب کاربری شما فعال است
+          </div>
+
+          <Link
+            href="/profile/edit"
+            className="iso-button inline-flex h-11 items-center justify-center gap-2 rounded-xl border border-sky-400/20 bg-sky-400/10 px-4 text-xs font-bold text-sky-300 transition hover:border-sky-400/40 hover:bg-sky-400/15"
+          >
+            <Pencil className="h-4 w-4" />
+            ویرایش پروفایل
+          </Link>
         </div>
       </div>
 
       {/* Profile hero */}
       <section className="iso-hero relative overflow-hidden rounded-[28px] border border-white/10">
         <div className="pointer-events-none absolute -left-20 -top-28 h-80 w-80 rounded-full border border-sky-400/[0.08]" />
+
         <div className="pointer-events-none absolute -left-10 -top-16 h-60 w-60 rounded-full border border-indigo-400/[0.08]" />
+
         <div className="pointer-events-none absolute bottom-0 right-0 h-48 w-48 rounded-full bg-sky-500/[0.06] blur-3xl" />
 
         <div className="relative z-10 p-6 sm:p-9 lg:p-10">
@@ -266,8 +327,10 @@ export default async function ProfilePage() {
                 <p className="text-sm font-bold text-white">
                   تکمیل اطلاعات پروفایل
                 </p>
+
                 <p className="mt-1 text-xs text-slate-500">
-                  با افزودن تصویر و توضیحات، پروفایل خود را کامل‌تر کنید.
+                  با افزودن تصویر، مهارت‌ها و لینک‌های حرفه‌ای، پروفایل خود را
+                  کامل‌تر کنید.
                 </p>
               </div>
 
@@ -338,6 +401,87 @@ export default async function ProfilePage() {
           </MotionCard>
         </div>
       </div>
+
+      {/* Professional identity */}
+      <section className="mt-12">
+        <SectionHeading
+          eyebrow="PROFESSIONAL IDENTITY"
+          title="هویت حرفه‌ای"
+          description="مهارت‌ها، تکنولوژی‌ها و راه‌های ارتباطی شما."
+        />
+
+        <div className="iso-surface rounded-3xl p-5 sm:p-7">
+          {skills.length > 0 ? (
+            <div>
+              <h3 className="text-sm font-bold text-white">
+                Skills & Technologies
+              </h3>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                {skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="rounded-xl border border-sky-400/15 bg-sky-400/[0.07] px-3 py-2 text-xs font-medium text-sky-300"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ) : (
+            <div className="rounded-xl border border-dashed border-white/10 p-5 text-center">
+              <Code2 className="mx-auto h-6 w-6 text-slate-500" />
+
+              <p className="mt-3 text-sm text-slate-400">
+                هنوز مهارتی اضافه نکرده‌اید.
+              </p>
+            </div>
+          )}
+
+          <div className="mt-7 border-t border-white/[0.07] pt-6">
+            <h3 className="text-sm font-bold text-white">
+              Links & Social Media
+            </h3>
+
+            {socialLinks.length > 0 ? (
+              <div className="mt-4 flex flex-wrap gap-3">
+                {socialLinks.map((item) => {
+                  const Icon = item.icon;
+
+                  return (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      dir="ltr"
+                      className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs font-medium text-slate-300 transition hover:border-sky-400/30 hover:text-sky-300"
+                    >
+                      <Icon className="h-4 w-4" />
+                      {item.label}
+                      <ArrowLeft className="h-3.5 w-3.5" />
+                    </a>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="mt-4 text-xs leading-7 text-slate-500">
+                هنوز لینک حرفه‌ای یا شبکه اجتماعی اضافه نشده است.
+              </p>
+            )}
+          </div>
+
+          <div className="mt-6">
+            <Link
+              href="/profile/edit"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-sky-300 transition hover:text-sky-200"
+            >
+              تکمیل اطلاعات حرفه‌ای
+              <ArrowLeft className="h-4 w-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Personal workspace */}
       <div className="mt-12">
@@ -418,16 +562,20 @@ export default async function ProfilePage() {
               <h3 className="text-sm font-bold text-white">
                 تنظیمات حساب کاربری
               </h3>
+
               <p className="mt-1 text-xs leading-6 text-slate-400">
                 ویرایش اطلاعات، مدیریت تصویر و تنظیمات شخصی.
               </p>
             </div>
           </div>
 
-          <span className="inline-flex items-center gap-2 self-start rounded-xl border border-sky-400/15 bg-sky-400/[0.06] px-4 py-3 text-xs font-semibold text-sky-300 sm:self-auto">
-            مرحله بعدی توسعه
+          <Link
+            href="/profile/edit"
+            className="inline-flex items-center gap-2 self-start rounded-xl border border-sky-400/15 bg-sky-400/[0.06] px-4 py-3 text-xs font-semibold text-sky-300 transition hover:bg-sky-400/10 sm:self-auto"
+          >
+            ویرایش اطلاعات
             <ArrowLeft className="h-4 w-4" />
-          </span>
+          </Link>
         </div>
       </div>
 

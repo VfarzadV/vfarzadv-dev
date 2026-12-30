@@ -91,12 +91,19 @@ export interface AnalyticsEvent {
   target_type: AnalyticsTargetType;
   created_at: string;
 }
+
 export interface Profile {
   id: string;
   username: string;
   display_name: string;
   bio: string;
   avatar_url: string | null;
+  skills: string[];
+  website_url: string | null;
+  github_url: string | null;
+  linkedin_url: string | null;
+  instagram_url: string | null;
+  x_url: string | null;
   created_at: string;
   updated_at: string;
 }
