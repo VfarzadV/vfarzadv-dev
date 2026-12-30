@@ -24,6 +24,7 @@ import {
   BookOpen,
   FolderGit2,
   Wrench,
+  Bookmark,
 } from "lucide-react";
 
 import { logoutUser } from "@/actions/auth";
@@ -177,6 +178,26 @@ export default async function ProfilePage() {
     favoriteCounts.project +
     favoriteCounts.component +
     favoriteCounts.tool;
+
+  const { data: recentActivities, error: activitiesError } = await supabase
+    .from("user_activities")
+    .select("id, action, item_type, item_slug, created_at")
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false })
+    .limit(5);
+
+  if (activitiesError) {
+    throw new Error("امکان دریافت تاریخچه فعالیت‌ها وجود ندارد.");
+  }
+
+  const activities = recentActivities ?? [];
+
+  const activityTypeLabels: Record<string, string> = {
+    article: "مقاله",
+    project: "پروژه",
+    component: "کامپوننت",
+    tool: "ابزار",
+  };
 
   const displayName = profile.display_name?.trim() || profile.username;
 
@@ -593,14 +614,15 @@ export default async function ProfilePage() {
             </Link>
           </MotionCard>
 
+          {/* Recent Activity */}
           <MotionCard className="iso-surface group rounded-3xl p-6 sm:p-7">
             <div className="flex items-start justify-between gap-4">
               <div className="grid h-12 w-12 place-items-center rounded-2xl border border-indigo-400/20 bg-indigo-400/[0.08] text-indigo-300">
                 <Activity className="h-6 w-6" />
               </div>
 
-              <span className="rounded-full border border-white/[0.08] bg-white/[0.035] px-3 py-1 text-[10px] text-slate-400">
-                در حال توسعه
+              <span className="rounded-full border border-indigo-400/20 bg-indigo-400/[0.08] px-3 py-1 text-[10px] text-indigo-300">
+                {activities.length.toLocaleString("fa-IR")} فعالیت اخیر
               </span>
             </div>
 
@@ -609,14 +631,80 @@ export default async function ProfilePage() {
             </h3>
 
             <p className="mt-2 text-sm leading-8 text-slate-400">
-              فعالیت‌های اخیر شما مانند مشاهده مقالات، استفاده از ابزارها و
-              ذخیره کامپوننت‌ها در این بخش نمایش داده خواهد شد.
+              آخرین تغییرات و فعالیت‌های شما در مجموعه علاقه‌مندی‌ها.
             </p>
 
-            <div className="mt-6 flex items-center gap-2 text-xs font-semibold text-indigo-300">
-              <Code2 className="h-4 w-4" />
-              تاریخچه فعالیت‌های شما
-            </div>
+            {activities.length > 0 ? (
+              <div className="mt-5 space-y-3">
+                {activities.map((activity) => {
+                  const isAdded = activity.action === "favorite_added";
+
+                  const date = new Date(activity.created_at).toLocaleString(
+                    "fa-IR",
+                    {
+                      day: "numeric",
+                      month: "short",
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    },
+                  );
+
+                  return (
+                    <div
+                      key={activity.id}
+                      className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-slate-950/30 p-3"
+                    >
+                      <div
+                        className={`grid h-9 w-9 shrink-0 place-items-center rounded-lg ${
+                          isAdded
+                            ? "bg-emerald-400/10 text-emerald-300"
+                            : "bg-rose-400/10 text-rose-300"
+                        }`}
+                      >
+                        <Bookmark className="h-4 w-4" />
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-semibold text-slate-200">
+                          {isAdded ? "ذخیره شد" : "از علاقه‌مندی‌ها حذف شد"}{" "}
+                          <span className="text-sky-300">
+                            {activityTypeLabels[String(activity.item_type)] ??
+                              "مورد"}
+                          </span>
+                        </p>
+
+                        <p
+                          dir="ltr"
+                          className="mt-1 truncate text-[10px] text-slate-500"
+                        >
+                          {activity.item_slug}
+                        </p>
+                      </div>
+
+                      <span className="shrink-0 text-[9px] text-slate-500">
+                        {date}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="mt-6 rounded-xl border border-dashed border-white/10 p-5 text-center">
+                <Activity className="mx-auto h-6 w-6 text-slate-500" />
+
+                <p className="mt-3 text-xs leading-6 text-slate-400">
+                  هنوز فعالیتی ثبت نشده است.
+                </p>
+              </div>
+            )}
+
+            <Link
+              href="/favorites"
+              className="mt-5 inline-flex items-center gap-2 text-xs font-semibold text-indigo-300 transition hover:text-indigo-200"
+            >
+              مشاهده مجموعه علاقه‌مندی‌ها
+              <ArrowLeft className="h-4 w-4" />
+            </Link>
           </MotionCard>
         </div>
       </div>

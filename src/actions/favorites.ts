@@ -1,3 +1,4 @@
+
 "use server";
 
 import { revalidatePath } from "next/cache";
@@ -10,8 +11,35 @@ const favoriteSchema = z.object({
   itemSlug: z.string().trim().min(1).max(180),
 });
 
+type FavoriteType = "article" | "project" | "component" | "tool";
+
+async function recordFavoriteActivity({
+  userId,
+  action,
+  itemType,
+  itemSlug,
+}: {
+  userId: string;
+  action: "favorite_added" | "favorite_removed";
+  itemType: FavoriteType;
+  itemSlug: string;
+}) {
+  const supabase = await createServerSupabaseClient();
+
+  const { error } = await supabase.from("user_activities").insert({
+    user_id: userId,
+    action,
+    item_type: itemType,
+    item_slug: itemSlug,
+  });
+
+  if (error) {
+    console.error("Failed to record favorite activity:", error);
+  }
+}
+
 export async function toggleFavorite(input: {
-  itemType: "article" | "project" | "component" | "tool";
+  itemType: FavoriteType;
   itemSlug: string;
 }): Promise<{
   error: string | null;
@@ -20,7 +48,10 @@ export async function toggleFavorite(input: {
   const parsed = favoriteSchema.safeParse(input);
 
   if (!parsed.success) {
-    return { error: "اطلاعات علاقه‌مندی معتبر نیست.", saved: false };
+    return {
+      error: "اطلاعات علاقه‌مندی معتبر نیست.",
+      saved: false,
+    };
   }
 
   const { itemType, itemSlug } = parsed.data;
@@ -115,10 +146,20 @@ export async function toggleFavorite(input: {
       };
     }
 
+    await recordFavoriteActivity({
+      userId: user.id,
+      action: "favorite_removed",
+      itemType,
+      itemSlug,
+    });
+
     revalidatePath("/favorites");
     revalidatePath("/profile");
 
-    return { error: null, saved: false };
+    return {
+      error: null,
+      saved: false,
+    };
   }
 
   const { error } = await supabase.from("favorites").insert({
@@ -129,7 +170,10 @@ export async function toggleFavorite(input: {
 
   if (error) {
     if (error.code === "23505") {
-      return { error: null, saved: true };
+      return {
+        error: null,
+        saved: true,
+      };
     }
 
     return {
@@ -138,8 +182,18 @@ export async function toggleFavorite(input: {
     };
   }
 
+  await recordFavoriteActivity({
+    userId: user.id,
+    action: "favorite_added",
+    itemType,
+    itemSlug,
+  });
+
   revalidatePath("/favorites");
   revalidatePath("/profile");
 
-  return { error: null, saved: true };
+  return {
+    error: null,
+    saved: true,
+  };
 }
