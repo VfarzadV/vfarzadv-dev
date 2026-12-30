@@ -15,6 +15,7 @@ import JsonLd from "@/components/seo/JsonLd";
 import MotionCard from "@/components/motion/MotionCard";
 import MotionReveal from "@/components/motion/MotionReveal";
 import SectionNavigation from "@/components/layout/SectionNavigation";
+import type { FavoriteSectionId } from "@/actions/favorite-sections";
 
 export const metadata: Metadata = {
   title: "ژورنال، ابزارها و کتابخانه کامپوننت‌های فرانت‌اند",
@@ -64,12 +65,14 @@ export default async function HomePage() {
       .eq("status", "published")
       .order("published_at", { ascending: false })
       .limit(3),
+
     supabase
       .from("ui_components")
       .select("id, title, slug, description, version")
       .eq("status", "published")
       .order("created_at", { ascending: false })
       .limit(3),
+
     supabase
       .from("changelogs")
       .select("id, version, title, change_type, released_at")
@@ -80,6 +83,38 @@ export default async function HomePage() {
   const articles = articlesRes.data ?? [];
   const components = componentsRes.data ?? [];
   const changelogs = changelogsRes.data ?? [];
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  let favoriteSectionIds: FavoriteSectionId[] = [];
+
+  if (user) {
+    const { data: favoriteSections, error: favoriteSectionsError } =
+      await supabase
+        .from("user_favorite_sections")
+        .select("section_id")
+        .eq("user_id", user.id);
+
+    if (favoriteSectionsError) {
+      console.error("Failed to load favorite sections:", favoriteSectionsError);
+    } else {
+      const allowedSectionIds: FavoriteSectionId[] = [
+        "section-overview",
+        "section-journal",
+        "section-tools",
+        "section-components",
+        "section-changelog",
+      ];
+
+      favoriteSectionIds = (favoriteSections ?? [])
+        .map((item) => item.section_id)
+        .filter((sectionId): sectionId is FavoriteSectionId =>
+          allowedSectionIds.includes(sectionId as FavoriteSectionId),
+        );
+    }
+  }
 
   return (
     <div className="mx-auto max-w-295 px-4 py-8 sm:px-6 sm:py-12">
@@ -416,7 +451,7 @@ export default async function HomePage() {
         </section>
       </div>
 
-      <SectionNavigation />
+      <SectionNavigation initialFavoriteIds={favoriteSectionIds} />
     </div>
   );
 }
