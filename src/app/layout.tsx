@@ -61,15 +61,24 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon/favicon.svg", type: "image/svg+xml" },
       {
         url: "/favicon/favicon-96x96.png",
         sizes: "96x96",
         type: "image/png",
       },
-      { url: "/favicon/favicon.ico", sizes: "any" },
+      {
+        url: "/favicon/favicon.ico",
+        sizes: "48x48",
+        type: "image/x-icon",
+      },
     ],
-    apple: "/favicon/apple-touch-icon.png",
+    apple: [
+      {
+        url: "/favicon/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png",
+      },
+    ],
   },
   title: {
     default: "VfarzadV Dev | پلتفرم فنی و آزمایشگاه فرانت‌اند فرزاد وطن‌دوست",
@@ -105,8 +114,10 @@ export default function RootLayout({
                 alternateName: ["Farzad Vatandoust", "VfarzadV", "vfarzadv"],
                 url: "https://vfarzadv.ir",
                 image: `${siteUrl}/mypic.jpg`,
-                jobTitle: "توسعه‌دهنده فرانت‌اند, frontend developer, Technical Content Creator",
-                description: "توسعه‌دهنده فرانت‌اند و تولیدکننده محتوای فنی, متخصص React، Next.js و Tailwind CSS",
+                jobTitle:
+                  "توسعه‌دهنده فرانت‌اند, frontend developer, Technical Content Creator",
+                description:
+                  "توسعه‌دهنده فرانت‌اند و تولیدکننده محتوای فنی, متخصص React، Next.js و Tailwind CSS",
                 address: {
                   "@type": "PostalAddress",
                   addressLocality: "Tehran",
