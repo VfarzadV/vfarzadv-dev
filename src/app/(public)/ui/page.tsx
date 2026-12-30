@@ -5,6 +5,7 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { SafeComponentPreview } from "@/components/ui-registry/registry";
 import MotionCard from "@/components/motion/MotionCard";
 import PageHero from "@/components/layout/PageHero";
+import FavoriteToggle from "@/components/favorites/FavoriteToggle";
 
 export const metadata: Metadata = {
   title: "کتابخانه کامپوننت‌های React و Tailwind",
@@ -41,6 +42,26 @@ export default async function UiLibraryPage({
     const cat = item.category_id ? categoryMap.get(item.category_id) : null;
     return cat?.slug === activeCategory;
   });
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const { data: favorites } = user
+    ? await supabase
+        .from("favorites")
+        .select("item_slug")
+        .eq("user_id", user.id)
+        .eq("item_type", "component")
+        .in(
+          "item_slug",
+          allComponents.map((item) => item.slug),
+        )
+    : { data: [] };
+
+  const favoriteSlugs = new Set(
+    (favorites ?? []).map((favorite) => favorite.item_slug),
+  );
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-10">
@@ -121,7 +142,7 @@ export default async function UiLibraryPage({
                   </div>
                 </div>
 
-                <div className="px-6 py-4 border-t border-slate-800/80 flex items-center justify-between">
+                <div className="px-6 py-4 border-t border-slate-800/80 flex items-center justify-between gap-3">
                   <Link
                     href={`/ui/${item.slug}`}
                     className="inline-flex items-center gap-1.5 text-xs font-medium text-sky-400 hover:underline"
@@ -130,6 +151,14 @@ export default async function UiLibraryPage({
                     <span>مشاهده و کپی کد</span>
                     <ArrowLeft className="w-3.5 h-3.5" />
                   </Link>
+
+                  <FavoriteToggle
+                    key={`${item.slug}-${favoriteSlugs.has(item.slug)}`}
+                    itemType="component"
+                    slug={item.slug}
+                    initialSaved={favoriteSlugs.has(item.slug)}
+                    compact
+                  />
                 </div>
               </MotionCard>
             );

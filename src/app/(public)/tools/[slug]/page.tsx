@@ -6,6 +6,8 @@ import { ArrowRight } from "lucide-react";
 import { getToolBySlug } from "@/lib/tools-registry";
 import ToolWorkspace from "@/components/tools/ToolWorkspace";
 import JsonLd from "@/components/seo/JsonLd";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
+import FavoriteToggle from "@/components/favorites/FavoriteToggle";
 
 export async function generateMetadata({
   params,
@@ -30,9 +32,25 @@ export default async function ToolDetailPage({
   const { slug } = await params;
   const tool = getToolBySlug(slug);
 
+  const supabase = await createServerSupabaseClient();
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  
   if (!tool) {
     notFound();
   }
+  const { data: favorite } = user
+    ? await supabase
+        .from("favorites")
+        .select("id")
+        .eq("user_id", user.id)
+        .eq("item_type", "tool")
+        .eq("item_slug", tool.slug)
+        .maybeSingle()
+    : { data: null };
+
 
   return (
     <div className="mx-auto max-w-360 px-4 py-10 sm:px-6 space-y-8">
@@ -85,6 +103,12 @@ export default async function ToolDetailPage({
       </div>
 
       <ToolWorkspace slug={tool.slug} />
+      <FavoriteToggle
+        key={`${tool.slug}-${Boolean(favorite)}`}
+        itemType="tool"
+        slug={tool.slug}
+        initialSaved={Boolean(favorite)}
+      />
     </div>
   );
 }

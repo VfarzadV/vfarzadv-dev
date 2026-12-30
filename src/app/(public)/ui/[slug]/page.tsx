@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import ComponentShowcase from "@/components/ui-registry/ComponentShowcase";
 import JsonLd from "@/components/seo/JsonLd";
+import FavoriteToggle from "@/components/favorites/FavoriteToggle";
 
 export async function generateMetadata({
   params,
@@ -46,6 +47,20 @@ export default async function ComponentDetailPage({
   if (!item) {
     notFound();
   }
+
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  const { data: favorite } = user
+    ? await supabase
+        .from("favorites")
+        .select("id")
+        .eq("user_id", user.id)
+        .eq("item_type", "component")
+        .eq("item_slug", item.slug)
+        .maybeSingle()
+    : { data: null };
 
   const [categoryRes, compTagsRes, allTagsRes] = await Promise.all([
     item.category_id
@@ -123,6 +138,12 @@ export default async function ComponentDetailPage({
             className="iso-art object-contain"
           />
         </div>
+        <FavoriteToggle
+          key={`${item.slug}-${Boolean(favorite)}`}
+          itemType="component"
+          slug={item.slug}
+          initialSaved={Boolean(favorite)}
+        />
       </header>
 
       <ComponentShowcase
