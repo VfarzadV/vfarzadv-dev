@@ -16,6 +16,8 @@ import MotionCard from "@/components/motion/MotionCard";
 import MotionReveal from "@/components/motion/MotionReveal";
 import SectionNavigation from "@/components/layout/SectionNavigation";
 import type { FavoriteSectionId } from "@/actions/favorite-sections";
+import PlatformStatistics from "@/components/home/PlatformStatistics";
+import { DEVELOPER_TOOLS } from "@/lib/tools-registry";
 
 export const metadata: Metadata = {
   title: "ژورنال، ابزارها و کتابخانه کامپوننت‌های فرانت‌اند",
@@ -58,7 +60,14 @@ const featuredTools = [
 export default async function HomePage() {
   const supabase = await createServerSupabaseClient();
 
-  const [articlesRes, componentsRes, changelogsRes] = await Promise.all([
+  const [
+    articlesRes,
+    componentsRes,
+    changelogsRes,
+    articlesCountRes,
+    componentsCountRes,
+    projectsCountRes,
+  ] = await Promise.all([
     supabase
       .from("articles")
       .select("id, title, slug, excerpt, reading_time, published_at")
@@ -78,11 +87,33 @@ export default async function HomePage() {
       .select("id, version, title, change_type, released_at")
       .order("released_at", { ascending: false })
       .limit(4),
+
+    supabase
+      .from("articles")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "published"),
+
+    supabase
+      .from("ui_components")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "published"),
+
+    supabase
+      .from("projects")
+      .select("id", { count: "exact", head: true })
+      .eq("status", "published"),
   ]);
 
   const articles = articlesRes.data ?? [];
   const components = componentsRes.data ?? [];
   const changelogs = changelogsRes.data ?? [];
+
+  const platformStatistics = {
+    articles: articlesCountRes.count ?? 0,
+    components: componentsCountRes.count ?? 0,
+    projects: projectsCountRes.count ?? 0,
+    tools: DEVELOPER_TOOLS.length,
+  };
 
   const {
     data: { user },
@@ -249,6 +280,13 @@ export default async function HomePage() {
           </MotionReveal>
         </div>
       </section>
+
+      <PlatformStatistics
+        articles={platformStatistics.articles}
+        components={platformStatistics.components}
+        projects={platformStatistics.projects}
+        tools={platformStatistics.tools}
+      />
 
       {/* Journal Section */}
       <section id="section-journal" className="scroll-mt-24 mb-16 space-y-6">
