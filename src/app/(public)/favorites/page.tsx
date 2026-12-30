@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { DEVELOPER_TOOLS } from "@/lib/tools-registry";
+import FavoriteToggle from "@/components/favorites/FavoriteToggle";
 
 export const metadata: Metadata = {
   title: "علاقه‌مندی‌های من",
@@ -60,20 +61,23 @@ export default async function FavoritesPage() {
 
   if (!user) {
     return (
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 py-20">
-        <div className="iso-surface rounded-3xl p-8 sm:p-12 text-center space-y-5">
-          <Bookmark className="w-10 h-10 text-sky-400 mx-auto" />
+      <main className="mx-auto max-w-4xl px-4 py-20 sm:px-6">
+        <div className="iso-surface space-y-5 rounded-3xl p-8 text-center sm:p-12">
+          <Bookmark className="mx-auto h-10 w-10 text-sky-400" />
+
           <h1 className="text-2xl font-bold text-white">علاقه‌مندی‌های شما</h1>
-          <p className="text-sm text-slate-400 leading-7">
+
+          <p className="text-sm leading-7 text-slate-400">
             برای مشاهده و مدیریت محتواهای ذخیره‌شده، ابتدا وارد حساب کاربری خود
             شوید.
           </p>
+
           <Link
             href="/login"
-            className="iso-button inline-flex items-center gap-2 rounded-xl px-5 py-3 bg-sky-500/10 border border-sky-400/30 text-sky-300 text-sm"
+            className="iso-button inline-flex items-center gap-2 rounded-xl border border-sky-400/30 bg-sky-500/10 px-5 py-3 text-sm text-sky-300"
           >
             ورود به حساب کاربری
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="h-4 w-4" />
           </Link>
         </div>
       </main>
@@ -88,7 +92,7 @@ export default async function FavoritesPage() {
 
   if (error) {
     return (
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 py-20">
+      <main className="mx-auto max-w-4xl px-4 py-20 sm:px-6">
         <p className="text-center text-sm text-red-400">
           دریافت علاقه‌مندی‌ها با خطا مواجه شد. لطفاً دوباره تلاش کنید.
         </p>
@@ -118,6 +122,7 @@ export default async function FavoritesPage() {
           .eq("status", "published")
           .in("slug", articleSlugs)
       : Promise.resolve({ data: [] }),
+
     projectSlugs.length
       ? supabase
           .from("projects")
@@ -125,6 +130,7 @@ export default async function FavoritesPage() {
           .eq("status", "published")
           .in("slug", projectSlugs)
       : Promise.resolve({ data: [] }),
+
     componentSlugs.length
       ? supabase
           .from("ui_components")
@@ -157,6 +163,7 @@ export default async function FavoritesPage() {
 
     if (type === "article") {
       const item = articles.get(slug);
+
       return item
         ? [
             {
@@ -173,6 +180,7 @@ export default async function FavoritesPage() {
 
     if (type === "project") {
       const item = projects.get(slug);
+
       return item
         ? [
             {
@@ -189,6 +197,7 @@ export default async function FavoritesPage() {
 
     if (type === "component") {
       const item = components.get(slug);
+
       return item
         ? [
             {
@@ -220,18 +229,18 @@ export default async function FavoritesPage() {
   });
 
   return (
-    <main className="max-w-6xl mx-auto px-4 sm:px-6 py-12 space-y-10">
-      <header className="iso-hero rounded-3xl border border-white/[0.07] bg-[#0d1322] p-7 sm:p-10 space-y-4">
-        <div className="flex items-center gap-2 text-sky-400 text-xs font-medium">
-          <Bookmark className="w-4 h-4" />
+    <main className="mx-auto max-w-6xl space-y-10 px-4 py-12 sm:px-6">
+      <header className="iso-hero space-y-4 rounded-3xl border border-white/[0.07] bg-[#0d1322] p-7 sm:p-10">
+        <div className="flex items-center gap-2 text-xs font-medium text-sky-400">
+          <Bookmark className="h-4 w-4" />
           <span>MY COLLECTION</span>
         </div>
 
-        <h1 className="text-2xl sm:text-4xl font-extrabold text-white">
+        <h1 className="text-2xl font-extrabold text-white sm:text-4xl">
           علاقه‌مندی‌های من
         </h1>
 
-        <p className="text-sm text-slate-400 leading-7 max-w-2xl">
+        <p className="max-w-2xl text-sm leading-7 text-slate-400">
           مقاله‌ها، ابزارها، کامپوننت‌ها و پروژه‌هایی که برای دسترسی سریع‌تر
           ذخیره کرده‌اید.
         </p>
@@ -242,18 +251,18 @@ export default async function FavoritesPage() {
       </header>
 
       {contentItems.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
           {contentItems.map((item) => {
             const Icon = typeIcons[item.type];
 
             return (
               <article
                 key={`${item.type}-${item.slug}`}
-                className="iso-surface rounded-2xl p-5 space-y-4"
+                className="iso-surface space-y-4 rounded-2xl p-5"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="inline-flex items-center gap-2 text-xs text-sky-300">
-                    <Icon className="w-4 h-4" />
+                    <Icon className="h-4 w-4" />
                     {typeLabels[item.type]}
                   </span>
 
@@ -266,37 +275,50 @@ export default async function FavoritesPage() {
                   <h2 className="text-base font-bold text-white">
                     {item.title}
                   </h2>
-                  <p className="text-xs text-slate-400 leading-7 line-clamp-3">
+
+                  <p className="line-clamp-3 text-xs leading-7 text-slate-400">
                     {item.description}
                   </p>
                 </div>
 
-                <Link
-                  href={item.href}
-                  className="inline-flex items-center gap-2 text-xs text-sky-400 hover:text-sky-300 transition-colors"
-                >
-                  مشاهده محتوا
-                  <ArrowLeft className="w-3.5 h-3.5" />
-                </Link>
+                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-4">
+                  <Link
+                    href={item.href}
+                    className="inline-flex items-center gap-2 text-xs text-sky-400 transition-colors hover:text-sky-300"
+                  >
+                    مشاهده محتوا
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                  </Link>
+
+                  <FavoriteToggle
+                    key={`${item.type}-${item.slug}`}
+                    itemType={item.type}
+                    slug={item.slug}
+                    initialSaved
+                  />
+                </div>
               </article>
             );
           })}
         </div>
       ) : (
-        <div className="iso-surface rounded-3xl p-10 sm:p-14 text-center space-y-4">
-          <Bookmark className="w-9 h-9 text-slate-600 mx-auto" />
+        <div className="iso-surface space-y-4 rounded-3xl p-10 text-center sm:p-14">
+          <Bookmark className="mx-auto h-9 w-9 text-slate-600" />
+
           <h2 className="text-lg font-bold text-white">
             هنوز چیزی ذخیره نکرده‌اید
           </h2>
+
           <p className="text-sm text-slate-400">
             با استفاده از دکمه ذخیره، محتوای موردعلاقه خود را اینجا نگه دارید.
           </p>
+
           <Link
             href="/journal"
             className="inline-flex items-center gap-2 text-sm text-sky-400 hover:text-sky-300"
           >
             مشاهده مقالات
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="h-4 w-4" />
           </Link>
         </div>
       )}
