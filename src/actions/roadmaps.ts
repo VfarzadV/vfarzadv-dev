@@ -6,6 +6,7 @@ import { z } from "zod";
 import { verifyAdminAction } from "@/lib/auth-guard";
 import { sanitizeSlug } from "@/lib/slug";
 import type { PublishStatus, RoadmapStage } from "@/types/roadmap";
+import { getLegacyRoadmapSeed } from "@/components/home/DevelopmentRoadmap";
 
 const stageSchema = z.object({
   title: z.string().min(2).max(180),
@@ -74,6 +75,21 @@ function parseInput(input: RoadmapInput) {
       project: stage.project.trim(),
     })),
   });
+}
+
+export async function importLegacyRoadmaps(): Promise<{ error: string | null; imported?: number }> {
+  const auth = await verifyAdminAction();
+  if (!auth.authorized) return { error: "دسترسی غیرمجاز است." };
+
+  const legacy = getLegacyRoadmapSeed();
+  const { error } = await auth.supabase.from("roadmaps").upsert(legacy, {
+    onConflict: "slug",
+    ignoreDuplicates: true,
+  });
+  if (error) return { error: "انتقال نقشه راه‌های قبلی انجام نشد." };
+
+  revalidateRoadmaps();
+  return { error: null, imported: legacy.length };
 }
 
 export async function createRoadmap(input: RoadmapInput): Promise<{ error: string | null }> {
