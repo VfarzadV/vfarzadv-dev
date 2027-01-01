@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Copy, Check, RefreshCw, Play } from "lucide-react";
+import ExtendedToolWorkspace from "@/components/tools/ExtendedToolWorkspace";
 
 function capitalize(str: string): string {
   if (!str) return "Root";
@@ -883,7 +884,7 @@ function CodePlaygroundTool() {
   );
 }
 
-export default function ToolWorkspace({ slug }: { slug: string }) {
+export default function ToolWorkspace({ slug, toolSlug }: { slug: string; toolSlug?: string }) {
   let tool = null;
   if (slug === "json-to-typescript") tool = <JsonToTsTool />;
   if (slug === "glass-shadow-generator") tool = <GlassShadowTool />;
@@ -893,6 +894,8 @@ export default function ToolWorkspace({ slug }: { slug: string }) {
   if (slug === "css-gradient-generator") tool = <CssGradientGeneratorTool />;
   if (slug === "color-contrast-checker") tool = <ColorContrastCheckerTool />;
   if (slug === "css-clamp-generator") tool = <CssClampGeneratorTool />;
+
+  if (slug === "developer-utilities" && toolSlug) tool = <ExtendedToolWorkspace slug={toolSlug} />;
 
   return <div className="tool-workspace">{tool}</div>;
 }
