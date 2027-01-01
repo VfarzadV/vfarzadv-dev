@@ -70,6 +70,7 @@ export default function ToolCodeEditor({
       </div>
 
       {message && <p className="rounded-xl border border-sky-400/20 bg-sky-400/5 px-4 py-3 text-sm text-sky-200">{message}</p>}
+      {!versions.length && <p className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-3 text-xs leading-6 text-amber-200">برای این ابزار هنوز کد اختصاصی در دیتابیس ذخیره نشده است. کدهای زیر قالب شروع هستند؛ قبل از انتشار، منطق واقعی ابزار را جایگزین کن. تا آن زمان نسخه فعلی ابزار در سایت بدون تغییر باقی می‌ماند.</p>}
 
       <section className="rounded-2xl border border-white/[0.06] bg-slate-900/70 p-5">
         <div className="mb-4 flex items-center justify-between gap-3">
