@@ -17,6 +17,7 @@ const toolOptions = [
   ["css-gradient-generator", "CSS Gradient Generator"],
   ["color-contrast-checker", "Color Contrast Checker"],
   ["css-clamp-generator", "CSS Clamp Generator"],
+  ["developer-utilities", "Developer Utilities (Extended)"],
 ] as const;
 
 export default function ToolForm({ initialData }: { initialData?: DeveloperTool | null }) {
@@ -70,7 +71,7 @@ export default function ToolForm({ initialData }: { initialData?: DeveloperTool 
         <aside className="h-fit space-y-4 rounded-2xl border border-white/[0.06] bg-slate-900/70 p-5">
           <h2 className="text-sm font-bold text-white">اجرا و انتشار</h2>
           <label className="block space-y-2 text-xs text-slate-300">ماژول اجرایی<select value={toolKey} onChange={(e) => setToolKey(e.target.value as ToolInput["tool_key"])} className={fieldClass}>{toolOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
-          <p className="text-[11px] leading-5 text-amber-300/80">هر ابزار باید به یکی از ماژول‌های اجرایی پیاده‌سازی‌شده متصل باشد. افزودن ماژول کاملاً جدید به کدنویسی نیاز دارد.</p>
+          <p className="text-[11px] leading-5 text-amber-300/80">این ماژول، ابزارهای توسعه‌دهنده جدید را بر اساس Slug هر رکورد اجرا می‌کند. ابزارهای ناشناخته در دسترس نخواهند بود.</p>
           <label className="block space-y-2 text-xs text-slate-300">وضعیت انتشار<select value={status} onChange={(e) => setStatus(e.target.value as ToolInput["status"])} className={fieldClass}><option value="draft">پیش‌نویس</option><option value="published">منتشرشده</option></select></label>
           <label className="block space-y-2 text-xs text-slate-300">ترتیب نمایش<input type="number" min={0} value={sortOrder} onChange={(e) => setSortOrder(Number(e.target.value))} className={fieldClass} /></label>
         </aside>
