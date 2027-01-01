@@ -18,6 +18,7 @@ const toolOptions = [
   ["color-contrast-checker", "Color Contrast Checker"],
   ["css-clamp-generator", "CSS Clamp Generator"],
   ["developer-utilities", "Developer Utilities (Extended)"],
+  ["database-tool", "Database Code Tool"],
 ] as const;
 
 export default function ToolForm({ initialData }: { initialData?: DeveloperTool | null }) {
