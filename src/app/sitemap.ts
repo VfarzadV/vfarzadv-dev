@@ -1,12 +1,11 @@
 import type { MetadataRoute } from "next";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { DEVELOPER_TOOLS } from "@/lib/tools-registry";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dev.vfarzadv.ir";
   const supabase = await createServerSupabaseClient();
 
-  const [articlesRes, componentsRes, roadmapsRes] = await Promise.all([
+  const [articlesRes, componentsRes, roadmapsRes, toolsRes] = await Promise.all([
     supabase
       .from("articles")
       .select("slug, updated_at")
@@ -17,6 +16,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .eq("status", "published"),
     supabase
       .from("roadmaps")
+      .select("slug, updated_at")
+      .eq("status", "published"),
+    supabase
+      .from("tools")
       .select("slug, updated_at")
       .eq("status", "published"),
   ]);
@@ -36,9 +39,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/refund`, lastModified: new Date(), priority: 0.4 },
   ];
 
-  const toolRoutes: MetadataRoute.Sitemap = DEVELOPER_TOOLS.map((tool) => ({
+  const toolRoutes: MetadataRoute.Sitemap = (toolsRes.data ?? []).map((tool) => ({
     url: `${baseUrl}/tools/${tool.slug}`,
-    lastModified: new Date(),
+    lastModified: tool.updated_at ? new Date(tool.updated_at) : new Date(),
     priority: 0.8,
   }));
 
