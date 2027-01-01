@@ -33,12 +33,13 @@ export default async function ToolDetailPage({ params }: { params: Promise<{ slu
   if (!tool || (tool.tool_key !== "developer-utilities" && tool.tool_key !== "database-tool" && !getToolBySlug(tool.tool_key))) notFound();
 
   const supabase = await createServerSupabaseClient();
-  const [{ data: { user } }, { data: favorite }] = await Promise.all([
-    supabase.auth.getUser(),
-    supabase.from("favorites").select("id").eq("item_type", "tool").eq("item_slug", tool.slug).maybeSingle(),
-  ]);
+  const { data: { user } } = await supabase.auth.getUser();
+  const { data: favorite } = user
+    ? await supabase.from("favorites").select("id").eq("user_id", user.id).eq("item_type", "tool").eq("item_slug", tool.slug).maybeSingle()
+    : { data: null };
 
-  const { data: publishedVersion } = tool.id.includes("-")
+  const isDatabaseTool = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(tool.id);
+  const { data: publishedVersion } = isDatabaseTool
     ? await supabase.from("tool_versions").select("*").eq("tool_id", tool.id).eq("status", "published").order("version", { ascending: false }).limit(1).maybeSingle()
     : { data: null };
 
