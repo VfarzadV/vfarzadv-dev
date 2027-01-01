@@ -88,7 +88,7 @@ export default async function HomePage() {
       .select("id, title, slug, description, version")
       .eq("status", "published")
       .order("created_at", { ascending: false })
-      .limit(3),
+      .limit(6),
 
     supabase
       .from("projects")
@@ -540,11 +540,11 @@ export default async function HomePage() {
         </section>
       )}
 
-      <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+      <div className="space-y-16">
         {/* UI Components Section */}
         <section
           id="section-components"
-          className="scroll-mt-24 lg:col-span-2 space-y-5"
+          className="scroll-mt-24 space-y-5"
         >
           <div className="flex items-center justify-between">
             <h2 className="text-lg font-bold text-white">کامپوننت‌های UI</h2>
@@ -558,7 +558,7 @@ export default async function HomePage() {
           </div>
 
           {components.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {components.map((item) => (
                 <MotionCard key={item.id} className="h-full">
                   <Link
@@ -616,7 +616,7 @@ export default async function HomePage() {
           </div>
 
           {changelogs.length > 0 ? (
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {changelogs.map((log) => {
                 const typeMeta: Record<
                   string,
