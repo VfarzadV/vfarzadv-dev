@@ -126,7 +126,26 @@ function runTool(slug: string, input: string): string {
       const keys = header.split(",").map((x) => x.trim());
       return JSON.stringify(lines.map((line) => Object.fromEntries(line.split(",").map((v, i) => [keys[i], v.trim()]))), null, 2);
     }
-    case "json-diff-checker": return "JSON معتبر است. برای مقایسه، نسخه دوم را بعد از خط جداکننده --- وارد کن.\n\n" + JSON.stringify(parsed(), null, 2);
+    case "json-diff-checker": {
+      const [left, right] = input.split(/\r?\n---\r?\n/);
+      if (!right) throw new Error("دو JSON را با یک خط --- از هم جدا کن.");
+      const a = JSON.parse(left);
+      const b = JSON.parse(right);
+      const changes: string[] = [];
+      const compare = (x: unknown, y: unknown, path = "$") => {
+        if (JSON.stringify(x) === JSON.stringify(y)) return;
+        if (x && y && typeof x === "object" && typeof y === "object" && !Array.isArray(x) && !Array.isArray(y)) {
+          const keys = new Set([...Object.keys(x), ...Object.keys(y)]);
+          keys.forEach((key) => compare((x as Record<string, unknown>)[key], (y as Record<string, unknown>)[key], path + "." + key));
+          return;
+        }
+        if (x === undefined) changes.push("+ " + path + ": " + JSON.stringify(y));
+        else if (y === undefined) changes.push("- " + path + ": " + JSON.stringify(x));
+        else changes.push("~ " + path + ": " + JSON.stringify(x) + " → " + JSON.stringify(y));
+      };
+      compare(a, b);
+      return changes.length ? changes.join("\n") : "دو ساختار JSON یکسان هستند.";
+    }
     case "json-schema-generator": {
       const value = parsed();
       const typeOf = (v: unknown): string => v === null ? "null" : Array.isArray(v) ? "array" : typeof v;
