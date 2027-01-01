@@ -26,6 +26,10 @@ const toolSchema = z.object({
   ]),
   status: z.enum(["draft", "published"]),
   sort_order: z.number().int().min(0),
+  html_code: z.string().max(200000).optional(),
+  css_code: z.string().max(200000).optional(),
+  js_code: z.string().max(300000).optional(),
+  changelog: z.string().max(1000).optional(),
 });
 
 const toolVersionSchema = z.object({
@@ -62,10 +66,38 @@ export async function createTool(input: ToolInput): Promise<{ error: string | nu
   const parsed = parseTool(input);
   if (!parsed.success) return { error: "اطلاعات ابزار معتبر یا کامل نیست." };
 
-  const { error } = await auth.supabase.from("tools").insert(parsed.data);
-  if (error) return { error: error.code === "23505" ? "این اسلاگ قبلاً ثبت شده است." : "ثبت ابزار انجام نشد." };
+  const { html_code, css_code, js_code, changelog, ...toolData } = parsed.data;
+  if (!html_code?.trim() || !css_code?.trim() || !js_code?.trim()) {
+    return { error: "کد HTML، CSS و JavaScript ابزار را وارد کن." };
+  }
 
-  revalidateTools(parsed.data.slug);
+  const { data: tool, error } = await auth.supabase
+    .from("tools")
+    .insert({ ...toolData, tool_key: "database-tool" })
+    .select("id, slug")
+    .single();
+
+  if (error || !tool) {
+    return { error: error?.code === "23505" ? "این اسلاگ قبلاً ثبت شده است." : "ثبت ابزار انجام نشد." };
+  }
+
+  const { error: versionError } = await auth.supabase.from("tool_versions").insert({
+    tool_id: tool.id,
+    version: 1,
+    html_code,
+    css_code,
+    js_code,
+    changelog: changelog ?? "نسخه اولیه",
+    status: toolData.status,
+    created_by: auth.user.id,
+  });
+
+  if (versionError) {
+    await auth.supabase.from("tools").delete().eq("id", tool.id);
+    return { error: "ابزار ثبت شد اما ذخیره کد ناموفق بود؛ عملیات بازگردانی شد." };
+  }
+
+  revalidateTools(tool.slug);
   redirect("/admin/tools");
 }
 
