@@ -16,7 +16,7 @@ const examples: Record<string, string> = {
   "json-diff-checker": '{"name":"Farzad","version":1}',
   "json-schema-generator": '{"id":1,"name":"Farzad","active":true}',
   "xml-to-json": '<user><name>Farzad</name><active>true</active></user>',
-  "regex-tester": '/[\\w.+-]+@[\\w-]+\\.[\\w.-]+/g\\nContact: hello@example.com and team@vfarzadv.ir',
+  "regex-tester": '/[\\w.+-]+@[\\w-]+\\.[\\w.-]+/g\nContact: hello@example.com and team@vfarzadv.ir',
   "regex-generator": 'Find email addresses',
   "uuid-generator": '5',
   "javascript-formatter": 'const user={name:"Farzad",active:true};console.log(user);',
