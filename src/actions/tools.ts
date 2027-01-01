@@ -22,9 +22,18 @@ const toolSchema = z.object({
     "color-contrast-checker",
     "css-clamp-generator",
     "developer-utilities",
+    "database-tool",
   ]),
   status: z.enum(["draft", "published"]),
   sort_order: z.number().int().min(0),
+});
+
+const toolVersionSchema = z.object({
+  toolId: z.string().uuid(),
+  htmlCode: z.string().max(200000),
+  cssCode: z.string().max(200000),
+  jsCode: z.string().max(300000),
+  changelog: z.string().max(1000).default(""),
 });
 
 export type ToolInput = z.infer<typeof toolSchema>;
@@ -54,9 +63,7 @@ export async function createTool(input: ToolInput): Promise<{ error: string | nu
   if (!parsed.success) return { error: "اطلاعات ابزار معتبر یا کامل نیست." };
 
   const { error } = await auth.supabase.from("tools").insert(parsed.data);
-  if (error) {
-    return { error: error.code === "23505" ? "این اسلاگ قبلاً ثبت شده است." : "ثبت ابزار انجام نشد." };
-  }
+  if (error) return { error: error.code === "23505" ? "این اسلاگ قبلاً ثبت شده است." : "ثبت ابزار انجام نشد." };
 
   revalidateTools(parsed.data.slug);
   redirect("/admin/tools");
@@ -71,9 +78,7 @@ export async function updateTool(id: string, input: ToolInput): Promise<{ error:
 
   const { data: existing } = await auth.supabase.from("tools").select("slug").eq("id", id).single();
   const { error } = await auth.supabase.from("tools").update(parsed.data).eq("id", id);
-  if (error) {
-    return { error: error.code === "23505" ? "این اسلاگ قبلاً ثبت شده است." : "ویرایش ابزار انجام نشد." };
-  }
+  if (error) return { error: error.code === "23505" ? "این اسلاگ قبلاً ثبت شده است." : "ویرایش ابزار انجام نشد." };
 
   revalidateTools(existing?.slug);
   revalidateTools(parsed.data.slug);
@@ -87,5 +92,60 @@ export async function deleteTool(id: string): Promise<{ error: string | null }> 
   const { error } = await auth.supabase.from("tools").delete().eq("id", id);
   if (error) return { error: "حذف ابزار انجام نشد." };
   revalidateTools(existing?.slug);
+  return { error: null };
+}
+
+export async function createToolVersion(input: {
+  toolId: string;
+  htmlCode: string;
+  cssCode: string;
+  jsCode: string;
+  changelog?: string;
+}): Promise<{ error: string | null; versionId?: string; version?: number }> {
+  const auth = await verifyAdminAction();
+  if (!auth.authorized) return { error: "دسترسی غیرمجاز است." };
+  const parsed = toolVersionSchema.safeParse(input);
+  if (!parsed.success) return { error: "کد ابزار معتبر نیست یا حجم آن بیش از حد مجاز است." };
+
+  const { data: tool } = await auth.supabase.from("tools").select("id, slug").eq("id", parsed.data.toolId).maybeSingle();
+  if (!tool) return { error: "ابزار پیدا نشد." };
+
+  const { data: latest } = await auth.supabase.from("tool_versions").select("version").eq("tool_id", tool.id).order("version", { ascending: false }).limit(1).maybeSingle();
+  const nextVersion = (latest?.version ?? 0) + 1;
+
+  const { data, error } = await auth.supabase
+    .from("tool_versions")
+    .insert({
+      tool_id: tool.id,
+      version: nextVersion,
+      html_code: parsed.data.htmlCode,
+      css_code: parsed.data.cssCode,
+      js_code: parsed.data.jsCode,
+      changelog: parsed.data.changelog,
+      status: "draft",
+      created_by: auth.user.id,
+    })
+    .select("id")
+    .single();
+
+  if (error || !data) return { error: "ذخیره نسخه ابزار انجام نشد." };
+  revalidateTools(tool.slug);
+  revalidatePath(`/admin/tools/${tool.id}/code`);
+  return { error: null, versionId: data.id, version: nextVersion };
+}
+
+export async function publishToolVersion(versionId: string): Promise<{ error: string | null }> {
+  const auth = await verifyAdminAction();
+  if (!auth.authorized) return { error: "دسترسی غیرمجاز است." };
+
+  const { data: version } = await auth.supabase.from("tool_versions").select("id, tool_id").eq("id", versionId).maybeSingle();
+  if (!version) return { error: "نسخه موردنظر پیدا نشد." };
+
+  const { data: tool } = await auth.supabase.from("tools").select("slug").eq("id", version.tool_id).maybeSingle();
+  const { error } = await auth.supabase.from("tool_versions").update({ status: "published" }).eq("id", versionId);
+  if (error) return { error: "انتشار نسخه انجام نشد." };
+
+  revalidateTools(tool?.slug);
+  revalidatePath(`/admin/tools/${version.tool_id}/code`);
   return { error: null };
 }
