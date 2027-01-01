@@ -184,8 +184,19 @@ export async function publishToolVersion(versionId: string): Promise<{ error: st
   if (!version) return { error: "نسخه موردنظر پیدا نشد." };
 
   const { data: tool } = await auth.supabase.from("tools").select("slug").eq("id", version.tool_id).maybeSingle();
-  const { error } = await auth.supabase.from("tool_versions").update({ status: "published" }).eq("id", versionId);
-  if (error) return { error: "انتشار نسخه انجام نشد." };
+  const { error: versionError } = await auth.supabase
+    .from("tool_versions")
+    .update({ status: "published" })
+    .eq("id", versionId);
+
+  if (versionError) return { error: "انتشار نسخه انجام نشد." };
+
+  const { error: toolError } = await auth.supabase
+    .from("tools")
+    .update({ status: "published" })
+    .eq("id", version.tool_id);
+
+  if (toolError) return { error: "نسخه منتشر شد اما فعال‌سازی ابزار انجام نشد." };
 
   revalidateTools(tool?.slug);
   revalidatePath(`/admin/tools/${version.tool_id}/code`);
