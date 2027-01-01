@@ -101,7 +101,7 @@ export default async function HomePage() {
 
     supabase
       .from("changelogs")
-      .select("id, version, title, change_type, released_at")
+      .select("id, version, title, description, change_type, released_at")
       .order("released_at", { ascending: false })
       .limit(4),
 
@@ -137,14 +137,18 @@ export default async function HomePage() {
     data: { user },
   } = await supabase.auth.getUser();
 
-  const { data: projectFavorites } = user && featuredProjects.length > 0
-    ? await supabase
-        .from("favorites")
-        .select("item_slug")
-        .eq("user_id", user.id)
-        .eq("item_type", "project")
-        .in("item_slug", featuredProjects.map((project) => project.slug))
-    : { data: [] };
+  const { data: projectFavorites } =
+    user && featuredProjects.length > 0
+      ? await supabase
+          .from("favorites")
+          .select("item_slug")
+          .eq("user_id", user.id)
+          .eq("item_type", "project")
+          .in(
+            "item_slug",
+            featuredProjects.map((project) => project.slug),
+          )
+      : { data: [] };
 
   const favoriteProjectSlugs = new Set(
     (projectFavorites ?? []).map((favorite) => favorite.item_slug),
@@ -583,47 +587,131 @@ export default async function HomePage() {
           )}
         </section>
 
-        {/* Changelog Section */}
-        <section id="section-changelog" className="scroll-mt-24 space-y-5">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <History className="w-4 h-4 text-sky-400" />
-              <h2 className="text-lg font-bold text-white">آخرین تغییرات</h2>
+        {/* What's New Section */}
+        <section id="section-changelog" className="scroll-mt-24 space-y-6">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div className="space-y-2">
+              <div className="flex items-center gap-2 text-xs text-sky-400">
+                <Sparkles className="h-4 w-4" />
+                <span dir="ltr">WHAT&apos;S NEW</span>
+              </div>
+
+              <h2 className="text-xl font-bold text-white">
+                تازه‌های VFarzadV Dev
+              </h2>
+
+              <p className="text-xs leading-6 text-slate-400">
+                آخرین قابلیت‌ها، بهبودها و تغییرات منتشرشده در پلتفرم
+              </p>
             </div>
+
             <Link
               href="/changelog"
-              className="text-xs text-sky-400 hover:underline"
+              className="inline-flex shrink-0 items-center gap-2 text-xs text-sky-400 transition hover:text-sky-300"
             >
-              همه نسخه‌ها
+              مشاهده تاریخچه کامل
+              <ArrowLeft className="h-4 w-4" />
             </Link>
           </div>
 
-          <div className="rounded-2xl bg-slate-900 border border-slate-800 p-5 space-y-4">
-            {changelogs.length > 0 ? (
-              changelogs.map((log) => (
-                <div
-                  key={log.id}
-                  className="border-b last:border-none border-slate-800 pb-3 last:pb-0"
-                >
-                  <div className="flex items-center gap-2">
-                    <span
-                      dir="ltr"
-                      className="text-[11px] font-mono px-2 py-0.5 rounded bg-sky-400/10 text-sky-300"
-                    >
-                      {log.version}
-                    </span>
-                    <span className="text-xs font-medium text-slate-200 truncate">
-                      {log.title}
-                    </span>
-                  </div>
-                </div>
-              ))
-            ) : (
-              <p className="text-xs text-slate-500">
-                هنوز تغییری در Changelog ثبت نشده است.
+          {changelogs.length > 0 ? (
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {changelogs.map((log) => {
+                const typeMeta: Record<
+                  string,
+                  { label: string; className: string }
+                > = {
+                  feature: {
+                    label: "قابلیت جدید",
+                    className: "border-sky-400/20 bg-sky-400/10 text-sky-300",
+                  },
+                  improvement: {
+                    label: "بهبود",
+                    className:
+                      "border-indigo-400/20 bg-indigo-400/10 text-indigo-300",
+                  },
+                  fix: {
+                    label: "رفع باگ",
+                    className:
+                      "border-amber-400/20 bg-amber-400/10 text-amber-300",
+                  },
+                  content: {
+                    label: "محتوا",
+                    className:
+                      "border-emerald-400/20 bg-emerald-400/10 text-emerald-300",
+                  },
+                };
+
+                const meta = typeMeta[log.change_type] ?? typeMeta.feature;
+
+                const date = new Date(log.released_at).toLocaleDateString(
+                  "fa-IR",
+                  {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric",
+                  },
+                );
+
+                return (
+                  <MotionCard key={log.id} className="h-full">
+                    <article className="iso-surface group flex h-full flex-col rounded-2xl p-5 transition duration-300 hover:border-sky-400/20">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <span
+                          className={`rounded-full border px-3 py-1 text-[10px] ${meta.className}`}
+                        >
+                          {meta.label}
+                        </span>
+
+                        <span
+                          dir="ltr"
+                          className="rounded-lg border border-white/[0.07] bg-slate-950/60 px-2.5 py-1 font-mono text-[10px] text-slate-400"
+                        >
+                          v{log.version}
+                        </span>
+                      </div>
+
+                      <div className="mt-5 flex-1 space-y-3">
+                        <h3 className="text-sm font-bold text-white transition-colors group-hover:text-sky-300">
+                          {log.title}
+                        </h3>
+
+                        <p className="line-clamp-3 text-xs leading-7 text-slate-400">
+                          {log.description}
+                        </p>
+                      </div>
+
+                      <div className="mt-5 flex items-center justify-between border-t border-white/[0.06] pt-4">
+                        <span className="text-[10px] text-slate-500">
+                          {date}
+                        </span>
+
+                        <Link
+                          href="/changelog"
+                          className="inline-flex items-center gap-1 text-[11px] text-sky-400 transition hover:text-sky-300"
+                        >
+                          جزئیات بیشتر
+                          <ArrowLeft className="h-3.5 w-3.5" />
+                        </Link>
+                      </div>
+                    </article>
+                  </MotionCard>
+                );
+              })}
+            </div>
+          ) : (
+            <div className="iso-surface rounded-2xl border border-white/[0.06] p-8 text-center">
+              <History className="mx-auto h-8 w-8 text-slate-600" />
+
+              <p className="mt-3 text-sm text-slate-300">
+                هنوز تغییر جدیدی منتشر نشده است.
               </p>
-            )}
-          </div>
+
+              <p className="mt-2 text-xs text-slate-500">
+                تغییرات و قابلیت‌های جدید در این بخش نمایش داده می‌شوند.
+              </p>
+            </div>
+          )}
         </section>
       </div>
 
