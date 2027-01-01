@@ -12,9 +12,11 @@ const editorClass = "min-h-64 w-full resize-y rounded-xl border border-slate-800
 export default function ToolCodeEditor({
   tool,
   latestVersion,
+  versions,
 }: {
   tool: DeveloperTool;
   latestVersion: ToolVersion | null;
+  versions: ToolVersion[];
 }) {
   const [htmlCode, setHtmlCode] = useState(latestVersion?.html_code ?? '<main><h1>Hello VFarzadV</h1><p>Start building your tool.</p></main>');
   const [cssCode, setCssCode] = useState(latestVersion?.css_code ?? 'body { margin: 0; padding: 32px; font-family: sans-serif; color: #0f172a; }\nmain { max-width: 720px; margin: auto; }');
@@ -68,6 +70,30 @@ export default function ToolCodeEditor({
       </div>
 
       {message && <p className="rounded-xl border border-sky-400/20 bg-sky-400/5 px-4 py-3 text-sm text-sky-200">{message}</p>}
+
+      <section className="rounded-2xl border border-white/[0.06] bg-slate-900/70 p-5">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <h2 className="text-sm font-bold text-white">تاریخچه نسخه‌ها</h2>
+          <span className="text-[10px] text-slate-500">{versions.length} نسخه</span>
+        </div>
+        {versions.length ? <div className="flex flex-wrap gap-2">{versions.map((version) => (
+          <button
+            key={version.id}
+            type="button"
+            onClick={() => {
+              setHtmlCode(version.html_code);
+              setCssCode(version.css_code);
+              setJsCode(version.js_code);
+              setSavedVersionId(version.id);
+              setChangelog(version.changelog);
+              setMessage(`نسخه ${version.version} برای مشاهده و ویرایش بارگذاری شد.`);
+            }}
+            className={`rounded-xl border px-3 py-2 text-xs transition-colors ${savedVersionId === version.id ? "border-sky-400/40 bg-sky-400/10 text-sky-200" : "border-slate-700 bg-slate-950 text-slate-400 hover:text-white"}`}
+          >
+            v{version.version} · {version.status === "published" ? "منتشرشده" : "پیش‌نویس"}
+          </button>
+        ))}</div> : <p className="text-xs text-slate-500">هنوز نسخه‌ای ذخیره نشده است.</p>}
+      </section>
 
       <div className="grid gap-5">
         <section className="rounded-2xl border border-white/[0.06] bg-slate-900/70 p-5">
