@@ -7,6 +7,7 @@ import { useState } from "react";
 import {
   LayoutDashboard,
   FileText,
+  Route,
   Component,
   FolderKanban,
   History,
@@ -23,6 +24,7 @@ import {
 const navItems = [
   { href: "/admin/dashboard", label: "داشبورد", icon: LayoutDashboard },
   { href: "/admin/articles", label: "مقالات ژورنال", icon: FileText },
+  { href: "/admin/roadmaps", label: "نقشه راه‌ها", icon: Route },
   { href: "/admin/components", label: "کامپوننت‌ها", icon: Component },
   { href: "/admin/projects", label: "پروژه‌ها", icon: FolderKanban },
   { href: "/admin/changelog", label: "تغییرات", icon: History },
