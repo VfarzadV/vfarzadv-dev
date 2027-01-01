@@ -9,6 +9,9 @@ import {
   Sparkles,
   History,
   Clock,
+  ExternalLink,
+  FolderGit2,
+  Star,
 } from "lucide-react";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import JsonLd from "@/components/seo/JsonLd";
@@ -17,6 +20,7 @@ import MotionReveal from "@/components/motion/MotionReveal";
 import SectionNavigation from "@/components/layout/SectionNavigation";
 import type { FavoriteSectionId } from "@/actions/favorite-sections";
 import PlatformStatistics from "@/components/home/PlatformStatistics";
+import FavoriteToggle from "@/components/favorites/FavoriteToggle";
 import { DEVELOPER_TOOLS } from "@/lib/tools-registry";
 
 export const metadata: Metadata = {
@@ -63,6 +67,7 @@ export default async function HomePage() {
   const [
     articlesRes,
     componentsRes,
+    featuredProjectsRes,
     changelogsRes,
     articlesCountRes,
     componentsCountRes,
@@ -80,6 +85,16 @@ export default async function HomePage() {
       .select("id, title, slug, description, version")
       .eq("status", "published")
       .order("created_at", { ascending: false })
+      .limit(3),
+
+    supabase
+      .from("projects")
+      .select(
+        "id, title, slug, description, cover_image, tech_stack, github_url, demo_url",
+      )
+      .eq("status", "published")
+      .eq("featured", true)
+      .order("sort_order", { ascending: true })
       .limit(3),
 
     supabase
@@ -106,6 +121,7 @@ export default async function HomePage() {
 
   const articles = articlesRes.data ?? [];
   const components = componentsRes.data ?? [];
+  const featuredProjects = featuredProjectsRes.data ?? [];
   const changelogs = changelogsRes.data ?? [];
 
   const platformStatistics = {
@@ -118,6 +134,19 @@ export default async function HomePage() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
+
+  const { data: projectFavorites } = user && featuredProjects.length > 0
+    ? await supabase
+        .from("favorites")
+        .select("item_slug")
+        .eq("user_id", user.id)
+        .eq("item_type", "project")
+        .in("item_slug", featuredProjects.map((project) => project.slug))
+    : { data: [] };
+
+  const favoriteProjectSlugs = new Set(
+    (projectFavorites ?? []).map((favorite) => favorite.item_slug),
+  );
 
   let favoriteSectionIds: FavoriteSectionId[] = [];
 
@@ -396,6 +425,113 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {/* Featured Projects Section */}
+      {featuredProjects.length > 0 && (
+        <section className="mb-16 space-y-6">
+          <div className="flex items-center justify-between">
+            <div>
+              <h2 className="text-xl font-bold text-white">پروژه‌های منتخب</h2>
+              <p className="mt-1 text-xs text-slate-400">
+                نمونه‌کارها و تجربه‌های عملی توسعه وب
+              </p>
+            </div>
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-1.5 text-xs text-sky-400 hover:underline"
+            >
+              <span>مشاهده همه پروژه‌ها</span>
+              <ArrowLeft className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {featuredProjects.map((project) => (
+              <MotionCard key={project.id} className="h-full">
+                <article className="iso-surface flex h-full flex-col overflow-hidden rounded-2xl">
+                  {project.cover_image && (
+                    <div className="relative aspect-video overflow-hidden border-b border-slate-800 bg-slate-950">
+                      <Image
+                        src={project.cover_image}
+                        alt={project.title}
+                        fill
+                        unoptimized
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover transition-transform duration-500 hover:scale-105"
+                      />
+                    </div>
+                  )}
+
+                  <div className="flex flex-1 flex-col p-5">
+                    <div className="mb-3 flex items-start justify-between gap-3">
+                      <h3 className="text-base font-bold text-white">
+                        {project.title}
+                      </h3>
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-amber-400/20 bg-amber-400/10 px-2 py-1 text-[10px] text-amber-300">
+                        <Star className="h-3 w-3" />
+                        منتخب
+                      </span>
+                    </div>
+
+                    <p className="line-clamp-3 text-xs leading-6 text-slate-400">
+                      {project.description}
+                    </p>
+
+                    {project.tech_stack && project.tech_stack.length > 0 && (
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {project.tech_stack.slice(0, 5).map((tech: string) => (
+                          <span
+                            key={tech}
+                            dir="ltr"
+                            className="rounded-lg border border-sky-400/20 bg-sky-400/10 px-2 py-1 font-mono text-[10px] text-sky-300"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-4 mt-5">
+                      <div className="flex flex-wrap items-center gap-3 text-xs">
+                        {project.demo_url && (
+                          <a
+                            href={project.demo_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 text-sky-400 hover:underline"
+                          >
+                            دمو
+                            <ExternalLink className="h-3 w-3" />
+                          </a>
+                        )}
+                        {project.github_url && (
+                          <a
+                            href={project.github_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 text-slate-300 transition-colors hover:text-white"
+                          >
+                            <FolderGit2 className="h-3.5 w-3.5 text-indigo-400" />
+                            GitHub
+                          </a>
+                        )}
+                      </div>
+
+                      <FavoriteToggle
+                        key={`${project.slug}-${favoriteProjectSlugs.has(project.slug)}`}
+                        itemType="project"
+                        slug={project.slug}
+                        initialSaved={favoriteProjectSlugs.has(project.slug)}
+                        compact
+                      />
+                    </div>
+                  </div>
+                </article>
+              </MotionCard>
+            ))}
+          </div>
+        </section>
+      )}
 
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
         {/* UI Components Section */}
