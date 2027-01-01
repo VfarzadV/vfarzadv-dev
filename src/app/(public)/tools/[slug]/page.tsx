@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ToolDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const tool = await loadTool(slug);
-  if (!tool || !getToolBySlug(tool.tool_key)) notFound();
+  if (!tool || (tool.tool_key !== "developer-utilities" && !getToolBySlug(tool.tool_key))) notFound();
 
   const supabase = await createServerSupabaseClient();
   const { data: { user } } = await supabase.auth.getUser();
@@ -49,7 +49,7 @@ export default async function ToolDetailPage({ params }: { params: Promise<{ slu
         </div>
         <div className="relative mt-4 h-48 lg:mt-0 lg:h-full"><Image src="/3d-img/3d-img6.png" alt="فضای ایزومتریک ابزارهای نرم‌افزاری" fill sizes="(max-width: 1024px) 80vw, 38vw" className="iso-art object-contain" /></div>
       </div>
-      <ToolWorkspace slug={tool.tool_key} />
+      <ToolWorkspace slug={tool.tool_key} toolSlug={tool.slug} />
       <FavoriteToggle key={`${tool.slug}-${Boolean(favorite)}`} itemType="tool" slug={tool.slug} initialSaved={Boolean(favorite)} />
     </div>
   );
