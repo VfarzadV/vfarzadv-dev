@@ -13,8 +13,14 @@ export default async function ToolCodePage({ params }: { params: Promise<{ id: s
     .from("tool_versions")
     .select("*")
     .eq("tool_id", id)
-    .order("version", { ascending: false })
-    .limit(1);
+    .order("version", { ascending: false });
 
-  return <ToolCodeEditor tool={tool as DeveloperTool} latestVersion={(versions?.[0] as ToolVersion | undefined) ?? null} />;
+  const versionList = (versions ?? []) as ToolVersion[];
+  return (
+    <ToolCodeEditor
+      tool={tool as DeveloperTool}
+      latestVersion={versionList[0] ?? null}
+      versions={versionList}
+    />
+  );
 }
