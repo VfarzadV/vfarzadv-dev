@@ -24,6 +24,7 @@ import FavoriteToggle from "@/components/favorites/FavoriteToggle";
 import { DEVELOPER_TOOLS } from "@/lib/tools-registry";
 import StickyShowcase from "@/components/home/StickyShowcase";
 import DeveloperToolkit from "@/components/home/DeveloperToolkit";
+import DevelopmentRoadmap from "@/components/home/DevelopmentRoadmap";
 
 export const metadata: Metadata = {
   title: "ژورنال، ابزارها و کتابخانه کامپوننت‌های فرانت‌اند",
@@ -714,7 +715,7 @@ export default async function HomePage() {
           )}
         </section>
       </div>
-
+      <DevelopmentRoadmap />
       <StickyShowcase />
       <DeveloperToolkit />
 
