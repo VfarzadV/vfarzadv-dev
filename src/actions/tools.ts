@@ -108,7 +108,16 @@ export async function updateTool(id: string, input: ToolInput): Promise<{ error:
   const parsed = parseTool(input);
   if (!parsed.success) return { error: "اطلاعات ابزار معتبر یا کامل نیست." };
 
-  const { html_code, css_code, js_code, changelog, ...toolData } = parsed.data;
+  const toolData = {
+    title: parsed.data.title,
+    slug: parsed.data.slug,
+    subtitle: parsed.data.subtitle,
+    description: parsed.data.description,
+    badge: parsed.data.badge,
+    tool_key: parsed.data.tool_key,
+    status: parsed.data.status,
+    sort_order: parsed.data.sort_order,
+  };
   const { data: existing } = await auth.supabase.from("tools").select("slug").eq("id", id).single();
   const { error } = await auth.supabase.from("tools").update(toolData).eq("id", id);
   if (error) return { error: error.code === "23505" ? "این اسلاگ قبلاً ثبت شده است." : "ویرایش ابزار انجام نشد." };
