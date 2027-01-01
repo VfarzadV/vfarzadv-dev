@@ -32,12 +32,9 @@ export default function ToolForm({ initialData }: { initialData?: DeveloperTool 
     startTransition(async () => {
       const payload: ToolInput = {
         title, slug, subtitle, description, badge,
-        tool_key: "database-tool",
+        tool_key: initialData?.tool_key ?? "database-tool",
         status, sort_order: sortOrder,
-        html_code: htmlCode,
-        css_code: cssCode,
-        js_code: jsCode,
-        changelog,
+        ...(initialData ? {} : { html_code: htmlCode, css_code: cssCode, js_code: jsCode, changelog }),
       };
       const result = initialData
         ? await updateTool(initialData.id, payload)
@@ -68,7 +65,7 @@ export default function ToolForm({ initialData }: { initialData?: DeveloperTool 
         </div>
       </section>
 
-      <section className="space-y-5 rounded-2xl border border-white/[0.06] bg-slate-900/70 p-5">
+      {!initialData && <section className="space-y-5 rounded-2xl border border-white/[0.06] bg-slate-900/70 p-5">
         <div className="flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-sm font-bold text-white">ماژول اجرایی ابزار</h2><p className="mt-1 text-xs text-slate-500">کدهای این ابزار مستقل از سایر ابزارها ذخیره می‌شوند.</p></div><button type="button" onClick={() => setPreview((value) => !value)} className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-700 px-3 text-xs text-slate-200"><Eye className="h-4 w-4" />{preview ? "بستن پیش‌نمایش" : "نمایش پیش‌نمایش"}</button></div>
         <div className="grid gap-4">
           <label className="space-y-2 text-xs text-slate-300"><span className="font-bold text-white">HTML</span><textarea required spellCheck={false} dir="ltr" value={htmlCode} onChange={(event) => setHtmlCode(event.target.value)} className={codeClass} /></label>
@@ -77,7 +74,7 @@ export default function ToolForm({ initialData }: { initialData?: DeveloperTool 
           <label className="space-y-2 text-xs text-slate-300">یادداشت نسخه<textarea rows={2} value={changelog} onChange={(event) => setChangelog(event.target.value)} className={fieldClass} /></label>
         </div>
         {preview && <div className="space-y-2"><h3 className="text-xs font-bold text-white">پیش‌نمایش زنده</h3><DatabaseToolRuntime title={title || "پیش‌نمایش ابزار"} htmlCode={htmlCode} cssCode={cssCode} jsCode={jsCode} /></div>}
-      </section>
+      </section>}
 
       <aside className="grid gap-4 rounded-2xl border border-white/[0.06] bg-slate-900/70 p-5 sm:grid-cols-2">
         <label className="block space-y-2 text-xs text-slate-300">وضعیت انتشار<select value={status} onChange={(event) => setStatus(event.target.value as ToolInput["status"])} className={fieldClass}><option value="draft">پیش‌نویس</option><option value="published">منتشرشده</option></select></label>
