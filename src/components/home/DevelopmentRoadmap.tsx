@@ -55,17 +55,16 @@ export type RoadmapTrack = (typeof tracks)[number];
 
 export async function getRoadmap(slug: string) {
   const supabase = await createServerSupabaseClient();
-  const { data } = await supabase.from("roadmaps").select("*").eq("slug", slug).eq("status", "published").maybeSingle();
-  if (data) return data as Roadmap;
-  return tracks.find((track) => track.slug === slug);
+  const { data, error } = await supabase.from("roadmaps").select("*").eq("slug", slug).eq("status", "published").maybeSingle();
+  if (error) return tracks.find((track) => track.slug === slug);
+  return data as Roadmap | null;
 }
 
 export async function getRoadmaps() {
   const supabase = await createServerSupabaseClient();
-  const { data } = await supabase.from("roadmaps").select("*").eq("status", "published").order("sort_order", { ascending: true });
-  const saved = (data ?? []) as Roadmap[];
-  const savedSlugs = new Set(saved.map((item) => item.slug));
-  return [...saved, ...tracks.filter((track) => !savedSlugs.has(track.slug))];
+  const { data, error } = await supabase.from("roadmaps").select("*").eq("status", "published").order("sort_order", { ascending: true });
+  if (error) return tracks;
+  return (data ?? []) as Roadmap[];
 }
 
 export const roadmapDetails: Record<
