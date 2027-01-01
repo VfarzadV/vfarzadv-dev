@@ -148,7 +148,7 @@ export default async function DevelopmentRoadmap() {
           return (
             <MotionCard key={track.slug} className="h-full">
               <Link href={`/roadmaps/${track.slug}`} className="iso-surface group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.06] p-5 transition hover:-translate-y-1 hover:border-sky-400/25 sm:p-6">
-                <div className={`pointer-events-none absolute -left-10 -top-12 h-36 w-36 rounded-full blur-3xl ${track.color === "sky" ? "bg-sky-400/10" : track.color === "indigo" ? "bg-indigo-400/10" : "bg-violet-400/10"}`} />
+                <div className={`pointer-events-none absolute -left-10 -top-12 h-36 w-36 rounded-full blur-3xl ${track.slug === "backend" ? "bg-indigo-400/10" : track.slug === "mobile" ? "bg-violet-400/10" : "bg-sky-400/10"}`} />
                 <div className="relative flex items-center justify-between">
                   <div className="grid h-12 w-12 place-items-center rounded-xl border border-sky-400/15 bg-sky-400/[0.08] text-sky-300"><Icon className="h-5 w-5" /></div>
                   <span dir="ltr" className="font-mono text-[10px] tracking-widest text-slate-600">TRACK / 0{index + 1}</span>
