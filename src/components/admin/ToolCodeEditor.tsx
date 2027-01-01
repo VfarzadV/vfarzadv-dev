@@ -27,6 +27,7 @@ export default function ToolCodeEditor({
   const [preview, setPreview] = useState(false);
   const [savedVersionId, setSavedVersionId] = useState(latestVersion?.id ?? "");
   const [selectedVersionStatus, setSelectedVersionStatus] = useState(latestVersion?.status ?? "draft");
+  const [selectedVersionStatus, setSelectedVersionStatus] = useState(latestVersion?.status ?? "draft");
   const [message, setMessage] = useState("");
   const [pending, startTransition] = useTransition();
 
@@ -80,6 +81,7 @@ export default function ToolCodeEditor({
       </div>
 
       {(() => { const activeVersion = versions.filter((version) => version.status === "published").sort((a, b) => b.version - a.version)[0]; return activeVersion ? <p className="rounded-xl border border-emerald-400/20 bg-emerald-400/5 px-4 py-3 text-xs text-emerald-200">نسخه فعال فعلی: <span dir="ltr" className="font-bold">v{activeVersion.version}</span></p> : null; })()}
+      {(() => { const activeVersion = versions.filter((version) => version.status === "published").sort((a, b) => b.version - a.version)[0]; return activeVersion ? <p className="rounded-xl border border-emerald-400/20 bg-emerald-400/5 px-4 py-3 text-xs text-emerald-200">نسخه فعال فعلی: <span dir="ltr" className="font-bold">v{activeVersion.version}</span></p> : null; })()}
       {message && <p className="rounded-xl border border-sky-400/20 bg-sky-400/5 px-4 py-3 text-sm text-sky-200">{message}</p>}
       {!versions.length && <p className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-3 text-xs leading-6 text-amber-200">برای این ابزار هنوز کد اختصاصی در دیتابیس ذخیره نشده است. کدهای زیر قالب شروع هستند؛ قبل از انتشار، منطق واقعی ابزار را جایگزین کن. تا آن زمان نسخه فعلی ابزار در سایت بدون تغییر باقی می‌ماند.</p>}
 
@@ -115,7 +117,7 @@ export default function ToolCodeEditor({
         </section>
         <section className="rounded-2xl border border-white/[0.06] bg-slate-900/70 p-5">
           <div className="mb-3 flex items-center justify-between"><h2 className="text-sm font-bold text-white">CSS</h2><span className="text-[10px] text-slate-500">Styles</span></div>
-          <textarea spellCheck={false} dir="ltr" value={cssCode} onChange={(event) => { setCssCode(event.target.value); setSavedVersionId(""); }} className={editorClass} />
+          <textarea spellCheck={false} dir="ltr" value={cssCode} onChange={(event) => { setCssCode(event.target.value); setSavedVersionId(""); setSelectedVersionStatus("draft"); }} className={editorClass} />
         </section>
         <section className="rounded-2xl border border-white/[0.06] bg-slate-900/70 p-5">
           <div className="mb-3 flex items-center justify-between"><h2 className="text-sm font-bold text-white">JavaScript</h2><span className="text-[10px] text-slate-500">Logic</span></div>
