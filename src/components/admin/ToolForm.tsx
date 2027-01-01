@@ -32,7 +32,7 @@ export default function ToolForm({ initialData }: { initialData?: DeveloperTool 
     startTransition(async () => {
       const payload: ToolInput = {
         title, slug, subtitle, description, badge,
-        tool_key: initialData?.tool_key ?? "database-tool",
+        tool_key: initialData ? (initialData.tool_key as ToolInput["tool_key"]) : "database-tool",
         status, sort_order: sortOrder,
         ...(initialData ? {} : { html_code: htmlCode, css_code: cssCode, js_code: jsCode, changelog }),
       };
