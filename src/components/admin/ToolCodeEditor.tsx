@@ -3,7 +3,7 @@
 import { useState, useTransition } from "react";
 import Link from "next/link";
 import { ArrowRight, Eye, Save, Rocket } from "lucide-react";
-import { createToolVersion, publishToolVersion } from "@/actions/tools";
+import { createToolVersion, publishToolVersion, restoreToolVersion } from "@/actions/tools";
 import DatabaseToolRuntime from "@/components/tools/DatabaseToolRuntime";
 import type { DeveloperTool, ToolVersion } from "@/types/tool";
 
@@ -27,7 +27,6 @@ export default function ToolCodeEditor({
   const [preview, setPreview] = useState(false);
   const [savedVersionId, setSavedVersionId] = useState(latestVersion?.id ?? "");
   const [selectedVersionStatus, setSelectedVersionStatus] = useState(latestVersion?.status ?? "draft");
-  const [selectedVersionStatus, setSelectedVersionStatus] = useState(latestVersion?.status ?? "draft");
   const [message, setMessage] = useState("");
   const [pending, startTransition] = useTransition();
 
@@ -42,6 +41,27 @@ export default function ToolCodeEditor({
       setSavedVersionId(result.versionId);
       setSelectedVersionStatus("draft");
       setMessage(`نسخه ${result.version} با موفقیت به‌صورت پیش‌نویس ذخیره شد.`);
+    });
+  }
+
+  function restore(versionId: string) {
+    setMessage("");
+    startTransition(async () => {
+      const result = await restoreToolVersion(versionId);
+      if (result.error || !result.versionId) {
+        setMessage(result.error ?? "بازیابی نسخه انجام نشد.");
+        return;
+      }
+      const source = versions.find((version) => version.id === versionId);
+      if (source) {
+        setHtmlCode(source.html_code);
+        setCssCode(source.css_code);
+        setJsCode(source.js_code);
+        setChangelog(`بازیابی از نسخه ${source.version}`);
+      }
+      setSavedVersionId(result.versionId);
+      setSelectedVersionStatus("draft");
+      setMessage(`نسخه ${result.version} به‌عنوان پیش‌نویس جدید بازیابی شد. برای فعال‌سازی، آن را منتشر کن.`);
     });
   }
 
@@ -81,7 +101,6 @@ export default function ToolCodeEditor({
       </div>
 
       {(() => { const activeVersion = versions.filter((version) => version.status === "published").sort((a, b) => b.version - a.version)[0]; return activeVersion ? <p className="rounded-xl border border-emerald-400/20 bg-emerald-400/5 px-4 py-3 text-xs text-emerald-200">نسخه فعال فعلی: <span dir="ltr" className="font-bold">v{activeVersion.version}</span></p> : null; })()}
-      {(() => { const activeVersion = versions.filter((version) => version.status === "published").sort((a, b) => b.version - a.version)[0]; return activeVersion ? <p className="rounded-xl border border-emerald-400/20 bg-emerald-400/5 px-4 py-3 text-xs text-emerald-200">نسخه فعال فعلی: <span dir="ltr" className="font-bold">v{activeVersion.version}</span></p> : null; })()}
       {message && <p className="rounded-xl border border-sky-400/20 bg-sky-400/5 px-4 py-3 text-sm text-sky-200">{message}</p>}
       {!versions.length && <p className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-3 text-xs leading-6 text-amber-200">برای این ابزار هنوز کد اختصاصی در دیتابیس ذخیره نشده است. کدهای زیر قالب شروع هستند؛ قبل از انتشار، منطق واقعی ابزار را جایگزین کن. تا آن زمان نسخه فعلی ابزار در سایت بدون تغییر باقی می‌ماند.</p>}
 
@@ -91,8 +110,8 @@ export default function ToolCodeEditor({
           <span className="text-[10px] text-slate-500">{versions.length} نسخه</span>
         </div>
         {versions.length ? <div className="flex flex-wrap gap-2">{versions.map((version) => (
+          <div key={version.id} className="flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-950 p-1">
           <button
-            key={version.id}
             type="button"
             onClick={() => {
               setHtmlCode(version.html_code);
@@ -107,6 +126,8 @@ export default function ToolCodeEditor({
           >
             v{version.version} · {version.status === "published" ? "منتشرشده" : "پیش‌نویس"}
           </button>
+          <button type="button" disabled={pending} onClick={() => restore(version.id)} className="rounded-lg px-2 py-2 text-[10px] text-amber-300 hover:bg-amber-300/10 disabled:opacity-50">بازیابی</button>
+          </div>
         ))}</div> : <p className="text-xs text-slate-500">هنوز نسخه‌ای ذخیره نشده است.</p>}
       </section>
 
@@ -121,7 +142,7 @@ export default function ToolCodeEditor({
         </section>
         <section className="rounded-2xl border border-white/[0.06] bg-slate-900/70 p-5">
           <div className="mb-3 flex items-center justify-between"><h2 className="text-sm font-bold text-white">JavaScript</h2><span className="text-[10px] text-slate-500">Logic</span></div>
-          <textarea spellCheck={false} dir="ltr" value={jsCode} onChange={(event) => { setJsCode(event.target.value); setSavedVersionId(""); }} className={editorClass} />
+          <textarea spellCheck={false} dir="ltr" value={jsCode} onChange={(event) => { setJsCode(event.target.value); setSavedVersionId(""); setSelectedVersionStatus("draft"); }} className={editorClass} />
         </section>
       </div>
 
