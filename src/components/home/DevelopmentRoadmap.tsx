@@ -9,6 +9,8 @@ import {
   Terminal,
 } from "lucide-react";
 import MotionCard from "@/components/motion/MotionCard";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
+import type { Roadmap } from "@/types/roadmap";
 
 const tracks = [
   {
@@ -51,12 +53,19 @@ const tracks = [
 
 export type RoadmapTrack = (typeof tracks)[number];
 
-export function getRoadmap(slug: string) {
+export async function getRoadmap(slug: string) {
+  const supabase = await createServerSupabaseClient();
+  const { data } = await supabase.from("roadmaps").select("*").eq("slug", slug).eq("status", "published").maybeSingle();
+  if (data) return data as Roadmap;
   return tracks.find((track) => track.slug === slug);
 }
 
-export function getRoadmaps() {
-  return tracks;
+export async function getRoadmaps() {
+  const supabase = await createServerSupabaseClient();
+  const { data } = await supabase.from("roadmaps").select("*").eq("status", "published").order("sort_order", { ascending: true });
+  const saved = (data ?? []) as Roadmap[];
+  const savedSlugs = new Set(saved.map((item) => item.slug));
+  return [...saved, ...tracks.filter((track) => !savedSlugs.has(track.slug))];
 }
 
 export const roadmapDetails: Record<
@@ -118,7 +127,8 @@ export const roadmapDetails: Record<
   },
 };
 
-export default function DevelopmentRoadmap() {
+export default async function DevelopmentRoadmap() {
+  const roadmaps = await getRoadmaps();
   return (
     <section id="section-roadmap" className="relative mb-16 scroll-mt-24 space-y-7">
       <div className="pointer-events-none absolute -left-24 top-20 h-64 w-64 rounded-full bg-sky-500/[0.06] blur-[100px]" />
@@ -133,8 +143,8 @@ export default function DevelopmentRoadmap() {
         </Link>
       </div>
       <div className="relative grid gap-4 lg:grid-cols-3">
-        {tracks.map((track, index) => {
-          const Icon = track.icon;
+        {roadmaps.filter((track) => track.featured).map((track, index) => {
+          const Icon = track.slug === "backend" ? Database : track.slug === "mobile" ? Smartphone : Code2;
           return (
             <MotionCard key={track.slug} className="h-full">
               <Link href={`/roadmaps/${track.slug}`} className="iso-surface group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.06] p-5 transition hover:-translate-y-1 hover:border-sky-400/25 sm:p-6">
@@ -143,15 +153,15 @@ export default function DevelopmentRoadmap() {
                   <div className="grid h-12 w-12 place-items-center rounded-xl border border-sky-400/15 bg-sky-400/[0.08] text-sky-300"><Icon className="h-5 w-5" /></div>
                   <span dir="ltr" className="font-mono text-[10px] tracking-widest text-slate-600">TRACK / 0{index + 1}</span>
                 </div>
-                <p dir="ltr" className="relative mt-5 text-[9px] tracking-[0.16em] text-sky-400/80">{track.englishTitle}</p>
+                <p dir="ltr" className="relative mt-5 text-[9px] tracking-[0.16em] text-sky-400/80">{("english_title" in track ? track.english_title : track.englishTitle)}</p>
                 <h3 className="relative mt-2 text-base font-bold text-white">{track.title}</h3>
                 <p className="relative mt-3 text-xs leading-7 text-slate-400">{track.description}</p>
                 <div className="relative mt-5 rounded-xl border border-white/[0.05] bg-slate-950/50 p-3">
                   <div className="mb-3 flex items-center justify-between text-[10px] text-slate-500"><span>ایستگاه‌های یادگیری</span><span>{track.stages.length} مرحله</span></div>
                   <div className="flex items-center gap-1.5">
-                    {track.stages.map((stage, stageIndex) => <span key={stage} title={stage} className={`h-1.5 flex-1 rounded-full ${stageIndex === 0 ? "bg-sky-400" : "bg-slate-700"}`} />)}
+                    {track.stages.map((stage, stageIndex) => <span key={typeof stage === "string" ? stage : stage.title} title={typeof stage === "string" ? stage : stage.title} className={`h-1.5 flex-1 rounded-full ${stageIndex === 0 ? "bg-sky-400" : "bg-slate-700"}`} />)}
                   </div>
-                  <p className="mt-3 truncate text-[10px] text-slate-400">{track.stages.slice(0, 3).join(" ← ")} و ادامه مسیر...</p>
+                  <p className="mt-3 truncate text-[10px] text-slate-400">{track.stages.slice(0, 3).map((stage) => typeof stage === "string" ? stage : stage.title).join(" ← ")} و ادامه مسیر...</p>
                 </div>
                 <div className="relative mt-auto flex items-center justify-between pt-5 text-[10px] text-slate-500">
                   <span>{track.duration} · {track.level}</span>
