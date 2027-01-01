@@ -226,26 +226,37 @@ export async function restoreToolVersion(sourceVersionId: string): Promise<{ err
 export async function publishToolVersion(versionId: string): Promise<{ error: string | null }> {
   const auth = await verifyAdminAction();
   if (!auth.authorized) return { error: "دسترسی غیرمجاز است." };
+  if (!versionId) return { error: "شناسه نسخه معتبر نیست." };
 
-  const { data: version } = await auth.supabase.from("tool_versions").select("id, tool_id").eq("id", versionId).maybeSingle();
+  const { data: version } = await auth.supabase
+    .from("tool_versions")
+    .select("tool_id")
+    .eq("id", versionId)
+    .maybeSingle();
+
   if (!version) return { error: "نسخه موردنظر پیدا نشد." };
 
-  const { data: tool } = await auth.supabase.from("tools").select("slug").eq("id", version.tool_id).maybeSingle();
-  const { error: versionError } = await auth.supabase
-    .from("tool_versions")
-    .update({ status: "published" })
-    .eq("id", versionId);
-
-  if (versionError) return { error: "انتشار نسخه انجام نشد." };
-
-  const { error: toolError } = await auth.supabase
+  const { data: tool } = await auth.supabase
     .from("tools")
-    .update({ status: "published" })
-    .eq("id", version.tool_id);
+    .select("slug")
+    .eq("id", version.tool_id)
+    .maybeSingle();
 
-  if (toolError) return { error: "نسخه منتشر شد اما فعال‌سازی ابزار انجام نشد." };
+  if (!tool) return { error: "ابزار مربوط به این نسخه پیدا نشد." };
 
-  revalidateTools(tool?.slug);
+  const { error } = await auth.supabase.rpc("publish_tool_version", {
+    p_version_id: versionId,
+  });
+
+  if (error) {
+    return {
+      error: error.message.includes("already published")
+        ? "این نسخه قبلاً منتشر شده است."
+        : "انتشار نسخه انجام نشد.",
+    };
+  }
+
+  revalidateTools(tool.slug);
   revalidatePath(`/admin/tools/${version.tool_id}/code`);
   return { error: null };
 }
