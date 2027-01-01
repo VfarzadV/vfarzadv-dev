@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     "VfarzadV Dev پلتفرم تخصصی یادداشت‌های مهندسی React و Next.js، ابزارهای توسعه، کامپوننت‌های UI و پروژه‌های فرزاد وطن‌دوست است.",
   alternates: { canonical: "/" },
   openGraph: {
-    title: "VfarzadV Dev | مهندسی فرانت‌اند و ابزارهای توسعه",
+    title: "VFarzadV Dev | مهندسی فرانت‌اند و ابزارهای توسعه",
     description:
       "ژورنال فنی، ابزارهای کاربردی، کامپوننت‌های React و نمونه‌کارهای Next.js.",
     url: "/",
@@ -715,7 +715,11 @@ export default async function HomePage() {
           )}
         </section>
       </div>
-      <DevelopmentRoadmap />
+
+      <div className="mt-16">
+        <DevelopmentRoadmap />
+      </div>
+
       <StickyShowcase />
       <DeveloperToolkit />
 
