@@ -11,6 +11,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="json-formatter";
  switch(slug){
      case "json-formatter": return JSON.stringify(parsed(), null, 2);
@@ -27,6 +28,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="json-validator";
  switch(slug){
      case "json-validator": parsed(); return "✓ JSON معتبر است.";
@@ -46,6 +48,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="json-minifier";
  switch(slug){
      case "json-minifier": return JSON.stringify(parsed());
@@ -62,6 +65,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="json-to-yaml";
  switch(slug){
      case "json-to-yaml": {
@@ -88,6 +92,7 @@ port: 3000</textarea><button id="run-tool" type="button">اجرای ابزار</
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="yaml-to-json";
  switch(slug){
      case "yaml-to-json": {
@@ -114,6 +119,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="json-to-csv";
  switch(slug){
      case "json-to-csv": {
@@ -137,6 +143,7 @@ Sara,22</textarea><button id="run-tool" type="button">اجرای ابزار</but
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="csv-to-json";
  switch(slug){
      case "csv-to-json": {
@@ -159,6 +166,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="json-diff-checker";
  switch(slug){
      case "json-diff-checker": {
@@ -194,6 +202,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="json-schema-generator";
  switch(slug){
      case "json-schema-generator": {
@@ -215,6 +224,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="xml-to-json";
  switch(slug){
      case "xml-to-json": {
@@ -241,6 +251,7 @@ Contact: hello@example.com and team@vfarzadv.ir</textarea><button id="run-tool" 
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="regex-tester";
  switch(slug){
      case "regex-tester": {
@@ -263,6 +274,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="regex-generator";
  switch(slug){
      case "regex-generator": return input.toLowerCase().includes("email") ? "/[\\w.+-]+@[\\w-]+\\.[\\w.-]+/g" : input.toLowerCase().includes("number") ? "/\\d+/g" : "/^[a-zA-Z0-9_]+$/";
@@ -279,6 +291,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="uuid-generator";
  switch(slug){
      case "uuid-generator": return Array.from({ length: Math.min(100, Math.max(1, Number(input) || 1)) }, () => crypto.randomUUID()).join("\n");
@@ -295,6 +308,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="javascript-formatter";
  switch(slug){
      case "javascript-formatter": return input.replace(/;\s*/g, ";\n").replace(/\{\s*/g, "{\n  ").replace(/\s*\}/g, "\n}").replace(/,\s*/g, ", ");
@@ -314,6 +328,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="javascript-minifier";
  switch(slug){
      case "javascript-minifier": return input.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|\s)\/\/.*$/gm, "").replace(/\s+/g, " ").trim();
@@ -330,6 +345,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="typescript-type-generator";
  switch(slug){
      case "typescript-type-generator": {
@@ -351,6 +367,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="typescript-to-zod";
  switch(slug){
      case "typescript-to-zod": return input.replace(/^type\s+(\w+)\s*=\s*\{([\s\S]*)\};?$/, (_, name, body) => "const " + name + "Schema = z.object({\n" + body.split(";").map((line) => line.trim()).filter(Boolean).map((line) => { const m = line.match(/(\w+)(\?)?:\s*(\w+)/); return m ? "  " + m[1] + ": z." + ({ string: "string", number: "number", boolean: "boolean" }[m[3]] ?? "unknown") + "()" + (m[2] ? ".optional()" : "") + "," : ""; }).join("\n") + "\n});\n\ntype " + name + " = z.infer<typeof " + name + "Schema>;");
@@ -367,6 +384,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="base64-encoder-decoder";
  switch(slug){
      case "base64-encoder-decoder": return /^[A-Za-z0-9+/]*={0,2}$/.test(input.trim()) && input.trim().length % 4 === 0 ? decodeURIComponent(escape(atob(input.trim()))) : btoa(unescape(encodeURIComponent(input)));
@@ -383,6 +401,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="url-encoder-decoder";
  switch(slug){
      case "url-encoder-decoder": return /%[0-9A-F]{2}/i.test(input) ? decodeURIComponent(input) : encodeURIComponent(input);
@@ -399,6 +418,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="unix-timestamp-converter";
  switch(slug){
      case "unix-timestamp-converter": { const n = Number(input); const d = new Date(n < 1e12 ? n * 1000 : n); if (Number.isNaN(d.getTime())) throw new Error("Timestamp معتبر نیست."); return d.toISOString() + "\nLocal: " + d.toLocaleString(); }
@@ -415,6 +435,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="jwt-decoder";
  switch(slug){
      case "jwt-decoder": { const parts = input.trim().split("."); if (parts.length < 2) throw new Error("JWT معتبر نیست."); const decode = (v) => JSON.stringify(JSON.parse(decodeURIComponent(escape(atob(v.replace(/-/g, "+").replace(/_/g, "/"))))), null, 2); return "HEADER\n" + decode(parts[0]) + "\n\nPAYLOAD\n" + decode(parts[1]) + "\n\nامضا بررسی نشده است."; }
@@ -431,6 +452,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="date-formatter";
  switch(slug){
      case "date-formatter": { const d = new Date(input); if (Number.isNaN(d.getTime())) throw new Error("تاریخ معتبر نیست."); return "ISO: " + d.toISOString() + "\nLocal: " + d.toLocaleString() + "\nPersian: " + new Intl.DateTimeFormat("fa-IR", { dateStyle: "full" }).format(d); }
@@ -447,6 +469,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="react-component-generator";
  switch(slug){
      case "react-component-generator": { const name = input.trim().replace(/[^a-zA-Z0-9]/g, "") || "MyComponent"; return 'type ' + name + 'Props = { title?: string };\n\nexport default function ' + name + '({ title = "' + name + '" }: ' + name + 'Props) {\n  return <section className="rounded-xl p-4">\n    <h2>{title}</h2>\n  </section>;\n}'; }
@@ -463,6 +486,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="react-hook-generator";
  switch(slug){
      case "react-hook-generator": { const name = input.trim().replace(/[^a-zA-Z0-9]/g, "") || "useExample"; return 'import { useState } from "react";\n\nexport function ' + name + '() {\n  const [value, setValue] = useState("");\n  return { value, setValue };\n}'; }
@@ -479,6 +503,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="html-to-jsx";
  switch(slug){
      case "html-to-jsx": return input.replace(/class=/g, "className=").replace(/for=/g, "htmlFor=").replace(/(\w+)=("[^"]*")/g, (m, k, v) => (k.startsWith("aria-") || k.startsWith("data-") ? m : m)).replace(/<input([^>]*?)(?<!\/)\s*>/g, "<input$1 />").replace(/<img([^>]*?)(?<!\/)\s*>/g, "<img$1 />");
@@ -495,6 +520,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="jsx-to-html";
  switch(slug){
      case "jsx-to-html": return input.replace(/className=/g, "class=").replace(/htmlFor=/g, "for=").replace(/\{([^{}]+)\}/g, "$1");
@@ -511,6 +537,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="tailwind-class-sorter";
  switch(slug){
      case "tailwind-class-sorter": { const order = ["flex","grid","block","hidden","relative","absolute","items-","justify-","gap-","w-","h-","p-","px-","py-","m-","text-","font-","bg-","border","rounded-","shadow"]; return input.trim().split(/\s+/).sort((a,b) => { const ai=order.findIndex(x=>a.startsWith(x)); const bi=order.findIndex(x=>b.startsWith(x)); return (ai<0?99:ai)-(bi<0?99:bi) || a.localeCompare(b); }).join(" "); }
@@ -527,6 +554,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="css-to-tailwind";
  switch(slug){
      case "css-to-tailwind": return input.split(";").map((x) => x.trim()).filter(Boolean).map((x) => ({ "display: flex": "flex", "display: grid": "grid", "padding: 16px": "p-4", "border-radius: 12px": "rounded-xl", "background-color: #0f172a": "bg-slate-900" })[x] ?? "/* تبدیل دستی لازم است: " + x + " */").join(" ");
@@ -543,6 +571,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="tailwind-config-generator";
  switch(slug){
      case "tailwind-config-generator": return "export const colors = {\n  brand: {\n    500: '" + input.trim() + "'\n  }\n};";
@@ -559,6 +588,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="svg-to-jsx";
  switch(slug){
      case "svg-to-jsx": return input.replace(/class=/g, "className=").replace(/stroke-width=/g, "strokeWidth=").replace(/fill-rule=/g, "fillRule=").replace(/clip-rule=/g, "clipRule=");
@@ -575,6 +605,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="word-counter";
  switch(slug){
      case "word-counter": return "Words: " + (input.trim().match(/\S+/g)?.length ?? 0) + "\nCharacters: " + input.length + "\nCharacters (no spaces): " + input.replace(/\s/g, "").length + "\nLines: " + (input ? input.split(/\r?\n/).length : 0);
@@ -591,6 +622,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="text-case-converter";
  switch(slug){
      case "text-case-converter": return ["UPPERCASE: " + input.toUpperCase(), "lowercase: " + input.toLowerCase(), "Title Case: " + input.toLowerCase().replace(/\b\w/g, (x) => x.toUpperCase()), "camelCase: " + input.toLowerCase().replace(/[^\p{L}\p{N}]+(\p{L})/gu, (_, x) => x.toUpperCase()), "snake_case: " + input.trim().toLowerCase().replace(/\s+/g, "_")].join("\n");
@@ -607,6 +639,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="slug-generator";
  switch(slug){
      case "slug-generator": return slugify(input);
@@ -625,6 +658,7 @@ New text goes here</textarea><button id="run-tool" type="button">اجرای اب
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="text-diff-checker";
  switch(slug){
      case "text-diff-checker": { const [a,b] = input.split("\n---\n"); const aa = a.split(/\s+/); const bb = (b ?? "").split(/\s+/); return "متن اول: " + aa.length + " واژه\nمتن دوم: " + bb.length + " واژه\n\n" + bb.filter((x) => !aa.includes(x)).map((x) => "+ " + x).join("\n"); }
@@ -644,6 +678,7 @@ TypeScript</textarea><button id="run-tool" type="button">اجرای ابزار</
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="duplicate-line-remover";
  switch(slug){
      case "duplicate-line-remover": return Array.from(new Set(input.split(/\r?\n/))).join("\n");
@@ -662,6 +697,7 @@ This is **VFarzadV**.</textarea><button id="run-tool" type="button">اجرای �
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="markdown-to-html";
  switch(slug){
      case "markdown-to-html": return input.split(/\n/).map((line) => line.startsWith("### ") ? "<h3>" + escapeHtml(line.slice(4)) + "</h3>" : line.startsWith("## ") ? "<h2>" + escapeHtml(line.slice(3)) + "</h2>" : line.startsWith("# ") ? "<h1>" + escapeHtml(line.slice(2)) + "</h1>" : line.trim() ? "<p>" + escapeHtml(line).replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>") + "</p>" : "").join("\n");
@@ -678,6 +714,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="lorem-ipsum-generator";
  switch(slug){
      case "lorem-ipsum-generator": return Array.from({ length: Math.min(20, Math.max(1, Number(input) || 3)) }, () => "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.").join("\n\n");
@@ -694,6 +731,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="url-parser";
  switch(slug){
      case "url-parser": { const u = new URL(input); return JSON.stringify({ protocol:u.protocol, hostname:u.hostname, port:u.port, pathname:u.pathname, search:u.search, hash:u.hash, params:Object.fromEntries(u.searchParams) }, null, 2); }
@@ -710,6 +748,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="query-string-parser";
  switch(slug){
      case "query-string-parser": { const u = new URL(input.startsWith("?") ? "https://example.com/" + input : input); return JSON.stringify(Object.fromEntries(u.searchParams), null, 2); }
@@ -726,6 +765,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="curl-to-fetch";
  switch(slug){
      case "curl-to-fetch": { const url = input.match(/https?:\/\/[^'"]+/)?.[0] ?? "https://api.example.com"; const method = input.match(/-X\s+(\w+)/)?.[1] ?? "GET"; return 'const response = await fetch("' + url + '", {\n  method: "' + method + '",\n  headers: { "Accept": "application/json" }\n});\nconst data = await response.json();'; }
@@ -742,6 +782,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="curl-to-axios";
  switch(slug){
      case "curl-to-axios": { const url = input.match(/https?:\/\/[^'"]+/)?.[0] ?? "https://api.example.com"; const method = input.match(/-X\s+(\w+)/)?.[1]?.toLowerCase() ?? "get"; return 'const { data } = await axios.' + method + '("' + url + '");'; }
@@ -758,6 +799,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="http-status-lookup";
  switch(slug){
      case "http-status-lookup": { const codes = { "200":"OK — درخواست موفق", "201":"Created — منبع ساخته شد", "204":"No Content — بدون محتوا", "301":"Moved Permanently — انتقال دائمی", "302":"Found — انتقال موقت", "400":"Bad Request — درخواست نامعتبر", "401":"Unauthorized — احراز هویت لازم است", "403":"Forbidden — دسترسی ممنوع", "404":"Not Found — پیدا نشد", "429":"Too Many Requests — درخواست بیش از حد", "500":"Internal Server Error — خطای سرور", "502":"Bad Gateway — خطای Gateway", "503":"Service Unavailable — سرویس در دسترس نیست" }; return codes[input.trim()] ?? "کد در فهرست داخلی موجود نیست."; }
@@ -775,6 +817,7 @@ Cache-Control: no-cache</textarea><button id="run-tool" type="button">اجرای
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="http-header-parser";
  switch(slug){
      case "http-header-parser": return JSON.stringify(Object.fromEntries(input.split(/\r?\n/).map((line) => line.match(/^([^:]+):\s*(.*)$/)).filter(Boolean).map((m) => [m[1].trim(), m[2].trim()])), null, 2);
@@ -791,6 +834,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="git-command-generator";
  switch(slug){
      case "git-command-generator": return "git status\ngit add .\ngit commit -m \"feat: update project\"\ngit push";
@@ -807,6 +851,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="gitignore-generator";
  switch(slug){
      case "gitignore-generator": return ({ next: "node_modules/\n.next/\nout/\n.env*\n.DS_Store", react: "node_modules/\nbuild/\n.env*\n.DS_Store", node: "node_modules/\n.env\ncoverage/\n.DS_Store", python: "__pycache__/\n.venv/\n*.pyc\n.env" })[input.trim().toLowerCase()] ?? "node_modules/\n.env*\n.DS_Store\ncoverage/";
@@ -823,6 +868,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="commit-message-generator";
  switch(slug){
      case "commit-message-generator": return "feat: " + input.trim().toLowerCase().replace(/\s+/g, " ");
@@ -839,6 +885,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="package-json-generator";
  switch(slug){
      case "package-json-generator": { const name = slugify(input) || "my-app"; return JSON.stringify({ name, version:"1.0.0", private:true, scripts:{ dev:"next dev", build:"next build", start:"next start", lint:"eslint" }, dependencies:{ next:"latest", react:"latest", "react-dom":"latest" } }, null, 2); }
@@ -855,6 +902,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="semantic-version-calculator";
  switch(slug){
      case "semantic-version-calculator": { const m=input.trim().match(/^(\d+)\.(\d+)\.(\d+)$/); if(!m) throw new Error("نسخه را با الگوی 1.2.3 وارد کن."); return "patch: " + m[1]+"."+m[2]+"."+(Number(m[3])+1)+"\nminor: "+m[1]+"."+(Number(m[2])+1)+".0\nmajor: "+(Number(m[1])+1)+".0.0"; }
@@ -871,6 +919,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="css-box-shadow";
  switch(slug){
      case "css-box-shadow": return "box-shadow: " + input.trim() + ";";
@@ -887,6 +936,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="css-border-radius";
  switch(slug){
      case "css-border-radius": return "border-radius: " + (input.trim().includes("px") ? input.trim() : input.trim() + "px") + ";";
@@ -903,6 +953,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="css-text-shadow";
  switch(slug){
      case "css-text-shadow": return "text-shadow: " + input.trim() + ";";
@@ -919,6 +970,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="css-transform";
  switch(slug){
      case "css-transform": return "transform: " + input.trim() + ";";
@@ -935,6 +987,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="css-filter";
  switch(slug){
      case "css-filter": return "filter: " + input.trim() + ";";
@@ -951,6 +1004,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="css-animation";
  switch(slug){
      case "css-animation": return "@keyframes " + (input.trim().replace(/[^a-zA-Z0-9_-]/g,"") || "fadeIn") + " { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }\n.animation { animation: " + (input.trim().replace(/[^a-zA-Z0-9_-]/g,"") || "fadeIn") + " .3s ease both; }";
@@ -967,6 +1021,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="css-transition";
  switch(slug){
      case "css-transition": return "transition: " + input.trim() + ";";
@@ -983,6 +1038,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="css-clip-path";
  switch(slug){
      case "css-clip-path": return "clip-path: " + input.trim() + ";";
@@ -999,6 +1055,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="css-background-pattern";
  switch(slug){
      case "css-background-pattern": return input.trim() === "lines" ? "background: repeating-linear-gradient(135deg, #0f172a 0 10px, #1e293b 10px 11px);" : "background-image: radial-gradient(#64748b 1px, transparent 1px); background-size: 16px 16px;";
@@ -1015,6 +1072,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="css-loader-generator";
  switch(slug){
      case "css-loader-generator": return "@keyframes spin { to { transform: rotate(360deg); } }\n.loader { width: 32px; height: 32px; border: 3px solid #334155; border-top-color: #38bdf8; border-radius: 50%; animation: spin .8s linear infinite; }";
@@ -1031,6 +1089,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="css-button-generator";
  switch(slug){
      case "css-button-generator": return ".button { padding: 10px 18px; border: 0; border-radius: 12px; background: linear-gradient(135deg,#38bdf8,#6366f1); color: #020617; font-weight: 700; cursor: pointer; }";
@@ -1047,6 +1106,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="css-neumorphism";
  switch(slug){
      case "css-neumorphism": return "box-shadow: " + input.trim() + "px " + input.trim() + "px " + (Number(input)||12)*2 + "px #080d18, -" + input.trim() + "px -" + input.trim() + "px " + (Number(input)||12)*2 + "px #18243a;";
@@ -1063,6 +1123,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="color-palette-generator";
  switch(slug){
      case "color-palette-generator": { const [r,g,b]=hexToRgb(input); return Array.from({length:5},(_,i)=>{const f=.35+i*.16;return "#" + [r,g,b].map(v=>Math.round(v*f).toString(16).padStart(2,"0")).join("");}).join("\n"); }
@@ -1079,6 +1140,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="hex-rgb-converter";
  switch(slug){
      case "hex-rgb-converter": { const [r,g,b]=hexToRgb(input); return "rgb("+r+", "+g+", "+b+")"; }
@@ -1095,6 +1157,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="hex-hsl-converter";
  switch(slug){
      case "hex-hsl-converter": { const [r0,g0,b0]=hexToRgb(input); const r=r0/255,g=g0/255,b=b0/255,max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min; let h=0; const l=(max+min)/2; let s=0; if(d){s=d/(1-Math.abs(2*l-1));switch(max){case r:h=((g-b)/d)%6;break;case g:h=(b-r)/d+2;break;default:h=(r-g)/d+4;}h*=60;if(h<0)h+=360;} return "hsl("+Math.round(h)+", "+Math.round(s*100)+"%, "+Math.round(l*100)+"%)"; }
@@ -1111,6 +1174,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="color-shades-generator";
  switch(slug){
      case "color-shades-generator": { const [r,g,b]=hexToRgb(input); return Array.from({length:9},(_,i)=>{const f=i/8;return "#" + [r,g,b].map(v=>Math.round(255-(255-v)*f).toString(16).padStart(2,"0")).join("");}).join("\n"); }
@@ -1127,6 +1191,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="random-color-generator";
  switch(slug){
      case "random-color-generator": return Array.from({length:Math.min(30,Math.max(1,Number(input)||5))},()=>"#"+Math.floor(Math.random()*16777215).toString(16).padStart(6,"0")).join("\n");
@@ -1143,6 +1208,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="complementary-color-finder";
  switch(slug){
      case "complementary-color-finder": { const [r,g,b]=hexToRgb(input); return "#"+[255-r,255-g,255-b].map(v=>v.toString(16).padStart(2,"0")).join(""); }
@@ -1159,6 +1225,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="tailwind-color-generator";
  switch(slug){
      case "tailwind-color-generator": { const [r,g,b]=hexToRgb(input); return "brand: {\n  500: \"" + input.trim() + "\",\n  600: \"rgb(" + [r,g,b].map(v=>Math.round(v*.85)).join(" ") + ")\",\n}"; }
@@ -1175,6 +1242,7 @@ select id, 1, $html$<main class="workspace"><section class="panel"><label class=
 function escapeHtml(value){return value.replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;").replaceAll("'","&#39;");}
 function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]+/gu,"-").replace(/^-|-$/g,"");}
 function runTool(input){
+ const parsed=()=>JSON.parse(input);
  const slug="color-blindness-simulator";
  switch(slug){
      case "color-blindness-simulator": { const [r,g,b]=hexToRgb(input); return "Original RGB: "+[r,g,b].join(", ")+"\nProtanopia approximation: "+[.567*r+.433*g,.558*r+.442*g,.242*g+.758*b].map(Math.round).join(", ")+"\nDeuteranopia approximation: "+[.625*r+.375*g,.7*r+.3*g,.3*g+.7*b].map(Math.round).join(", "); }
