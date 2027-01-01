@@ -50,7 +50,7 @@ export default function ToolForm({ initialData }: { initialData?: DeveloperTool 
           <Link href="/admin/tools" className="grid h-10 w-10 place-items-center rounded-xl border border-slate-800 bg-slate-900 text-slate-400 hover:text-white"><ArrowRight className="h-4 w-4" /></Link>
           <div><h1 className="text-xl font-bold text-white">{initialData ? "ویرایش اطلاعات ابزار" : "افزودن ابزار جدید"}</h1><p className="mt-1 text-xs text-slate-500">اطلاعات و کد اجرایی را همین‌جا وارد و پیش‌نمایش کن.</p></div>
         </div>
-        <button disabled={pending} className="inline-flex h-10 items-center gap-2 rounded-xl bg-linear-to-r from-sky-400 to-indigo-500 px-5 text-sm font-bold text-slate-950 disabled:opacity-50"><Save className="h-4 w-4" />{pending ? "در حال ذخیره..." : "ذخیره ابزار و کد"}</button>
+        <button disabled={pending} className="inline-flex h-10 items-center gap-2 rounded-xl bg-linear-to-r from-sky-400 to-indigo-500 px-5 text-sm font-bold text-slate-950 disabled:opacity-50"><Save className="h-4 w-4" />{pending ? "در حال ذخیره..." : initialData ? "ذخیره اطلاعات ابزار" : "ذخیره ابزار و کد"}</button>
       </div>
       {error && <div role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">{error}</div>}
 
