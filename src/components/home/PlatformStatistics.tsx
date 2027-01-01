@@ -1,4 +1,5 @@
 import { BookOpen, Layers, FolderGit2, Wrench } from "lucide-react";
+import AnimatedCounter from "./AnimatedCounter";
 
 interface PlatformStatisticsProps {
   articles: number;
@@ -73,11 +74,8 @@ export default function PlatformStatistics({
                   <Icon className={`h-5 w-5 ${item.color}`} />
                 </div>
 
-                <span
-                  dir="ltr"
-                  className="font-mono text-2xl font-bold text-white tabular-nums"
-                >
-                  {item.value.toLocaleString("fa-IR")}
+                <span className="text-2xl font-bold text-white">
+                  <AnimatedCounter value={item.value} />
                 </span>
               </div>
 
