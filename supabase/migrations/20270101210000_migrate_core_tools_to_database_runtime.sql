@@ -1,7 +1,5 @@
 BEGIN;
 
-UPDATE public.tools SET tool_key = 'database-tool', updated_at = now() WHERE slug IN ('json-to-typescript', 'glass-shadow-generator', 'meta-og-preview', 'code-playground', 'css-layout-builder', 'css-gradient-generator', 'color-contrast-checker', 'css-clamp-generator');
-
 INSERT INTO public.tool_versions (tool_id, version, html_code, css_code, js_code, status, changelog)
 SELECT t.id, 1, v.html_code, v.css_code, v.js_code, 'draft', 'انتقال نسخه اولیه به DatabaseToolRuntime؛ نیازمند تست قبل از انتشار.'
 FROM (VALUES
