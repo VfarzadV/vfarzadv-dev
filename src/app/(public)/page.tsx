@@ -22,6 +22,7 @@ import type { FavoriteSectionId } from "@/actions/favorite-sections";
 import PlatformStatistics from "@/components/home/PlatformStatistics";
 import FavoriteToggle from "@/components/favorites/FavoriteToggle";
 import { DEVELOPER_TOOLS } from "@/lib/tools-registry";
+import StickyShowcase from "@/components/home/StickyShowcase";
 
 export const metadata: Metadata = {
   title: "ژورنال، ابزارها و کتابخانه کامپوننت‌های فرانت‌اند",
@@ -624,6 +625,8 @@ export default async function HomePage() {
           </div>
         </section>
       </div>
+
+      <StickyShowcase />
 
       <SectionNavigation initialFavoriteIds={favoriteSectionIds} />
     </div>
