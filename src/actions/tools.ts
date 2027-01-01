@@ -21,6 +21,7 @@ const toolSchema = z.object({
     "css-gradient-generator",
     "color-contrast-checker",
     "css-clamp-generator",
+    "developer-utilities",
   ]),
   status: z.enum(["draft", "published"]),
   sort_order: z.number().int().min(0),
