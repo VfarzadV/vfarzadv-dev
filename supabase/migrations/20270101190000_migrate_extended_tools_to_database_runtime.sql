@@ -65,7 +65,7 @@ function runTool(input){
  const slug="json-to-yaml";
  switch(slug){
      case "json-to-yaml": {
-      const convert = (v: unknown, depth = 0): string => {
+      const convert = (v, depth = 0) => {
         const pad = "  ".repeat(depth);
         if (Array.isArray(v)) return v.map((x) => pad + "- " + (typeof x === "object" && x !== null ? "\n" + convert(x, depth + 1) : String(x))).join("\n");
         if (v && typeof v === "object") return Object.entries(v).map(([k, x]) => pad + k + ": " + (x && typeof x === "object" ? "\n" + convert(x, depth + 1) : JSON.stringify(x))).join("\n");
@@ -91,7 +91,7 @@ function runTool(input){
  const slug="yaml-to-json";
  switch(slug){
      case "yaml-to-json": {
-      const obj: Record<string, unknown> = {};
+      const obj = {};
       input.split(/\r?\n/).filter(Boolean).forEach((line) => {
         const match = line.match(/^\s*([\w-]+):\s*(.*)$/);
         if (match) {
@@ -166,12 +166,12 @@ function runTool(input){
       if (!right) throw new Error("دو JSON را با یک خط --- از هم جدا کن.");
       const a = JSON.parse(left);
       const b = JSON.parse(right);
-      const changes: string[] = [];
-      const compare = (x: unknown, y: unknown, path = "$") => {
+      const changes = [];
+      const compare = (x, y, path = "$") => {
         if (JSON.stringify(x) === JSON.stringify(y)) return;
         if (x && y && typeof x === "object" && typeof y === "object" && !Array.isArray(x) && !Array.isArray(y)) {
           const keys = new Set([...Object.keys(x), ...Object.keys(y)]);
-          keys.forEach((key) => compare((x as Record<string, unknown>)[key], (y as Record<string, unknown>)[key], path + "." + key));
+          keys.forEach((key) => compare((x)[key], (y)[key], path + "." + key));
           return;
         }
         if (x === undefined) changes.push("+ " + path + ": " + JSON.stringify(y));
@@ -198,7 +198,7 @@ function runTool(input){
  switch(slug){
      case "json-schema-generator": {
       const value = parsed();
-      const typeOf = (v: unknown): string => v === null ? "null" : Array.isArray(v) ? "array" : typeof v;
+      const typeOf = (v) => v === null ? "null" : Array.isArray(v) ? "array" : typeof v;
       const properties = value && typeof value === "object" && !Array.isArray(value) ? Object.fromEntries(Object.entries(value).map(([k, v]) => [k, { type: typeOf(v) }])) : {};
       return JSON.stringify({ type: Array.isArray(value) ? "array" : typeof value, properties, required: Object.keys(properties) }, null, 2);
     }
@@ -220,7 +220,7 @@ function runTool(input){
      case "xml-to-json": {
       const doc = new DOMParser().parseFromString(input, "application/xml");
       if (doc.querySelector("parsererror")) throw new Error("ساختار XML معتبر نیست.");
-      const node = (el: Element): unknown => {
+      const node = (el) => {
         const children = Array.from(el.children);
         if (!children.length) return el.textContent ?? "";
         return Object.fromEntries(children.map((child) => [child.tagName, node(child)]));
@@ -334,7 +334,7 @@ function runTool(input){
  switch(slug){
      case "typescript-type-generator": {
       const value = parsed();
-      const type = (v: unknown): string => v === null ? "null" : Array.isArray(v) ? "unknown[]" : typeof v === "object" ? "Record<string, unknown>" : typeof v;
+      const type = (v) => v === null ? "null" : Array.isArray(v) ? "unknown[]" : typeof v === "object" ? "Record<string, unknown>" : typeof v;
       if (!value || typeof value !== "object" || Array.isArray(value)) return "export type Root = " + type(value) + ";";
       return "export interface Root {\n" + Object.entries(value).map(([k, v]) => "  " + (/^[a-z_$][\w$]*$/i.test(k) ? k : JSON.stringify(k)) + ": " + type(v) + ";").join("\n") + "\n}";
     }
@@ -353,7 +353,7 @@ function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]
 function runTool(input){
  const slug="typescript-to-zod";
  switch(slug){
-     case "typescript-to-zod": return input.replace(/^type\s+(\w+)\s*=\s*\{([\s\S]*)\};?$/, (_, name, body: string) => "const " + name + "Schema = z.object({\n" + body.split(";").map((line: string) => line.trim()).filter(Boolean).map((line: string) => { const m = line.match(/(\w+)(\?)?:\s*(\w+)/); return m ? "  " + m[1] + ": z." + ({ string: "string", number: "number", boolean: "boolean" }[m[3] as "string" | "number" | "boolean"] ?? "unknown") + "()" + (m[2] ? ".optional()" : "") + "," : ""; }).join("\n") + "\n});\n\ntype " + name + " = z.infer<typeof " + name + "Schema>;");
+     case "typescript-to-zod": return input.replace(/^type\s+(\w+)\s*=\s*\{([\s\S]*)\};?$/, (_, name, body) => "const " + name + "Schema = z.object({\n" + body.split(";").map((line) => line.trim()).filter(Boolean).map((line) => { const m = line.match(/(\w+)(\?)?:\s*(\w+)/); return m ? "  " + m[1] + ": z." + ({ string: "string", number: "number", boolean: "boolean" }[m[3]] ?? "unknown") + "()" + (m[2] ? ".optional()" : "") + "," : ""; }).join("\n") + "\n});\n\ntype " + name + " = z.infer<typeof " + name + "Schema>;");
  default: throw new Error("ابزار ناشناخته است.");
  }
 }
@@ -417,7 +417,7 @@ function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]
 function runTool(input){
  const slug="jwt-decoder";
  switch(slug){
-     case "jwt-decoder": { const parts = input.trim().split("."); if (parts.length < 2) throw new Error("JWT معتبر نیست."); const decode = (v: string) => JSON.stringify(JSON.parse(decodeURIComponent(escape(atob(v.replace(/-/g, "+").replace(/_/g, "/"))))), null, 2); return "HEADER\n" + decode(parts[0]) + "\n\nPAYLOAD\n" + decode(parts[1]) + "\n\nامضا بررسی نشده است."; }
+     case "jwt-decoder": { const parts = input.trim().split("."); if (parts.length < 2) throw new Error("JWT معتبر نیست."); const decode = (v) => JSON.stringify(JSON.parse(decodeURIComponent(escape(atob(v.replace(/-/g, "+").replace(/_/g, "/"))))), null, 2); return "HEADER\n" + decode(parts[0]) + "\n\nPAYLOAD\n" + decode(parts[1]) + "\n\nامضا بررسی نشده است."; }
  default: throw new Error("ابزار ناشناخته است.");
  }
 }
@@ -529,7 +529,7 @@ function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]
 function runTool(input){
  const slug="css-to-tailwind";
  switch(slug){
-     case "css-to-tailwind": return input.split(";").map((x) => x.trim()).filter(Boolean).map((x) => ({ "display: flex": "flex", "display: grid": "grid", "padding: 16px": "p-4", "border-radius: 12px": "rounded-xl", "background-color: #0f172a": "bg-slate-900" } as Record<string,string>)[x] ?? "/* تبدیل دستی لازم است: " + x + " */").join(" ");
+     case "css-to-tailwind": return input.split(";").map((x) => x.trim()).filter(Boolean).map((x) => ({ "display: flex": "flex", "display: grid": "grid", "padding: 16px": "p-4", "border-radius: 12px": "rounded-xl", "background-color: #0f172a": "bg-slate-900" })[x] ?? "/* تبدیل دستی لازم است: " + x + " */").join(" ");
  default: throw new Error("ابزار ناشناخته است.");
  }
 }
@@ -760,7 +760,7 @@ function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]
 function runTool(input){
  const slug="http-status-lookup";
  switch(slug){
-     case "http-status-lookup": { const codes: Record<string,string> = { "200":"OK — درخواست موفق", "201":"Created — منبع ساخته شد", "204":"No Content — بدون محتوا", "301":"Moved Permanently — انتقال دائمی", "302":"Found — انتقال موقت", "400":"Bad Request — درخواست نامعتبر", "401":"Unauthorized — احراز هویت لازم است", "403":"Forbidden — دسترسی ممنوع", "404":"Not Found — پیدا نشد", "429":"Too Many Requests — درخواست بیش از حد", "500":"Internal Server Error — خطای سرور", "502":"Bad Gateway — خطای Gateway", "503":"Service Unavailable — سرویس در دسترس نیست" }; return codes[input.trim()] ?? "کد در فهرست داخلی موجود نیست."; }
+     case "http-status-lookup": { const codes = { "200":"OK — درخواست موفق", "201":"Created — منبع ساخته شد", "204":"No Content — بدون محتوا", "301":"Moved Permanently — انتقال دائمی", "302":"Found — انتقال موقت", "400":"Bad Request — درخواست نامعتبر", "401":"Unauthorized — احراز هویت لازم است", "403":"Forbidden — دسترسی ممنوع", "404":"Not Found — پیدا نشد", "429":"Too Many Requests — درخواست بیش از حد", "500":"Internal Server Error — خطای سرور", "502":"Bad Gateway — خطای Gateway", "503":"Service Unavailable — سرویس در دسترس نیست" }; return codes[input.trim()] ?? "کد در فهرست داخلی موجود نیست."; }
  default: throw new Error("ابزار ناشناخته است.");
  }
 }
@@ -777,7 +777,7 @@ function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]
 function runTool(input){
  const slug="http-header-parser";
  switch(slug){
-     case "http-header-parser": return JSON.stringify(Object.fromEntries(input.split(/\r?\n/).map((line) => line.match(/^([^:]+):\s*(.*)$/)).filter(Boolean).map((m) => [m![1].trim(), m![2].trim()])), null, 2);
+     case "http-header-parser": return JSON.stringify(Object.fromEntries(input.split(/\r?\n/).map((line) => line.match(/^([^:]+):\s*(.*)$/)).filter(Boolean).map((m) => [m[1].trim(), m[2].trim()])), null, 2);
  default: throw new Error("ابزار ناشناخته است.");
  }
 }
@@ -809,7 +809,7 @@ function slugify(value){return value.toLowerCase().trim().replace(/[^\p{L}\p{N}]
 function runTool(input){
  const slug="gitignore-generator";
  switch(slug){
-     case "gitignore-generator": return ({ next: "node_modules/\n.next/\nout/\n.env*\n.DS_Store", react: "node_modules/\nbuild/\n.env*\n.DS_Store", node: "node_modules/\n.env\ncoverage/\n.DS_Store", python: "__pycache__/\n.venv/\n*.pyc\n.env" } as Record<string,string>)[input.trim().toLowerCase()] ?? "node_modules/\n.env*\n.DS_Store\ncoverage/";
+     case "gitignore-generator": return ({ next: "node_modules/\n.next/\nout/\n.env*\n.DS_Store", react: "node_modules/\nbuild/\n.env*\n.DS_Store", node: "node_modules/\n.env\ncoverage/\n.DS_Store", python: "__pycache__/\n.venv/\n*.pyc\n.env" })[input.trim().toLowerCase()] ?? "node_modules/\n.env*\n.DS_Store\ncoverage/";
  default: throw new Error("ابزار ناشناخته است.");
  }
 }
