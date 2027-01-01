@@ -12,7 +12,7 @@ type ToolRuntimeProps = {
 function buildDocument(htmlCode: string, cssCode: string, jsCode: string) {
   const safeCss = cssCode.replace(/<\/style/gi, "<\\/style");
   const safeJs = jsCode.replace(/<\/script/gi, "<\\/script");
-  const policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'";
+  const policy = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; frame-src data: blob:; form-action 'none'; base-uri 'none'; object-src 'none'";
 
   return `<!doctype html>
 <html lang="en">
