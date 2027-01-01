@@ -26,6 +26,7 @@ export default function ToolCodeEditor({
   const [changelog, setChangelog] = useState("");
   const [preview, setPreview] = useState(false);
   const [savedVersionId, setSavedVersionId] = useState(latestVersion?.id ?? "");
+  const [selectedVersionStatus, setSelectedVersionStatus] = useState(latestVersion?.status ?? "draft");
   const [message, setMessage] = useState("");
   const [pending, startTransition] = useTransition();
 
@@ -38,18 +39,24 @@ export default function ToolCodeEditor({
         return;
       }
       setSavedVersionId(result.versionId);
+      setSelectedVersionStatus("draft");
       setMessage(`نسخه ${result.version} با موفقیت به‌صورت پیش‌نویس ذخیره شد.`);
     });
   }
 
   function publish() {
-    if (!savedVersionId) {
-      setMessage("ابتدا کد را ذخیره کن.");
+    if (!savedVersionId || selectedVersionStatus !== "draft") {
+      setMessage("برای انتشار، ابتدا تغییرات را به‌عنوان یک نسخه جدید ذخیره کن.");
       return;
     }
     startTransition(async () => {
       const result = await publishToolVersion(savedVersionId);
-      setMessage(result.error ?? "نسخه با موفقیت منتشر شد.");
+      if (result.error) {
+        setMessage(result.error);
+        return;
+      }
+      setSelectedVersionStatus("published");
+      setMessage("نسخه با موفقیت منتشر شد و اکنون نسخه فعال ابزار است.");
     });
   }
 
@@ -68,10 +75,11 @@ export default function ToolCodeEditor({
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={() => setPreview((value) => !value)} className="inline-flex h-10 items-center gap-2 rounded-xl border border-slate-700 px-4 text-xs text-slate-200"><Eye className="h-4 w-4" />{preview ? "بستن پیش‌نمایش" : "پیش‌نمایش"}</button>
           <button type="button" disabled={pending} onClick={saveDraft} className="inline-flex h-10 items-center gap-2 rounded-xl bg-sky-400 px-4 text-xs font-bold text-slate-950 disabled:opacity-50"><Save className="h-4 w-4" />ذخیره نسخه</button>
-          <button type="button" disabled={pending || !savedVersionId} onClick={publish} className="inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-400 px-4 text-xs font-bold text-slate-950 disabled:opacity-50"><Rocket className="h-4 w-4" />انتشار نسخه ذخیره‌شده</button>
+          <button type="button" disabled={pending || !savedVersionId || selectedVersionStatus !== "draft"} onClick={publish} className="inline-flex h-10 items-center gap-2 rounded-xl bg-emerald-400 px-4 text-xs font-bold text-slate-950 disabled:opacity-50"><Rocket className="h-4 w-4" />انتشار نسخه ذخیره‌شده</button>
         </div>
       </div>
 
+      {(() => { const activeVersion = versions.filter((version) => version.status === "published").sort((a, b) => b.version - a.version)[0]; return activeVersion ? <p className="rounded-xl border border-emerald-400/20 bg-emerald-400/5 px-4 py-3 text-xs text-emerald-200">نسخه فعال فعلی: <span dir="ltr" className="font-bold">v{activeVersion.version}</span></p> : null; })()}
       {message && <p className="rounded-xl border border-sky-400/20 bg-sky-400/5 px-4 py-3 text-sm text-sky-200">{message}</p>}
       {!versions.length && <p className="rounded-xl border border-amber-400/20 bg-amber-400/5 px-4 py-3 text-xs leading-6 text-amber-200">برای این ابزار هنوز کد اختصاصی در دیتابیس ذخیره نشده است. کدهای زیر قالب شروع هستند؛ قبل از انتشار، منطق واقعی ابزار را جایگزین کن. تا آن زمان نسخه فعلی ابزار در سایت بدون تغییر باقی می‌ماند.</p>}
 
@@ -89,6 +97,7 @@ export default function ToolCodeEditor({
               setCssCode(version.css_code);
               setJsCode(version.js_code);
               setSavedVersionId(version.id);
+              setSelectedVersionStatus(version.status);
               setChangelog(version.changelog);
               setMessage(`نسخه ${version.version} برای مشاهده و ویرایش بارگذاری شد.`);
             }}
@@ -102,7 +111,7 @@ export default function ToolCodeEditor({
       <div className="grid gap-5">
         <section className="rounded-2xl border border-white/[0.06] bg-slate-900/70 p-5">
           <div className="mb-3 flex items-center justify-between"><h2 className="text-sm font-bold text-white">HTML</h2><span className="text-[10px] text-slate-500">Markup</span></div>
-          <textarea spellCheck={false} dir="ltr" value={htmlCode} onChange={(event) => { setHtmlCode(event.target.value); setSavedVersionId(""); }} className={editorClass} />
+          <textarea spellCheck={false} dir="ltr" value={htmlCode} onChange={(event) => { setHtmlCode(event.target.value); setSavedVersionId(""); setSelectedVersionStatus("draft"); }} className={editorClass} />
         </section>
         <section className="rounded-2xl border border-white/[0.06] bg-slate-900/70 p-5">
           <div className="mb-3 flex items-center justify-between"><h2 className="text-sm font-bold text-white">CSS</h2><span className="text-[10px] text-slate-500">Styles</span></div>
