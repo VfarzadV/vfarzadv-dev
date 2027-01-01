@@ -127,6 +127,28 @@ export const roadmapDetails: Record<
   },
 };
 
+
+export function getLegacyRoadmapSeed() {
+  return tracks.map((track, index) => {
+    const detail = roadmapDetails[track.slug];
+    return {
+      slug: track.slug,
+      title: track.title,
+      english_title: track.englishTitle,
+      description: track.description,
+      intro: detail.intro,
+      duration: track.duration,
+      level: track.level,
+      foundations: detail.foundations,
+      next_step: detail.nextStep,
+      stages: detail.stages,
+      featured: track.featured,
+      status: "published" as const,
+      sort_order: index,
+    };
+  });
+}
+
 export default async function DevelopmentRoadmap() {
   const roadmaps = await getRoadmaps();
   return (
