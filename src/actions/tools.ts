@@ -176,6 +176,53 @@ export async function createToolVersion(input: {
   return { error: null, versionId: data.id, version: nextVersion };
 }
 
+export async function restoreToolVersion(sourceVersionId: string): Promise<{ error: string | null; versionId?: string; version?: number }> {
+  const auth = await verifyAdminAction();
+  if (!auth.authorized) return { error: "دسترسی غیرمجاز است." };
+  if (!sourceVersionId) return { error: "شناسه نسخه معتبر نیست." };
+
+  const { data: source } = await auth.supabase
+    .from("tool_versions")
+    .select("tool_id, html_code, css_code, js_code, version")
+    .eq("id", sourceVersionId)
+    .maybeSingle();
+
+  if (!source) return { error: "نسخه موردنظر پیدا نشد." };
+
+  const { data: tool } = await auth.supabase.from("tools").select("id, slug").eq("id", source.tool_id).maybeSingle();
+  if (!tool) return { error: "ابزار مربوط به این نسخه پیدا نشد." };
+
+  const { data: latest } = await auth.supabase
+    .from("tool_versions")
+    .select("version")
+    .eq("tool_id", tool.id)
+    .order("version", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  const nextVersion = (latest?.version ?? 0) + 1;
+  const { data, error } = await auth.supabase
+    .from("tool_versions")
+    .insert({
+      tool_id: tool.id,
+      version: nextVersion,
+      html_code: source.html_code,
+      css_code: source.css_code,
+      js_code: source.js_code,
+      changelog: `بازیابی محتوای نسخه ${source.version}`,
+      status: "draft",
+      created_by: auth.user.id,
+    })
+    .select("id")
+    .single();
+
+  if (error || !data) return { error: "بازیابی نسخه انجام نشد." };
+
+  revalidateTools(tool.slug);
+  revalidatePath(`/admin/tools/${tool.id}/code`);
+  return { error: null, versionId: data.id, version: nextVersion };
+}
+
 export async function publishToolVersion(versionId: string): Promise<{ error: string | null }> {
   const auth = await verifyAdminAction();
   if (!auth.authorized) return { error: "دسترسی غیرمجاز است." };
