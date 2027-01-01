@@ -71,33 +71,31 @@ export async function createTool(input: ToolInput): Promise<{ error: string | nu
     return { error: "کد HTML، CSS و JavaScript ابزار را وارد کن." };
   }
 
-  const { data: tool, error } = await auth.supabase
-    .from("tools")
-    .insert({ ...toolData, tool_key: "database-tool" })
-    .select("id, slug")
-    .single();
-
-  if (error || !tool) {
-    return { error: error?.code === "23505" ? "این اسلاگ قبلاً ثبت شده است." : "ثبت ابزار انجام نشد." };
-  }
-
-  const { error: versionError } = await auth.supabase.from("tool_versions").insert({
-    tool_id: tool.id,
-    version: 1,
-    html_code,
-    css_code,
-    js_code,
-    changelog: changelog ?? "نسخه اولیه",
-    status: toolData.status,
-    created_by: auth.user.id,
+  const { data, error } = await auth.supabase.rpc("create_tool_with_initial_version", {
+    p_title: toolData.title,
+    p_slug: toolData.slug,
+    p_subtitle: toolData.subtitle,
+    p_description: toolData.description,
+    p_badge: toolData.badge,
+    p_status: toolData.status,
+    p_sort_order: toolData.sort_order,
+    p_html_code: html_code,
+    p_css_code: css_code,
+    p_js_code: js_code,
+    p_changelog: changelog?.trim() || "نسخه اولیه",
+    p_created_by: auth.user.id,
   });
 
-  if (versionError) {
-    await auth.supabase.from("tools").delete().eq("id", tool.id);
-    return { error: "ابزار ثبت شد اما ذخیره کد ناموفق بود؛ عملیات بازگردانی شد." };
+  const created = Array.isArray(data) ? data[0] : data;
+  if (error || !created?.id) {
+    return {
+      error: error?.code === "23505"
+        ? "این اسلاگ قبلاً ثبت شده است."
+        : "ثبت ابزار و نسخه اولیه انجام نشد.",
+    };
   }
 
-  revalidateTools(tool.slug);
+  revalidateTools(created.slug);
   redirect("/admin/tools");
 }
 
