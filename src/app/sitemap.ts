@@ -6,7 +6,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dev.vfarzadv.ir";
   const supabase = await createServerSupabaseClient();
 
-  const [articlesRes, componentsRes] = await Promise.all([
+  const [articlesRes, componentsRes, roadmapsRes] = await Promise.all([
     supabase
       .from("articles")
       .select("slug, updated_at")
@@ -15,16 +15,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .from("ui_components")
       .select("slug, updated_at")
       .eq("status", "published"),
+    supabase
+      .from("roadmaps")
+      .select("slug, updated_at")
+      .eq("status", "published"),
   ]);
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/`, lastModified: new Date(), priority: 1.0 },
     { url: `${baseUrl}/journal`, lastModified: new Date(), priority: 0.9 },
     { url: `${baseUrl}/roadmaps`, lastModified: new Date(), priority: 0.85 },
-    { url: `${baseUrl}/roadmaps/frontend`, lastModified: new Date(), priority: 0.8 },
-    { url: `${baseUrl}/roadmaps/backend`, lastModified: new Date(), priority: 0.8 },
-    { url: `${baseUrl}/roadmaps/mobile`, lastModified: new Date(), priority: 0.8 },
-    { url: `${baseUrl}/tools`, lastModified: new Date(), priority: 0.9 },
+     { url: `${baseUrl}/tools`, lastModified: new Date(), priority: 0.9 },
     { url: `${baseUrl}/ui`, lastModified: new Date(), priority: 0.8 },
     { url: `${baseUrl}/projects`, lastModified: new Date(), priority: 0.8 },
     { url: `${baseUrl}/changelog`, lastModified: new Date(), priority: 0.7 },
@@ -57,5 +58,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })
   );
 
-  return [...staticRoutes, ...toolRoutes, ...articleRoutes, ...componentRoutes];
+  const roadmapRoutes: MetadataRoute.Sitemap = (roadmapsRes.data ?? []).map((roadmap) => ({
+    url: `${baseUrl}/roadmaps/${roadmap.slug}`,
+    lastModified: roadmap.updated_at ? new Date(roadmap.updated_at) : new Date(),
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...toolRoutes, ...articleRoutes, ...componentRoutes, ...roadmapRoutes];
 }
