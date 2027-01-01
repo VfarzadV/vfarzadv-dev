@@ -13,3 +13,15 @@ export interface DeveloperTool {
   created_at: string;
   updated_at: string;
 }
+
+export interface ToolVersion {
+  id: string;
+  tool_id: string;
+  version: number;
+  html_code: string;
+  css_code: string;
+  js_code: string;
+  status: ToolPublishStatus;
+  changelog: string;
+  created_at: string;
+}
