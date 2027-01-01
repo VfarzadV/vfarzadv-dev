@@ -1,281 +1,173 @@
+import Link from "next/link";
 import {
   ArrowLeft,
-  Check,
-  Circle,
+  ArrowUpLeft,
+  Braces,
   Code2,
-  Compass,
-  FlaskConical,
-  Layers3,
-  Rocket,
-  Wrench,
+  Database,
+  Smartphone,
+  Sparkles,
+  Terminal,
 } from "lucide-react";
 import MotionCard from "@/components/motion/MotionCard";
 
-type RoadmapStatus = "completed" | "in-progress" | "planned";
-
-type RoadmapPhase = {
-  id: string;
-  number: string;
-  title: string;
-  description: string;
-  status: RoadmapStatus;
-  icon: typeof Rocket;
-  features: string[];
-};
-
-const roadmapPhases: RoadmapPhase[] = [
+const tracks = [
   {
-    id: "foundation",
-    number: "01",
-    title: "Core Platform",
-    description:
-      "ایجاد زیرساخت اصلی پلتفرم، سیستم حساب کاربری و تجربه پایه کاربر.",
-    status: "completed",
-    icon: Layers3,
-    features: [
-      "ساختار اصلی وب‌سایت",
-      "سیستم احراز هویت و پروفایل",
-      "ژورنال فنی و کتابخانه UI",
-      "سیستم علاقه‌مندی‌ها",
-    ],
-  },
-  {
-    id: "developer-tools",
-    number: "02",
-    title: "Developer Ecosystem",
-    description:
-      "گسترش ابزارهای کاربردی و ایجاد محیطی جامع برای فعالیت توسعه‌دهندگان.",
-    status: "in-progress",
-    icon: Wrench,
-    features: [
-      "ابزارهای آنلاین برنامه‌نویسی",
-      "Developer Toolkit",
-      "کتابخانه کامپوننت‌ها",
-      "مجموعه منابع توسعه‌دهندگان",
-    ],
-  },
-  {
-    id: "knowledge-hub",
-    number: "03",
-    title: "Knowledge Hub",
-    description:
-      "توسعه مرکز دانش فنی برای مستندسازی، آموزش و مقایسه فناوری‌ها.",
-    status: "planned",
+    slug: "frontend",
+    title: "توسعه‌دهنده Front-end",
+    englishTitle: "FRONT-END DEVELOPMENT",
+    description: "از مبانی وب تا ساخت رابط‌های کاربری مدرن، واکنش‌گرا و قابل نگهداری.",
+    duration: "۶ تا ۹ ماه",
+    level: "مبتدی تا پیشرفته",
     icon: Code2,
-    features: [
-      "Documentation Hub",
-      "Recommended Libraries",
-      "Tech Comparisons",
-      "Technology Directory",
-    ],
+    color: "sky",
+    stages: ["مبانی وب", "HTML و CSS", "JavaScript", "Git و ابزارها", "TypeScript", "React", "Next.js و پروژه نهایی"],
+    featured: true,
   },
   {
-    id: "interactive-lab",
-    number: "04",
-    title: "Interactive Lab",
-    description:
-      "تبدیل پلتفرم به یک فضای تعاملی برای آزمایش ایده‌ها و تجربه فناوری‌های وب.",
-    status: "planned",
-    icon: FlaskConical,
-    features: [
-      "ابزارهای تعاملی و آزمایشی",
-      "تجربه‌های سه‌بعدی",
-      "ویجت‌های زنده",
-      "محیط آزمایش قابلیت‌های جدید",
-    ],
+    slug: "backend",
+    title: "توسعه‌دهنده Back-end",
+    englishTitle: "BACK-END DEVELOPMENT",
+    description: "یادگیری منطق سمت سرور، طراحی API، پایگاه داده و معماری نرم‌افزار.",
+    duration: "۷ تا ۱۰ ماه",
+    level: "مبتدی تا پیشرفته",
+    icon: Database,
+    color: "indigo",
+    stages: ["مبانی برنامه‌نویسی", "یک زبان سمت سرور", "HTTP و REST API", "SQL و پایگاه داده", "احراز هویت و امنیت", "تست و استقرار", "پروژه نهایی"],
+    featured: true,
   },
-];
+  {
+    slug: "mobile",
+    title: "توسعه‌دهنده Mobile",
+    englishTitle: "MOBILE DEVELOPMENT",
+    description: "از مفاهیم پایه تا توسعه اپلیکیشن موبایل چندسکویی و انتشار آن.",
+    duration: "۶ تا ۹ ماه",
+    level: "مبتدی تا پیشرفته",
+    icon: Smartphone,
+    color: "violet",
+    stages: ["مبانی برنامه‌نویسی", "JavaScript و TypeScript", "مبانی موبایل", "React Native", "مدیریت وضعیت", "اتصال به API", "ساخت و انتشار اپ"],
+    featured: true,
+  },
+] as const;
 
-const statusMeta: Record<
-  RoadmapStatus,
+export type RoadmapTrack = (typeof tracks)[number];
+
+export function getRoadmap(slug: string) {
+  return tracks.find((track) => track.slug === slug);
+}
+
+export function getRoadmaps() {
+  return tracks;
+}
+
+export const roadmapDetails: Record<
+  string,
   {
-    label: string;
-    className: string;
-    icon: typeof Check;
+    intro: string;
+    stages: {
+      title: string;
+      goal: string;
+      topics: string[];
+      practice: string;
+      project: string;
+    }[];
+    foundations: string[];
+    nextStep: string;
   }
 > = {
-  completed: {
-    label: "تکمیل شده",
-    className: "border-emerald-400/20 bg-emerald-400/10 text-emerald-300",
-    icon: Check,
+  frontend: {
+    intro: "در این مسیر ابتدا سازوکار وب را می‌شناسی، سپس با HTML و CSS ساختار و ظاهر صفحات را می‌سازی و با JavaScript به آن‌ها رفتار می‌دهی. در ادامه با TypeScript، React و Next.js به توسعه رابط‌های حرفه‌ای می‌رسی.",
+    foundations: ["کار با کامپیوتر و فایل‌ها", "استفاده پایه از مرورگر", "انگلیسی فنی در حد جست‌وجو و مطالعه"],
+    nextStep: "پس از تکمیل پروژه نهایی، سراغ تست‌نویسی، دسترس‌پذیری، بهینه‌سازی عملکرد و معماری فرانت‌اند برو.",
+    stages: [
+      { title: "مبانی وب و اینترنت", goal: "درک چرخه درخواست و پاسخ و نقش مرورگر و سرور.", topics: ["Internet، DNS و دامنه", "HTTP و HTTPS", "مرورگر، DevTools و Console", "Client و Server"], practice: "درخواست‌های یک صفحه را در تب Network بررسی کن و تفاوت HTML، CSS و JavaScript را توضیح بده.", project: "یک صفحه معرفی ساده با ساختار معنایی." },
+      { title: "HTML و CSS", goal: "ساخت صفحات استاندارد، واکنش‌گرا و قابل دسترس.", topics: ["Semantic HTML و فرم‌ها", "Box Model و Position", "Flexbox و Grid", "Responsive Design و Media Queries", "مبانی Accessibility"], practice: "یک طرح ساده را برای موبایل و دسکتاپ پیاده‌سازی کن.", project: "صفحه فرود واکنش‌گرا با منو و فرم." },
+      { title: "JavaScript", goal: "تسلط بر منطق برنامه‌نویسی و تعامل با DOM.", topics: ["Variables، Types و Functions", "Array و Object", "DOM و Events", "Async/Await و Fetch", "Modules و Error Handling"], practice: "داده را از یک API عمومی دریافت و حالت loading و error را مدیریت کن.", project: "اپلیکیشن جست‌وجو یا مدیریت کارها." },
+      { title: "Git و ابزارهای توسعه", goal: "مدیریت نسخه و کار با محیط توسعه حرفه‌ای.", topics: ["Git و GitHub", "Branch و Pull Request", "npm و package.json", "Vite و ابزارهای DevTools"], practice: "یک قابلیت را در branch جدا توسعه بده و با commitهای معنادار ادغام کن.", project: "انتشار یک پروژه در GitHub و مستندسازی آن." },
+      { title: "TypeScript", goal: "نوشتن کد قابل اطمینان با type system.", topics: ["Primitive و Union Types", "Interface و Type Alias", "Generics", "Narrowing و Utility Types", "Typing در React"], practice: "یک پروژه JavaScript قبلی را به TypeScript تبدیل کن.", project: "مدیریت داده‌های محصولات با مدل‌های تایپ‌شده." },
+      { title: "React", goal: "ساخت رابط‌های کامپوننت‌محور و مدیریت وضعیت.", topics: ["Components و JSX", "Props و State", "Hooks و Effects", "Forms و Context", "Routing و Data Fetching"], practice: "کامپوننت‌ها را کوچک و قابل استفاده مجدد طراحی کن.", project: "فروشگاه کوچک با سبد خرید و فیلتر محصولات." },
+      { title: "Next.js و مهندسی فرانت‌اند", goal: "ساخت اپلیکیشن کامل با routing، رندرینگ و بهینه‌سازی.", topics: ["App Router و Layouts", "Server و Client Components", "SSR، SSG و ISR", "SEO و Metadata", "Caching، Performance و Testing"], practice: "یک صفحه را از نظر SEO، دسترس‌پذیری و عملکرد ارزیابی کن.", project: "وب‌اپلیکیشن چندصفحه‌ای با احراز هویت و API." },
+    ],
   },
-  "in-progress": {
-    label: "در حال توسعه",
-    className: "border-sky-400/20 bg-sky-400/10 text-sky-300",
-    icon: Rocket,
+  backend: {
+    intro: "این مسیر از منطق برنامه‌نویسی شروع می‌شود و به ساخت سرویس‌های سمت سرور، APIهای امن، پایگاه داده و استقرار نرم‌افزار می‌رسد. یک زبان را انتخاب کن و مفاهیم را عمیق یاد بگیر؛ هم‌زمان چند زبان را شروع نکن.",
+    foundations: ["آشنایی پایه با سیستم‌عامل و فایل‌ها", "مبانی الگوریتم و حل مسئله", "انگلیسی فنی"],
+    nextStep: "پس از پروژه نهایی، معماری توزیع‌شده، صف پیام، کش، مانیتورینگ و مقیاس‌پذیری را بررسی کن.",
+    stages: [
+      { title: "مبانی برنامه‌نویسی", goal: "ساخت پایه منطقی برای حل مسئله.", topics: ["Variables و Data Types", "شرط و حلقه", "Functions و Scope", "Arrays و Objects", "OOP و ساختار داده پایه"], practice: "مسائل کوچک را بدون وابستگی به فریم‌ورک حل کن.", project: "برنامه مدیریت کتابخانه در خط فرمان." },
+      { title: "انتخاب زبان و محیط اجرا", goal: "تسلط بر یک زبان سمت سرور و ابزارهای آن.", topics: ["Node.js و TypeScript یا Python یا C#", "Package Manager", "Modules و File System", "Error Handling", "Debugging"], practice: "یک برنامه ماژولار بنویس و خطاهای آن را مدیریت کن.", project: "سرویس ساده مدیریت وظایف." },
+      { title: "وب و طراحی API", goal: "درک ارتباط کلاینت و سرور و طراحی قرارداد API.", topics: ["HTTP Methods و Status Codes", "REST و JSON", "Validation", "Pagination و Filtering", "API Documentation"], practice: "برای منابع مختلف CRUD endpoint طراحی کن.", project: "REST API برای مدیریت یادداشت‌ها." },
+      { title: "پایگاه داده", goal: "ذخیره‌سازی پایدار و طراحی مدل داده.", topics: ["SQL و Relational Modeling", "Keys و Constraints", "Joins و Indexes", "Transactions", "ORM و Migrations"], practice: "مدل رابطه‌ای طراحی و queryهای join و aggregate بنویس.", project: "پایگاه داده فروشگاه با سفارش و جزئیات سفارش." },
+      { title: "امنیت و احراز هویت", goal: "محافظت از API و داده‌های کاربران.", topics: ["Authentication و Authorization", "Session و Token", "Password Hashing", "Input Validation و Rate Limiting", "OWASP و مدیریت Secrets"], practice: "دسترسی نقش‌های مختلف را روی endpointها اعمال کن.", project: "API کاربران با ثبت‌نام، ورود و نقش‌ها." },
+      { title: "تست، استقرار و عملیات", goal: "آماده‌سازی سرویس برای محیط واقعی.", topics: ["Unit و Integration Tests", "Environment Variables", "Docker Basics", "Logging و Monitoring", "CI/CD و Deployment"], practice: "تست‌ها را در pipeline اجرا و خطاها را ثبت کن.", project: "استقرار API همراه تست و مستندات." },
+      { title: "معماری و پروژه نهایی", goal: "ترکیب مهارت‌ها در یک سرویس قابل توسعه.", topics: ["Layered Architecture", "Caching", "Background Jobs", "File Storage", "Performance و Security Review"], practice: "مرز ماژول‌ها و مسئولیت هر لایه را مستند کن.", project: "Backend کامل فروشگاه با سفارش، پرداخت آزمایشی و پنل مدیریت." },
+    ],
   },
-  planned: {
-    label: "برنامه‌ریزی شده",
-    className: "border-slate-400/20 bg-slate-400/10 text-slate-400",
-    icon: Circle,
+  mobile: {
+    intro: "این مسیر با پایه‌های برنامه‌نویسی و JavaScript/TypeScript شروع می‌شود و سپس به React Native و ساخت اپلیکیشن‌های موبایل می‌رسد. در این نقشه مسیر چندسکویی با React Native انتخاب شده است.",
+    foundations: ["آشنایی با کار با سیستم‌عامل", "مبانی برنامه‌نویسی", "آشنایی مقدماتی با وب مفید است"],
+    nextStep: "بعد از انتشار اپ، سراغ تست خودکار، قابلیت‌های Native، عملکرد، امنیت و انتشار مستمر برو.",
+    stages: [
+      { title: "مبانی برنامه‌نویسی", goal: "ساخت منطق لازم برای توسعه اپلیکیشن.", topics: ["Variables و Functions", "Conditions و Loops", "Arrays و Objects", "Async Programming", "Git و GitHub"], practice: "چند مسئله را با توابع کوچک و قابل تست حل کن.", project: "برنامه ساده پیگیری عادت‌ها." },
+      { title: "JavaScript و TypeScript", goal: "آمادگی برای اکوسیستم React Native.", topics: ["Modern JavaScript", "Modules و Promises", "Async/Await و Fetch", "TypeScript Types", "Interfaces و Generics"], practice: "داده را از API دریافت و با typeهای دقیق مدل‌سازی کن.", project: "اپ کوچک نمایش اطلاعات آب‌وهوا." },
+      { title: "مبانی اپلیکیشن موبایل", goal: "شناخت الگوهای تجربه کاربری موبایل.", topics: ["Navigation Patterns", "Responsive Layout", "Touch و Gestures", "Platform Differences", "App Lifecycle"], practice: "جریان صفحات ورود، خانه و جزئیات را روی کاغذ طراحی کن.", project: "نمونه اولیه چندصفحه‌ای موبایل." },
+      { title: "React Native", goal: "ساخت رابط بومی با دانش React.", topics: ["Core Components", "Styling و Flexbox", "Lists و Forms", "Navigation", "Platform APIs"], practice: "صفحات را با کامپوننت‌های قابل استفاده مجدد بساز.", project: "اپلیکیشن فهرست فیلم با صفحه جزئیات." },
+      { title: "مدیریت وضعیت و داده", goal: "مدیریت داده محلی و ارتباط با سرویس‌ها.", topics: ["State و Context", "State Management", "API Integration", "Local Persistence", "Loading و Error States"], practice: "قطع اتصال شبکه و بازیابی وضعیت را مدیریت کن.", project: "اپلیکیشن یادداشت با ذخیره‌سازی محلی و همگام‌سازی." },
+      { title: "قابلیت‌های دستگاه و کیفیت", goal: "اتصال تجربه اپ به امکانات واقعی دستگاه.", topics: ["Camera و Media", "Permissions", "Notifications", "Testing و Debugging", "Accessibility و Performance"], practice: "مجوزها را در حالت ردشدن و پذیرش آزمایش کن.", project: "اپ مدیریت هزینه با اعلان یادآوری." },
+      { title: "ساخت و انتشار", goal: "آماده‌سازی نسخه قابل نصب و انتشار اپ.", topics: ["Build Configurations", "App Signing", "Environment Config", "Store Assets و Metadata", "Release و Crash Monitoring"], practice: "نسخه آزمایشی را روی دستگاه واقعی نصب و بررسی کن.", project: "انتشار نسخه MVP همراه راهنمای نصب و changelog." },
+    ],
   },
 };
 
 export default function DevelopmentRoadmap() {
-  const completedCount = roadmapPhases.filter(
-    (phase) => phase.status === "completed",
-  ).length;
-
   return (
-    <section
-      id="section-roadmap"
-      className="relative mb-16 scroll-mt-24 space-y-7"
-    >
+    <section id="section-roadmap" className="relative mb-16 scroll-mt-24 space-y-7">
       <div className="pointer-events-none absolute -left-24 top-20 h-64 w-64 rounded-full bg-sky-500/[0.06] blur-[100px]" />
-
       <div className="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="space-y-3">
-          <div className="flex items-center gap-2 text-xs text-sky-400">
-            <Compass className="h-4 w-4" />
-            <span dir="ltr">DEVELOPMENT ROADMAP</span>
-          </div>
-
-          <h2 className="text-xl font-bold text-white sm:text-2xl">
-            مسیر توسعه VFarzadV Dev
-          </h2>
-
-          <p className="max-w-2xl text-xs leading-7 text-slate-400">
-            نقشه راه پلتفرم؛ از زیرساخت‌های اصلی تا ابزارهای پیشرفته و تجربه‌های
-            تعاملی توسعه وب.
-          </p>
+          <div className="flex items-center gap-2 text-xs text-sky-400"><Sparkles className="h-4 w-4" /><span dir="ltr">LEARNING ROADMAPS</span></div>
+          <h2 className="text-xl font-bold text-white sm:text-2xl">مسیرت رو از کجا شروع می‌کنی؟</h2>
+          <p className="max-w-2xl text-xs leading-7 text-slate-400">نقشه راه‌های مرحله‌به‌مرحله برای ورود به دنیای توسعه نرم‌افزار؛ از اولین قدم تا ساخت پروژه واقعی.</p>
         </div>
-
-        <div className="iso-surface flex shrink-0 items-center gap-3 rounded-xl px-4 py-3">
-          <div className="grid h-9 w-9 place-items-center rounded-lg border border-sky-400/15 bg-sky-400/10">
-            <Rocket className="h-4 w-4 text-sky-300" />
-          </div>
-
-          <div>
-            <p className="text-[10px] text-slate-500">مراحل تکمیل‌شده</p>
-            <p className="mt-1 font-mono text-sm font-bold text-white">
-              {completedCount.toString().padStart(2, "0")} /{" "}
-              {roadmapPhases.length.toString().padStart(2, "0")}
-            </p>
-          </div>
-        </div>
+        <Link href="/roadmaps" className="inline-flex h-10 shrink-0 items-center gap-2 rounded-xl border border-sky-400/20 bg-sky-400/[0.07] px-4 text-xs font-semibold text-sky-300 transition hover:bg-sky-400/15">
+          مشاهده همه مسیرها <ArrowLeft className="h-3.5 w-3.5" />
+        </Link>
       </div>
-
-      <div className="relative grid grid-cols-1 gap-4 md:grid-cols-2">
-        {roadmapPhases.map((phase) => {
-          const Icon = phase.icon;
-          const status = statusMeta[phase.status];
-          const StatusIcon = status.icon;
-
+      <div className="relative grid gap-4 lg:grid-cols-3">
+        {tracks.map((track, index) => {
+          const Icon = track.icon;
           return (
-            <MotionCard key={phase.id} className="h-full">
-              <article
-                className={`iso-surface group relative flex h-full flex-col overflow-hidden rounded-2xl border p-5 transition duration-300 hover:-translate-y-1 hover:border-sky-400/20 sm:p-6 ${
-                  phase.status === "in-progress"
-                    ? "border-sky-400/15"
-                    : "border-white/[0.06]"
-                }`}
-              >
-                <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-sky-400/[0.035] blur-2xl transition group-hover:bg-sky-400/[0.08]" />
-
-                <div className="relative flex items-start justify-between gap-4">
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`grid h-11 w-11 place-items-center rounded-xl border ${
-                        phase.status === "completed"
-                          ? "border-emerald-400/15 bg-emerald-400/10 text-emerald-300"
-                          : phase.status === "in-progress"
-                            ? "border-sky-400/15 bg-sky-400/10 text-sky-300"
-                            : "border-slate-400/10 bg-slate-400/[0.06] text-slate-400"
-                      }`}
-                    >
-                      <Icon className="h-5 w-5" />
-                    </div>
-
-                    <div>
-                      <span
-                        dir="ltr"
-                        className="font-mono text-[10px] tracking-widest text-slate-500"
-                      >
-                        PHASE {phase.number}
-                      </span>
-
-                      <h3
-                        dir="ltr"
-                        className="mt-1 text-sm font-bold text-white"
-                      >
-                        {phase.title}
-                      </h3>
-                    </div>
+            <MotionCard key={track.slug} className="h-full">
+              <Link href={`/roadmaps/${track.slug}`} className="iso-surface group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/[0.06] p-5 transition hover:-translate-y-1 hover:border-sky-400/25 sm:p-6">
+                <div className={`pointer-events-none absolute -left-10 -top-12 h-36 w-36 rounded-full blur-3xl ${track.color === "sky" ? "bg-sky-400/10" : track.color === "indigo" ? "bg-indigo-400/10" : "bg-violet-400/10"}`} />
+                <div className="relative flex items-center justify-between">
+                  <div className="grid h-12 w-12 place-items-center rounded-xl border border-sky-400/15 bg-sky-400/[0.08] text-sky-300"><Icon className="h-5 w-5" /></div>
+                  <span dir="ltr" className="font-mono text-[10px] tracking-widest text-slate-600">TRACK / 0{index + 1}</span>
+                </div>
+                <p dir="ltr" className="relative mt-5 text-[9px] tracking-[0.16em] text-sky-400/80">{track.englishTitle}</p>
+                <h3 className="relative mt-2 text-base font-bold text-white">{track.title}</h3>
+                <p className="relative mt-3 text-xs leading-7 text-slate-400">{track.description}</p>
+                <div className="relative mt-5 rounded-xl border border-white/[0.05] bg-slate-950/50 p-3">
+                  <div className="mb-3 flex items-center justify-between text-[10px] text-slate-500"><span>ایستگاه‌های یادگیری</span><span>{track.stages.length} مرحله</span></div>
+                  <div className="flex items-center gap-1.5">
+                    {track.stages.map((stage, stageIndex) => <span key={stage} title={stage} className={`h-1.5 flex-1 rounded-full ${stageIndex === 0 ? "bg-sky-400" : "bg-slate-700"}`} />)}
                   </div>
-
-                  <span
-                    className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1.5 text-[10px] ${status.className}`}
-                  >
-                    <StatusIcon className="h-3 w-3" />
-                    {status.label}
-                  </span>
+                  <p className="mt-3 truncate text-[10px] text-slate-400">{track.stages.slice(0, 3).join(" ← ")} و ادامه مسیر...</p>
                 </div>
-
-                <p className="relative mt-5 text-xs leading-7 text-slate-400">
-                  {phase.description}
-                </p>
-
-                <div className="relative mt-5 space-y-3 border-t border-white/[0.06] pt-4">
-                  <p className="text-[10px] font-semibold text-slate-500">
-                    قابلیت‌های این مرحله
-                  </p>
-
-                  <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {phase.features.map((feature) => (
-                      <li
-                        key={feature}
-                        className="flex items-start gap-2 text-[11px] leading-6 text-slate-300"
-                      >
-                        <span
-                          className={`mt-1 grid h-4 w-4 shrink-0 place-items-center rounded-md ${
-                            phase.status === "completed"
-                              ? "bg-emerald-400/10 text-emerald-300"
-                              : "bg-slate-800 text-slate-500"
-                          }`}
-                        >
-                          {phase.status === "completed" ? (
-                            <Check className="h-3 w-3" />
-                          ) : (
-                            <ArrowLeft className="h-3 w-3" />
-                          )}
-                        </span>
-
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
+                <div className="relative mt-auto flex items-center justify-between pt-5 text-[10px] text-slate-500">
+                  <span>{track.duration} · {track.level}</span>
+                  <span className="inline-flex items-center gap-1.5 font-semibold text-sky-300 group-hover:gap-2.5">شروع مسیر <ArrowUpLeft className="h-3.5 w-3.5" /></span>
                 </div>
-
-                <div className="relative mt-auto flex items-center justify-between pt-6">
-                  <span
-                    dir="ltr"
-                    className="font-mono text-[10px] text-slate-600"
-                  >
-                    VFarzadV / ROADMAP
-                  </span>
-
-                  <span
-                    className={`h-1.5 w-12 overflow-hidden rounded-full bg-slate-800 ${
-                      phase.status === "completed"
-                        ? "after:block after:h-full after:w-full after:rounded-full after:bg-emerald-400"
-                        : phase.status === "in-progress"
-                          ? "after:block after:h-full after:w-1/2 after:rounded-full after:bg-sky-400"
-                          : ""
-                    }`}
-                  />
-                </div>
-              </article>
+              </Link>
             </MotionCard>
           );
         })}
       </div>
-
       <div className="flex items-center gap-3 rounded-xl border border-white/[0.05] bg-slate-900/40 px-4 py-3">
-        <Rocket className="h-4 w-4 shrink-0 text-sky-400" />
-        <p className="text-[11px] leading-6 text-slate-400">
-          این نقشه راه با پیشرفت توسعه پلتفرم به‌روزرسانی خواهد شد.
-        </p>
+        <Terminal className="h-4 w-4 shrink-0 text-sky-400" />
+        <p className="text-[11px] leading-6 text-slate-400">هر مسیر شامل پیش‌نیازها، موضوعات کلیدی، تمرین و پروژه پیشنهادی است. ترتیب مراحل را حفظ کن و با ساخت پروژه، آموخته‌ها را تثبیت کن.</p>
       </div>
+      <span className="sr-only"><Braces /></span>
     </section>
   );
 }
