@@ -149,31 +149,29 @@ export async function createToolVersion(input: {
   const parsed = toolVersionSchema.safeParse(input);
   if (!parsed.success) return { error: "کد ابزار معتبر نیست یا حجم آن بیش از حد مجاز است." };
 
-  const { data: tool } = await auth.supabase.from("tools").select("id, slug").eq("id", parsed.data.toolId).maybeSingle();
+  const { data: tool } = await auth.supabase
+    .from("tools")
+    .select("id, slug")
+    .eq("id", parsed.data.toolId)
+    .maybeSingle();
+
   if (!tool) return { error: "ابزار پیدا نشد." };
 
-  const { data: latest } = await auth.supabase.from("tool_versions").select("version").eq("tool_id", tool.id).order("version", { ascending: false }).limit(1).maybeSingle();
-  const nextVersion = (latest?.version ?? 0) + 1;
+  const { data, error } = await auth.supabase.rpc("create_tool_version", {
+    p_tool_id: tool.id,
+    p_html_code: parsed.data.htmlCode,
+    p_css_code: parsed.data.cssCode,
+    p_js_code: parsed.data.jsCode,
+    p_changelog: parsed.data.changelog,
+    p_created_by: auth.user.id,
+  });
 
-  const { data, error } = await auth.supabase
-    .from("tool_versions")
-    .insert({
-      tool_id: tool.id,
-      version: nextVersion,
-      html_code: parsed.data.htmlCode,
-      css_code: parsed.data.cssCode,
-      js_code: parsed.data.jsCode,
-      changelog: parsed.data.changelog,
-      status: "draft",
-      created_by: auth.user.id,
-    })
-    .select("id")
-    .single();
+  const created = Array.isArray(data) ? data[0] : data;
+  if (error || !created?.id) return { error: "ذخیره نسخه ابزار انجام نشد." };
 
-  if (error || !data) return { error: "ذخیره نسخه ابزار انجام نشد." };
   revalidateTools(tool.slug);
   revalidatePath(`/admin/tools/${tool.id}/code`);
-  return { error: null, versionId: data.id, version: nextVersion };
+  return { error: null, versionId: created.id, version: created.version };
 }
 
 export async function restoreToolVersion(sourceVersionId: string): Promise<{ error: string | null; versionId?: string; version?: number }> {
@@ -189,38 +187,29 @@ export async function restoreToolVersion(sourceVersionId: string): Promise<{ err
 
   if (!source) return { error: "نسخه موردنظر پیدا نشد." };
 
-  const { data: tool } = await auth.supabase.from("tools").select("id, slug").eq("id", source.tool_id).maybeSingle();
-  if (!tool) return { error: "ابزار مربوط به این نسخه پیدا نشد." };
-
-  const { data: latest } = await auth.supabase
-    .from("tool_versions")
-    .select("version")
-    .eq("tool_id", tool.id)
-    .order("version", { ascending: false })
-    .limit(1)
+  const { data: tool } = await auth.supabase
+    .from("tools")
+    .select("id, slug")
+    .eq("id", source.tool_id)
     .maybeSingle();
 
-  const nextVersion = (latest?.version ?? 0) + 1;
-  const { data, error } = await auth.supabase
-    .from("tool_versions")
-    .insert({
-      tool_id: tool.id,
-      version: nextVersion,
-      html_code: source.html_code,
-      css_code: source.css_code,
-      js_code: source.js_code,
-      changelog: `بازیابی محتوای نسخه ${source.version}`,
-      status: "draft",
-      created_by: auth.user.id,
-    })
-    .select("id")
-    .single();
+  if (!tool) return { error: "ابزار مربوط به این نسخه پیدا نشد." };
 
-  if (error || !data) return { error: "بازیابی نسخه انجام نشد." };
+  const { data, error } = await auth.supabase.rpc("create_tool_version", {
+    p_tool_id: tool.id,
+    p_html_code: source.html_code,
+    p_css_code: source.css_code,
+    p_js_code: source.js_code,
+    p_changelog: `بازیابی محتوای نسخه ${source.version}`,
+    p_created_by: auth.user.id,
+  });
+
+  const created = Array.isArray(data) ? data[0] : data;
+  if (error || !created?.id) return { error: "بازیابی نسخه انجام نشد." };
 
   revalidateTools(tool.slug);
   revalidatePath(`/admin/tools/${tool.id}/code`);
-  return { error: null, versionId: data.id, version: nextVersion };
+  return { error: null, versionId: created.id, version: created.version };
 }
 
 export async function publishToolVersion(versionId: string): Promise<{ error: string | null }> {
