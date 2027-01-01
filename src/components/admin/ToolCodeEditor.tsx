@@ -13,10 +13,12 @@ export default function ToolCodeEditor({
   tool,
   latestVersion,
   versions,
+  embedded = false,
 }: {
   tool: DeveloperTool;
   latestVersion: ToolVersion | null;
   versions: ToolVersion[];
+  embedded?: boolean;
 }) {
   const [htmlCode, setHtmlCode] = useState(latestVersion?.html_code ?? '<main><h1>Hello VFarzadV</h1><p>Start building your tool.</p></main>');
   const [cssCode, setCssCode] = useState(latestVersion?.css_code ?? 'body { margin: 0; padding: 32px; font-family: sans-serif; color: #0f172a; }\nmain { max-width: 720px; margin: auto; }');
@@ -55,11 +57,12 @@ export default function ToolCodeEditor({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <Link href="/admin/tools" className="grid h-10 w-10 place-items-center rounded-xl border border-slate-800 bg-slate-900 text-slate-400 hover:text-white"><ArrowRight className="h-4 w-4" /></Link>
+          {!embedded && <Link href="/admin/tools" className="grid h-10 w-10 place-items-center rounded-xl border border-slate-800 bg-slate-900 text-slate-400 hover:text-white"><ArrowRight className="h-4 w-4" /></Link>}
           <div>
-            <p className="text-[11px] text-sky-400">TOOL CODE WORKSPACE</p>
-            <h1 className="text-xl font-bold text-white">{tool.title}</h1>
-            <p dir="ltr" className="mt-1 text-xs text-slate-500">{tool.slug}</p>
+            <p className="text-[11px] text-sky-400">TOOL EXECUTION</p>
+            <h2 className="text-lg font-bold text-white">{embedded ? "کد اجرایی و پیش‌نمایش" : tool.title}</h2>
+            {!embedded && <p dir="ltr" className="mt-1 text-xs text-slate-500">{tool.slug}</p>}
+            {embedded && <p className="mt-1 text-xs text-slate-500">ویرایش کد، بررسی خروجی و مدیریت نسخه‌های اجرایی</p>}
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
