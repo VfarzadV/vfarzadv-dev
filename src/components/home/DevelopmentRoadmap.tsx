@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   ArrowLeft,
   ArrowUpLeft,
-  Braces,
   Code2,
   Database,
   Smartphone,
@@ -167,7 +166,6 @@ export default function DevelopmentRoadmap() {
         <Terminal className="h-4 w-4 shrink-0 text-sky-400" />
         <p className="text-[11px] leading-6 text-slate-400">هر مسیر شامل پیش‌نیازها، موضوعات کلیدی، تمرین و پروژه پیشنهادی است. ترتیب مراحل را حفظ کن و با ساخت پروژه، آموخته‌ها را تثبیت کن.</p>
       </div>
-      <span className="sr-only"><Braces /></span>
     </section>
   );
 }
