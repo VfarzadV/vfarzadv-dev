@@ -98,15 +98,15 @@ export default function ToolCodeEditor({
       <div className="grid gap-5">
         <section className="rounded-2xl border border-white/[0.06] bg-slate-900/70 p-5">
           <div className="mb-3 flex items-center justify-between"><h2 className="text-sm font-bold text-white">HTML</h2><span className="text-[10px] text-slate-500">Markup</span></div>
-          <textarea spellCheck={false} dir="ltr" value={htmlCode} onChange={(event) => setHtmlCode(event.target.value)} className={editorClass} />
+          <textarea spellCheck={false} dir="ltr" value={htmlCode} onChange={(event) => { setHtmlCode(event.target.value); setSavedVersionId(""); }} className={editorClass} />
         </section>
         <section className="rounded-2xl border border-white/[0.06] bg-slate-900/70 p-5">
           <div className="mb-3 flex items-center justify-between"><h2 className="text-sm font-bold text-white">CSS</h2><span className="text-[10px] text-slate-500">Styles</span></div>
-          <textarea spellCheck={false} dir="ltr" value={cssCode} onChange={(event) => setCssCode(event.target.value)} className={editorClass} />
+          <textarea spellCheck={false} dir="ltr" value={cssCode} onChange={(event) => { setCssCode(event.target.value); setSavedVersionId(""); }} className={editorClass} />
         </section>
         <section className="rounded-2xl border border-white/[0.06] bg-slate-900/70 p-5">
           <div className="mb-3 flex items-center justify-between"><h2 className="text-sm font-bold text-white">JavaScript</h2><span className="text-[10px] text-slate-500">Logic</span></div>
-          <textarea spellCheck={false} dir="ltr" value={jsCode} onChange={(event) => setJsCode(event.target.value)} className={editorClass} />
+          <textarea spellCheck={false} dir="ltr" value={jsCode} onChange={(event) => { setJsCode(event.target.value); setSavedVersionId(""); }} className={editorClass} />
         </section>
       </div>
 
