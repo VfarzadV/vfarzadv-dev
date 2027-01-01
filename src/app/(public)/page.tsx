@@ -591,7 +591,7 @@ export default async function HomePage() {
         {/* What's New Section */}
         <section id="section-changelog" className="scroll-mt-24 space-y-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div className="space-y-2">
+            <div className="space-y-4">
               <div className="flex items-center gap-2 text-xs text-sky-400">
                 <Sparkles className="h-4 w-4" />
                 <span dir="ltr">WHAT&apos;S NEW</span>
