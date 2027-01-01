@@ -5,10 +5,11 @@ import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { getToolBySlug } from "@/lib/tools-registry";
 import ToolWorkspace from "@/components/tools/ToolWorkspace";
+import DatabaseToolRuntime from "@/components/tools/DatabaseToolRuntime";
 import JsonLd from "@/components/seo/JsonLd";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import FavoriteToggle from "@/components/favorites/FavoriteToggle";
-import type { DeveloperTool } from "@/types/tool";
+import type { DeveloperTool, ToolVersion } from "@/types/tool";
 
 async function loadTool(slug: string): Promise<DeveloperTool | null> {
   const supabase = await createServerSupabaseClient();
@@ -29,13 +30,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function ToolDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const tool = await loadTool(slug);
-  if (!tool || (tool.tool_key !== "developer-utilities" && !getToolBySlug(tool.tool_key))) notFound();
+  if (!tool || (tool.tool_key !== "developer-utilities" && tool.tool_key !== "database-tool" && !getToolBySlug(tool.tool_key))) notFound();
 
   const supabase = await createServerSupabaseClient();
-  const { data: { user } } = await supabase.auth.getUser();
-  const { data: favorite } = user
-    ? await supabase.from("favorites").select("id").eq("user_id", user.id).eq("item_type", "tool").eq("item_slug", tool.slug).maybeSingle()
+  const [{ data: { user } }, { data: favorite }] = await Promise.all([
+    supabase.auth.getUser(),
+    supabase.from("favorites").select("id").eq("item_type", "tool").eq("item_slug", tool.slug).maybeSingle(),
+  ]);
+
+  const { data: publishedVersion } = tool.id.includes("-")
+    ? await supabase.from("tool_versions").select("*").eq("tool_id", tool.id).eq("status", "published").order("version", { ascending: false }).limit(1).maybeSingle()
     : { data: null };
+
+  const version = publishedVersion as ToolVersion | null;
 
   return (
     <div className="mx-auto max-w-360 px-4 py-10 sm:px-6 space-y-8">
@@ -49,8 +56,14 @@ export default async function ToolDetailPage({ params }: { params: Promise<{ slu
         </div>
         <div className="relative mt-4 h-48 lg:mt-0 lg:h-full"><Image src="/3d-img/3d-img6.png" alt="فضای ایزومتریک ابزارهای نرم‌افزاری" fill sizes="(max-width: 1024px) 80vw, 38vw" className="iso-art object-contain" /></div>
       </div>
-      <ToolWorkspace slug={tool.tool_key} toolSlug={tool.slug} />
-      <FavoriteToggle key={`${tool.slug}-${Boolean(favorite)}`} itemType="tool" slug={tool.slug} initialSaved={Boolean(favorite)} />
+      {version ? (
+        <DatabaseToolRuntime title={tool.title} htmlCode={version.html_code} cssCode={version.css_code} jsCode={version.js_code} />
+      ) : tool.tool_key === "database-tool" ? (
+        <div className="rounded-2xl border border-amber-400/20 bg-amber-400/5 p-6 text-sm text-amber-200">این ابزار هنوز نسخه منتشرشده‌ای ندارد.</div>
+      ) : (
+        <ToolWorkspace slug={tool.tool_key} toolSlug={tool.slug} />
+      )}
+      <FavoriteToggle key={`${tool.slug}-${Boolean(favorite)}`} itemType="tool" slug={tool.slug} initialSaved={Boolean(favorite && user)} />
     </div>
   );
 }
